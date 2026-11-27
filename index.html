@@ -241,7 +241,6 @@
       transform: scale(0.97);
     }
 
-    /* تولبار بالای منوی اصلی با دکمه پروفایل */
     .main-top-toolbar {
       width: min(94vw, 435px);
       display: flex;
@@ -314,7 +313,6 @@
       color: var(--text-muted);
     }
 
-    /* تب‌های تفکیک‌شده ثبت‌نام و ورود */
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -347,9 +345,9 @@
       color: #ffd166;
       text-align: center;
       line-height: 1.45;
+      word-break: break-word;
     }
 
-    /* انیمیشن نرم لودینگ گرافیکی صفحه رندوم ۱ دقیقه‌ای */
     .random-loader-stage {
       display: flex;
       flex-direction: column;
@@ -425,7 +423,6 @@
       font-weight: 900;
     }
 
-    /* فضای گرافیکی اتاق با صندلی‌های SVG و تیک اعلام بازی */
     .seat-lobby-stage {
       width: 100%;
       background: rgba(0, 0, 0, 0.25);
@@ -443,10 +440,6 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-    }
-
-    .seat-table-svg-wrap.four-seats {
-      grid-template-columns: repeat(2, 1fr);
     }
 
     .svg-seat-card {
@@ -2026,7 +2019,6 @@
         </linearGradient>
       </g>
 
-      <!-- صندلی گرافیکی SVG برای فضای اتاق -->
       <g id="svg-chair">
         <rect x="6" y="4" width="20" height="11" rx="4.5" fill="currentColor" stroke="#fff3b0" stroke-width="1.2"/>
         <rect x="4" y="15" width="24" height="8" rx="3.5" fill="currentColor" opacity="0.9" stroke="#111" stroke-width="1"/>
@@ -2069,7 +2061,6 @@
   </svg>
 
   <section class="start-menu" id="startMenu" aria-label="منوی شروع ZEUC GAME">
-    <!-- تولبار بالای منوی اصلی با عکس پروفایل -->
     <header class="main-top-toolbar">
       <button type="button" class="profile-chip-btn" id="openProfileScreenBtn" title="پروفایل کاربری (ثبت‌نام / ورود)">
         <span class="profile-avatar-circle" id="toolbarAvatarWrap">
@@ -2114,7 +2105,6 @@
     </div>
   </section>
 
-  <!-- صفحه پروفایل تفکیک‌شده: ثبت‌نام و ورود -->
   <section class="sub-screen hidden" id="profileAuthScreen" aria-label="پروفایل کاربری">
     <div class="menu-box">
       <div class="menu-logo-wrap">
@@ -2128,7 +2118,6 @@
         <button type="button" class="auth-tab-btn" id="tabLoginBtn">ورود به حساب</button>
       </div>
 
-      <!-- فرم ثبت‌نام -->
       <div id="registerFormBox" style="display:flex;flex-direction:column;gap:8px">
         <input type="text" class="room-input" id="regNicknameInput" placeholder="نام نمایشی شما (مثلاً: سهراب)" maxlength="18" />
         <input type="text" class="room-input" id="regUserIdInput" placeholder="آیدی اختصاصی (فقط حروف انگلیسی و عدد، بدون تکرار)" maxlength="20" dir="ltr" />
@@ -2139,7 +2128,6 @@
         </button>
       </div>
 
-      <!-- فرم ورود -->
       <div id="loginFormBox" class="hidden" style="display:none;flex-direction:column;gap:8px">
         <input type="text" class="room-input" id="loginUserIdInput" placeholder="آیدی ثبت‌شده شما" maxlength="20" dir="ltr" />
         <input type="password" class="room-input" id="loginPasswordInput" placeholder="رمز عبور شما" maxlength="24" dir="ltr" />
@@ -2249,7 +2237,6 @@
     </div>
   </section>
 
-  <!-- فضای اتاق آنلاین با صندلی‌های SVG و تیک اعلام بازی -->
   <section class="sub-screen hidden" id="roomManagerScreen" aria-label="مدیریت اتاق آنلاین">
     <div class="menu-box">
       <div class="menu-logo-wrap">
@@ -2268,7 +2255,6 @@
         </div>
       </div>
 
-      <!-- فضای گرافیکی صندلی‌ها پس از ساخت یا ورود به اتاق -->
       <div class="seat-lobby-stage hidden" id="seatLobbyStage">
         <div id="activeRoomInfo" style="font-size:0.8rem;font-weight:800;color:var(--accent)">در حال اتصال...</div>
         <div class="seat-table-svg-wrap" id="svgSeatsContainer"></div>
@@ -2291,7 +2277,6 @@
     </div>
   </section>
 
-  <!-- صفحه رندوم با انیمیشن نرم گرافیکی لودینگ و مهلت ۱ دقیقه‌ای -->
   <section class="sub-screen hidden" id="randomMatchScreen" aria-label="هم‌رسانی رندوم آنلاین">
     <div class="menu-box">
       <div class="random-loader-stage">
@@ -2704,7 +2689,7 @@
           isOwner: false,
           mySeatIndex: 0,
           players: [],
-          seatsMap: {}, // { seatIdx: { id, userId, name, ready } }
+          seatsMap: {},
           gameLaunched: false,
           pollTimer: null,
           randomCountdownTimer: null,
@@ -2887,23 +2872,27 @@
         }
       };
 
-      /* ==========================================================
-         اتصال مقاوم به Firebase Realtime Database
-         ========================================================== */
       async function fbRequest(method, path, data = null) {
         const cleanPath = String(path).replace(/^\/+|\/+$/g, "");
         const url = `${FIREBASE_DB_URL}/${cleanPath}.json`;
-        const opts = {
-          method,
-          cache: "no-store",
-          headers: { "Content-Type": "application/json" }
-        };
-        if (data !== null && method !== "GET" && method !== "DELETE") {
-          opts.body = JSON.stringify(data);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 9000);
+        try {
+          const opts = {
+            method,
+            cache: "no-store",
+            signal: controller.signal,
+            headers: { "Content-Type": "application/json" }
+          };
+          if (data !== null && method !== "GET" && method !== "DELETE") {
+            opts.body = JSON.stringify(data);
+          }
+          const res = await fetch(url, opts);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } finally {
+          clearTimeout(timer);
         }
-        const res = await fetch(url, opts);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
       }
 
       const fbGet = (path) => fbRequest("GET", path);
@@ -2911,9 +2900,6 @@
       const fbPatch = (path, data) => fbRequest("PATCH", path, data);
       const fbDelete = (path) => fbRequest("DELETE", path);
 
-      /* ==========================================================
-         سیستم پروفایل تفکیک‌شده (ثبت‌نام و ورود + آیدی بدون تکرار حروف بزرگ/کوچک)
-         ========================================================== */
       function normalizeUserId(rawId) {
         return String(rawId || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
       }
@@ -2942,9 +2928,7 @@
       }
 
       function saveSessionLocally() {
-        try {
-          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(state.profile));
-        } catch (_) {}
+        try { localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(state.profile)); } catch (_) {}
       }
 
       function restoreSessionLocally() {
@@ -2992,7 +2976,6 @@
 
         el.authFeedbackText.textContent = "در حال بررسی یکتا بودن آیدی در دیتابیس...";
         try {
-          // کلید در دیتابیس حروف کوچک است تا هیچ‌کس با حروف بزرگ/کوچک آیدی تکراری نسازد
           const existing = await fbGet(`users/${normId}`);
           if (existing) {
             el.authFeedbackText.textContent = `❌ آیدی «${normId}» قبلاً ثبت شده (حروف بزرگ و کوچک یکسان هستند).`;
@@ -3010,8 +2993,8 @@
           saveSessionLocally();
           updateProfileToolbarUI();
           el.authFeedbackText.textContent = `✅ پروفایل @${normId} با موفقیت ساخته و ذخیره شد!`;
-        } catch (_) {
-          el.authFeedbackText.textContent = "خطا در ارتباط با دیتابیس (فیلترشکن را بررسی کنید).";
+        } catch (err) {
+          el.authFeedbackText.textContent = `خطا در ارتباط با دیتابیس (${err?.message || "بررسی شبکه/VPN"})`;
         }
       }
 
@@ -3044,8 +3027,8 @@
           saveSessionLocally();
           updateProfileToolbarUI();
           el.authFeedbackText.textContent = `✅ خوش آمدید ${state.profile.nickname}!`;
-        } catch (_) {
-          el.authFeedbackText.textContent = "خطا در ورود به حساب (فیلترشکن را بررسی کنید).";
+        } catch (err) {
+          el.authFeedbackText.textContent = `خطا در ورود به حساب (${err?.message || "بررسی شبکه/VPN"})`;
         }
       }
 
@@ -3056,9 +3039,6 @@
         el.authFeedbackText.textContent = "از حساب کاربری خارج شدید.";
       }
 
-      /* ==========================================================
-         اتاق با صندلی‌های گرافیکی SVG، انتخاب صندلی و تیک اعلام بازی
-         ========================================================== */
       function getRequiredPlayersForMode(mode) { return mode === "backgammon" ? 2 : 4; }
       function sanitizeRoomId(raw) { return String(raw || "").trim().replace(/[^a-zA-Z0-9_\-\u0600-\u06FF]/g, "").slice(0, 24); }
       function getPlayerDisplayName() {
@@ -3069,14 +3049,8 @@
       }
 
       function stopOnlinePolling() {
-        if (state.online.pollTimer) {
-          clearInterval(state.online.pollTimer);
-          state.online.pollTimer = null;
-        }
-        if (state.online.randomCountdownTimer) {
-          clearInterval(state.online.randomCountdownTimer);
-          state.online.randomCountdownTimer = null;
-        }
+        if (state.online.pollTimer) { clearInterval(state.online.pollTimer); state.online.pollTimer = null; }
+        if (state.online.randomCountdownTimer) { clearInterval(state.online.randomCountdownTimer); state.online.randomCountdownTimer = null; }
       }
 
       async function cleanupMyQueueAndRoom(deleteRoomIfOwner = false) {
@@ -3146,11 +3120,8 @@
             const targetOcc = currSeats[String(i)] || null;
             if (targetOcc && targetOcc.id !== CLIENT_ID) return;
 
-            // آزاد کردن صندلی قبلی من اگر در صندلی دیگری نشسته بودم
             for (const [k, v] of Object.entries(currSeats)) {
-              if (v && v.id === CLIENT_ID) {
-                await fbDelete(`rooms/${roomId}/seats/${k}`);
-              }
+              if (v && v.id === CLIENT_ID) await fbDelete(`rooms/${roomId}/seats/${k}`);
             }
 
             await fbPut(`rooms/${roomId}/seats/${i}`, {
@@ -3284,8 +3255,8 @@
           await fbPut(`rooms/${roomId}`, roomObj);
           el.roomScreenSub.textContent = "فضای صندلی‌های اتاق باز شد؛ صندلی خود را انتخاب کنید و تیک بزنید.";
           enterSeatLobbyScreen(roomId, roomObj, true);
-        } catch (_) {
-          el.roomScreenSub.textContent = "خطا در ارتباط با دیتابیس (فیلترشکن را بررسی کنید).";
+        } catch (err) {
+          el.roomScreenSub.textContent = `خطا در ارتباط با دیتابیس (${err?.message || "بررسی شبکه/VPN"})`;
         }
       }
 
@@ -3314,14 +3285,11 @@
 
           el.roomScreenSub.textContent = "وارد اتاق شدید؛ روی یک صندلی خالی بزنید و تیک بازی را فعال کنید.";
           enterSeatLobbyScreen(roomId, snap, snap.ownerId === CLIENT_ID);
-        } catch (_) {
-          el.roomScreenSub.textContent = "خطا در ورود به اتاق (فیلترشکن را بررسی کنید).";
+        } catch (err) {
+          el.roomScreenSub.textContent = `خطا در ورود به اتاق (${err?.message || "بررسی شبکه/VPN"})`;
         }
       }
 
-      /* ==========================================================
-         هم‌رسانی رندوم با انیمیشن نرم گرافیکی و مهلت ۱ دقیقه‌ای (۶۰ ثانیه)
-         ========================================================== */
       async function startRandomOnlineMatchmaking() {
         const needed = getRequiredPlayersForMode(pendingMode);
         state.online.type = "random";
@@ -3355,9 +3323,7 @@
 
         state.online.randomCountdownTimer = setInterval(async () => {
           secondsLeft -= 1;
-          if (secondsLeft >= 0) {
-            el.randomCountdownBadge.textContent = `زمان باقی‌مانده: ${secondsLeft}s`;
-          }
+          if (secondsLeft >= 0) el.randomCountdownBadge.textContent = `زمان باقی‌مانده: ${secondsLeft}s`;
           if (secondsLeft <= 0) {
             stopOnlinePolling();
             try { await fbDelete(`randomQueue/${pendingMode}/${CLIENT_ID}`); } catch (_) {}
@@ -3431,9 +3397,6 @@
         }, 1300);
       }
 
-      /* ==========================================================
-         همگام‌سازی بازی آنلاین و نوبت‌دهی دقیق
-         ========================================================== */
       function globalIndexToLocalSeat(globalIdx) {
         if (!state.online.enabled) return SEATS[globalIdx % 4];
         const total = state.online.players.length || 4;
@@ -3559,9 +3522,7 @@
         state.online.mySeatIndex = myIdx;
 
         const ordered = [];
-        for (let i = 0; i < playersArr.length; i++) {
-          ordered.push(playersArr[(myIdx + i) % playersArr.length]);
-        }
+        for (let i = 0; i < playersArr.length; i++) ordered.push(playersArr[(myIdx + i) % playersArr.length]);
 
         el.nameBottom.textContent = ordered[0]?.name || "شما";
         if (state.gameMode === "backgammon") {
@@ -3646,16 +3607,11 @@
               state.online.players = list;
               applySeatsNamesFromPlayers(list);
             }
-            if (roomData.gameState) {
-              applyRemoteGameState(roomData.gameState);
-            }
+            if (roomData.gameState) applyRemoteGameState(roomData.gameState);
           } catch (_) {}
         }, 1200);
       }
 
-      /* ==========================================================
-         خوش‌آمدگویی و شخصی‌سازی
-         ========================================================== */
       function dismissWelcomeSplash() {
         if (!el.welcomeSplash || el.welcomeSplash.classList.contains("fade-out")) return;
         el.welcomeSplash.classList.add("fade-out");
@@ -3671,10 +3627,7 @@
           btn.type = "button";
           btn.className = `theme-chip ${state.theme === t.id ? "active" : ""}`;
           btn.dataset.themeId = t.id;
-          btn.innerHTML = `
-            <span class="theme-swatch" style="background:${t.swatch}"></span>
-            <span>${t.name}</span>
-          `;
+          btn.innerHTML = `<span class="theme-swatch" style="background:${t.swatch}"></span><span>${t.name}</span>`;
           btn.addEventListener("click", () => applyTheme(t.id));
           el.themesGrid.appendChild(btn);
         });
@@ -3703,10 +3656,7 @@
       function renderDiceSVG(face, isRed = false) {
         const pips = DICE_PIPS[face] || DICE_PIPS[1];
         const dotColor = isRed ? "#d62839" : "#141923";
-        const dots = pips.map(([cx, cy]) =>
-          `<circle cx="${cx * 0.64}" cy="${cy * 0.64}" r="5.2" fill="${dotColor}"/>`
-        ).join("");
-
+        const dots = pips.map(([cx, cy]) => `<circle cx="${cx * 0.64}" cy="${cy * 0.64}" r="5.2" fill="${dotColor}"/>`).join("");
         return `
           <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
             <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#diceFaceGrad)" stroke="#cbd5e1" stroke-width="2"/>
@@ -3759,9 +3709,7 @@
                   el.bgOpeningDieBlack.textContent = String(randomDieFace());
                 }
                 requestAnimationFrame(frame);
-              } else {
-                resolve();
-              }
+              } else resolve();
             };
             requestAnimationFrame(frame);
           });
@@ -3807,11 +3755,8 @@
             : `شروع با حریف (${starterTitle})؛ در انتظار نوبت...`;
 
           renderBackgammon();
-          if (state.online.enabled) {
-            await syncOnlineGameState("bg_opening_done");
-          } else if (bg.turn === "black") {
-            setTimeout(() => runBackgammonAI(), 450);
-          }
+          if (state.online.enabled) await syncOnlineGameState("bg_opening_done");
+          else if (bg.turn === "black") setTimeout(() => runBackgammonAI(), 450);
           break;
         }
       }
@@ -3870,7 +3815,6 @@
 
         const step = (now) => {
           if (!state.started) { el.diceStage.classList.remove("active"); return; }
-
           const elapsed = now - startTime;
           const t = Math.min(1, elapsed / duration);
           const ease = 1 - Math.pow(1 - t, 3);
@@ -3890,16 +3834,12 @@
             el.diceThemNum.textContent = themTarget;
           }
 
-          const usFromX = -130, usFromY = 120;
-          const usToX = -62,   usToY = 22;
-          const usX = usFromX + (usToX - usFromX) * ease;
-          const usY = usFromY + (usToY - usFromY) * ease - Math.sin(t * Math.PI) * 30;
+          const usX = -130 + 68 * ease;
+          const usY = 120 - 98 * ease - Math.sin(t * Math.PI) * 30;
           const usRot = (1 - ease) * -360;
 
-          const themFromX = 130, themFromY = -120;
-          const themToX = 62,    themToY = -22;
-          const themX = themFromX + (themToX - themFromX) * ease;
-          const themY = themFromY + (themToY - themFromY) * ease - Math.sin(t * Math.PI) * 30;
+          const themX = 130 - 68 * ease;
+          const themY = -120 + 98 * ease - Math.sin(t * Math.PI) * 30;
           const themRot = (1 - ease) * 360;
 
           el.diceUs.style.transform = `translate(calc(-50% + ${usX.toFixed(1)}px), calc(-50% + ${usY.toFixed(1)}px)) rotate(${usRot.toFixed(1)}deg)`;
@@ -3933,13 +3873,11 @@
 
           animateDiceRoll(usDie, themDie, () => {
             if (!state.started) return;
-
             if (usDie === themDie) {
               el.statusBanner.textContent = `تاس‌ها مساوی شد (${usDie} و ${themDie})! دوباره تاس می‌اندازیم...`;
               setTimeout(attemptRoll, 550);
               return;
             }
-
             if (usDie > themDie) {
               state.hakemIndex = 0;
               el.statusBanner.textContent = `تاس شما ${usDie} در برابر ${themDie} حریف! شما حاکم شدید`;
@@ -3948,7 +3886,6 @@
               const rivalName = state.hakemIndex === 1 ? "نیما" : "آرش";
               el.statusBanner.textContent = `تاس حریف ${themDie} در برابر ${usDie} شما! ${rivalName} حاکم شد`;
             }
-
             updateHUD();
             setTimeout(() => {
               if (state.started) startNewRound();
@@ -3959,9 +3896,6 @@
         attemptRoll();
       }
 
-      /* ==========================================================
-         تخته سنتی + انیمیشن نرم حرکت مهره‌ها
-         ========================================================== */
       function getPointElementById(ptId) {
         if (ptId === "bar") return el.bgBar;
         if (ptId === "off") return el.bgBearOffBtn;
@@ -3975,20 +3909,15 @@
 
         const r1 = fromEl.getBoundingClientRect();
         const r2 = toEl.getBoundingClientRect();
-        const startX = r1.left + r1.width / 2;
-        const startY = r1.top + r1.height / 2;
-        const endX = r2.left + r2.width / 2;
-        const endY = r2.top + r2.height / 2;
-
         const flyer = document.createElement("div");
         flyer.className = `bg-checker-3d bg-flying-checker ${color === "light" ? "light-wood" : "black-stone"}`;
-        flyer.style.left = `${startX}px`;
-        flyer.style.top = `${startY}px`;
+        flyer.style.left = `${r1.left + r1.width / 2}px`;
+        flyer.style.top = `${r1.top + r1.height / 2}px`;
         document.body.appendChild(flyer);
 
         requestAnimationFrame(() => {
-          flyer.style.left = `${endX}px`;
-          flyer.style.top = `${endY}px`;
+          flyer.style.left = `${r2.left + r2.width / 2}px`;
+          flyer.style.top = `${r2.top + r2.height / 2}px`;
           flyer.style.transform = "translate(-50%, -50%) scale(1.06)";
         });
 
@@ -3998,41 +3927,18 @@
       function initBackgammonBoard() {
         const bg = state.bg;
         bg.points = Array.from({ length: 25 }, () => ({ light: 0, black: 0 }));
-        bg.points[24].light = 2;
-        bg.points[13].light = 5;
-        bg.points[8].light = 3;
-        bg.points[6].light = 5;
-
-        bg.points[1].black = 2;
-        bg.points[12].black = 5;
-        bg.points[17].black = 3;
-        bg.points[19].black = 5;
-
-        bg.barLight = 0;
-        bg.barBlack = 0;
-        bg.offLight = 0;
-        bg.offBlack = 0;
-        bg.dice = [];
-        bg.dieFaces = [0, 0];
-        bg.diceColor = "light";
-        bg.turn = "light";
-        bg.selectedFrom = null;
-        bg.stake = 1;
-        bg.rolling = false;
-        bg.openingRollDone = false;
-        bg.openingRoll = null;
-        bg.lastMoveAnim = null;
-        bg.gameOver = false;
+        bg.points[24].light = 2; bg.points[13].light = 5; bg.points[8].light = 3; bg.points[6].light = 5;
+        bg.points[1].black = 2; bg.points[12].black = 5; bg.points[17].black = 3; bg.points[19].black = 5;
+        bg.barLight = 0; bg.barBlack = 0; bg.offLight = 0; bg.offBlack = 0;
+        bg.dice = []; bg.dieFaces = [0, 0]; bg.diceColor = "light"; bg.turn = "light";
+        bg.selectedFrom = null; bg.stake = 1; bg.rolling = false;
+        bg.openingRollDone = false; bg.openingRoll = null; bg.lastMoveAnim = null; bg.gameOver = false;
 
         el.bgStakeVal.textContent = "1";
-        el.bgDie1.textContent = "-";
-        el.bgDie2.textContent = "-";
-        applyDiceColorTheme(el.bgDie1, "light");
-        applyDiceColorTheme(el.bgDie2, "light");
-        el.bgDie1.classList.remove("rolling-a");
-        el.bgDie2.classList.remove("rolling-b");
-        el.bgRollBtn.disabled = true;
-        el.bgBearOffBtn.disabled = true;
+        el.bgDie1.textContent = "-"; el.bgDie2.textContent = "-";
+        applyDiceColorTheme(el.bgDie1, "light"); applyDiceColorTheme(el.bgDie2, "light");
+        el.bgDie1.classList.remove("rolling-a"); el.bgDie2.classList.remove("rolling-b");
+        el.bgRollBtn.disabled = true; el.bgBearOffBtn.disabled = true;
         updateHUD();
         renderBackgammon();
       }
@@ -4101,9 +4007,7 @@
 
         for (const step of uniqueSteps) {
           if (hasBar) {
-            if (isLegalSingleMove(color, "bar", step)) {
-              moves.push({ from: "bar", step, dest: getDestPoint(color, "bar", step) });
-            }
+            if (isLegalSingleMove(color, "bar", step)) moves.push({ from: "bar", step, dest: getDestPoint(color, "bar", step) });
           } else {
             for (let pt = 1; pt <= 24; pt++) {
               const cnt = color === "light" ? bg.points[pt].light : bg.points[pt].black;
@@ -4150,13 +4054,8 @@
         } else {
           const oppCount = color === "light" ? bg.points[dest].black : bg.points[dest].light;
           if (oppCount === 1) {
-            if (color === "light") {
-              bg.points[dest].black = 0;
-              bg.barBlack++;
-            } else {
-              bg.points[dest].light = 0;
-              bg.barLight++;
-            }
+            if (color === "light") { bg.points[dest].black = 0; bg.barBlack++; }
+            else { bg.points[dest].light = 0; bg.barLight++; }
             el.bgStatusLine.textContent = `💥 گشاد زدی! مهره حریف به بار فرستاده شد`;
           } else {
             el.bgStatusLine.textContent = `حرکت با تاس ${step} به خانه ${dest}`;
@@ -4175,11 +4074,8 @@
         }
 
         const remainingMoves = filterForcedMoves(color, bg.dice);
-        if (bg.dice.length === 0 || remainingMoves.length === 0) {
-          endBackgammonTurn();
-        } else if (color === "black" && !state.online.enabled) {
-          setTimeout(() => runBackgammonAI(), 420);
-        }
+        if (bg.dice.length === 0 || remainingMoves.length === 0) endBackgammonTurn();
+        else if (color === "black" && !state.online.enabled) setTimeout(() => runBackgammonAI(), 420);
         return true;
       }
 
@@ -4196,9 +4092,8 @@
         renderBackgammon();
         syncOnlineGameState("bg_turn");
 
-        if (isMyBgTurn()) {
-          el.bgStatusLine.textContent = "نوبت شماست؛ دکمه «ریختن تاس» را بزنید";
-        } else if (!state.online.enabled) {
+        if (isMyBgTurn()) el.bgStatusLine.textContent = "نوبت شماست؛ دکمه «ریختن تاس» را بزنید";
+        else if (!state.online.enabled) {
           el.bgStatusLine.textContent = "نوبت حریف (تاس‌های مشکی)؛ در حال ریختن تاس...";
           setTimeout(() => runBackgammonAI(), 480);
         } else {
@@ -4342,8 +4237,7 @@
         for (let i = 0; i < Math.min(bg.barBlack, 3); i++) {
           const d = document.createElement("div");
           d.className = `bg-checker-3d black-stone ${myColor === "black" && legalMoves.some(m => m.from === "bar") ? "can-move" : ""}`;
-          d.style.width = "22px";
-          d.style.height = "22px";
+          d.style.width = "22px"; d.style.height = "22px";
           el.bgBarTop.appendChild(d);
         }
 
@@ -4351,15 +4245,11 @@
         for (let i = 0; i < Math.min(bg.barLight, 3); i++) {
           const d = document.createElement("div");
           d.className = `bg-checker-3d light-wood ${myColor === "light" && legalMoves.some(m => m.from === "bar") ? "can-move" : ""}`;
-          d.style.width = "22px";
-          d.style.height = "22px";
+          d.style.width = "22px"; d.style.height = "22px";
           el.bgBarBot.appendChild(d);
         }
       }
 
-      /* ==========================================================
-         توابع حکم و شلم با نوبت‌دهی دقیق آنلاین
-         ========================================================== */
       function rankText(rank) { return RANK_LABELS[rank] || String(rank); }
       function getTeam(seat) { return (seat === "bottom" || seat === "top") ? "us" : "them"; }
       function getDeckSizeForCurrentMode() { return state.gameMode === "shelem" && state.withJoker ? 54 : 52; }
@@ -5027,9 +4917,6 @@
 
       function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 
-      /* ==========================================================
-         رویدادهای منوها، پروفایل، صندلی‌ها و بازی
-         ========================================================== */
       let pendingMode = "hokm";
 
       function openMatchModeScreen(mode) {
@@ -5150,11 +5037,7 @@
           playersObj[p.id] = { id: p.id, name: p.name, seatIndex: idx };
         });
 
-        await fbPatch(`rooms/${rid}`, {
-          gameLaunched: true,
-          players: playersObj
-        });
-
+        await fbPatch(`rooms/${rid}`, { gameLaunched: true, players: playersObj });
         stopOnlinePolling();
         startOnlineMatchWithPlayers(rid, Object.values(playersObj), true);
       });
