@@ -985,7 +985,7 @@
     .animate-fly-in { animation: flyInCard 0.38s cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
 
     /* ==========================================================
-       تخته سنتی + انیمیشن یک تاس شروع و حرکت نرم مهره‌ها
+       تخته سنتی + رنگ تاس هم‌رنگ مهره + نمایش ۲ ثانیه‌ای شروع
        ========================================================== */
     .backgammon-stage {
       width: 100%;
@@ -1238,7 +1238,6 @@
       transform: translateY(-2px);
     }
 
-    /* مهره شناور برای انیمیشن نرم حرکت روی تخته */
     .bg-flying-checker {
       position: fixed;
       z-index: 190;
@@ -1248,7 +1247,6 @@
       filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.65));
     }
 
-    /* لایه گرافیکی انداختن یک تاس روی تخته در شروع بازی */
     .bg-opening-die-overlay {
       position: absolute;
       inset: 0;
@@ -1257,41 +1255,77 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      background: rgba(8, 5, 2, 0.38);
+      gap: 10px;
+      background: rgba(8, 5, 2, 0.46);
+      backdrop-filter: blur(2px);
       border-radius: 13px;
       pointer-events: none;
+      padding: 12px;
     }
 
     .bg-opening-die-overlay.show {
       display: flex;
     }
 
-    .bg-single-die-box {
-      width: 68px;
-      height: 68px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #fffdf9 0%, #f4e8ce 65%, #d9c294 100%);
-      border: 2px solid #ffffff;
-      box-shadow: 0 7px 0 #8f7242, 0 16px 28px rgba(0, 0, 0, 0.65);
+    .bg-opening-pair {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.65rem;
+      gap: 16px;
+    }
+
+    .bg-opening-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bg-opening-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .bg-single-die-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
       font-weight: 900;
-      color: #1c1917;
       transform-style: preserve-3d;
     }
 
+    .bg-single-die-box.die-light {
+      background: radial-gradient(circle at 30% 25%, #f7d7a8 0%, #c68b49 62%, #824f1e 100%);
+      border: 2px solid #ffe4bc;
+      color: #2e1504;
+      box-shadow: 0 7px 0 #593310, 0 15px 25px rgba(0, 0, 0, 0.65);
+    }
+
+    .bg-single-die-box.die-black {
+      background: radial-gradient(circle at 30% 25%, #5c6270 0%, #232730 62%, #0c0e12 100%);
+      border: 2px solid #9aa3b8;
+      color: #ffd166;
+      box-shadow: 0 7px 0 #07080a, 0 15px 25px rgba(0, 0, 0, 0.7);
+    }
+
     .bg-single-die-box.animating {
-      animation: singleDieSmoothRoll 0.95s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: singleDieSmoothRoll 0.85s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     @keyframes singleDieSmoothRoll {
       0%   { transform: translateY(0px) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
-      25%  { transform: translateY(-18px) scale(1.18) rotateX(180deg) rotateY(150deg) rotateZ(-22deg); }
+      25%  { transform: translateY(-16px) scale(1.14) rotateX(180deg) rotateY(150deg) rotateZ(-20deg); }
       50%  { transform: translateY(4px) scale(0.96) rotateX(320deg) rotateY(310deg) rotateZ(18deg); }
-      75%  { transform: translateY(-12px) scale(1.12) rotateX(470deg) rotateY(520deg) rotateZ(-14deg); }
+      75%  { transform: translateY(-11px) scale(1.1) rotateX(470deg) rotateY(520deg) rotateZ(-14deg); }
       100% { transform: translateY(0px) scale(1) rotateX(720deg) rotateY(720deg) rotateZ(0deg); }
     }
 
@@ -1299,10 +1333,11 @@
       background: var(--glass);
       border: 1.5px solid var(--accent);
       color: var(--text-main);
-      padding: 4px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
+      text-align: center;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
     }
 
@@ -1332,17 +1367,27 @@
       width: 40px;
       height: 40px;
       border-radius: 11px;
-      background: linear-gradient(145deg, #fffdf9 0%, #f1e6cf 65%, #d6c39c 100%);
-      border: 1.5px solid #fff;
-      box-shadow: 0 5px 0 #9c845a, 0 8px 15px rgba(0, 0, 0, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 1.05rem;
       font-weight: 900;
-      color: #1c1917;
       transform-style: preserve-3d;
-      transition: transform 0.22s ease, opacity 0.2s ease;
+      transition: transform 0.22s ease, opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .bg-die-3d.die-light {
+      background: radial-gradient(circle at 30% 25%, #f7d7a8 0%, #c68b49 62%, #824f1e 100%);
+      border: 1.5px solid #ffe4bc;
+      color: #2e1504;
+      box-shadow: 0 5px 0 #593310, 0 8px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .bg-die-3d.die-black {
+      background: radial-gradient(circle at 30% 25%, #5c6270 0%, #232730 62%, #0c0e12 100%);
+      border: 1.5px solid #9aa3b8;
+      color: #ffd166;
+      box-shadow: 0 5px 0 #07080a, 0 8px 15px rgba(0, 0, 0, 0.65);
     }
 
     .bg-die-3d.rolling-a {
@@ -2123,16 +2168,25 @@
           </div>
 
           <div class="bg-opening-die-overlay" id="bgOpeningDieOverlay">
-            <div class="bg-single-die-box" id="bgOpeningSingleDie">-</div>
-            <div class="bg-opening-die-caption" id="bgOpeningDieCaption">انداختن یک تاس برای تعیین شروع‌کننده (تاس کمتر شروع می‌کند)</div>
+            <div class="bg-opening-pair">
+              <div class="bg-opening-slot">
+                <div class="bg-single-die-box die-light" id="bgOpeningDieLight">-</div>
+                <span class="bg-opening-lbl" id="bgOpeningLblLight">روشن</span>
+              </div>
+              <div class="bg-opening-slot">
+                <div class="bg-single-die-box die-black" id="bgOpeningDieBlack">-</div>
+                <span class="bg-opening-lbl" id="bgOpeningLblBlack">مشکی</span>
+              </div>
+            </div>
+            <div class="bg-opening-die-caption" id="bgOpeningDieCaption">انداختن تاس برای تعیین شروع‌کننده (تاس کمتر شروع می‌کند)</div>
           </div>
         </div>
       </div>
 
       <div class="bg-controls-bar">
         <div class="bg-dice-group">
-          <div class="bg-die-3d" id="bgDie1">-</div>
-          <div class="bg-die-3d" id="bgDie2">-</div>
+          <div class="bg-die-3d die-light" id="bgDie1" title="تاس اول">-</div>
+          <div class="bg-die-3d die-light" id="bgDie2" title="تاس دوم">-</div>
         </div>
 
         <div class="bg-action-btns">
@@ -2232,7 +2286,6 @@
         6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]]
       };
 
-      // ترتیب صندلی‌ها در میز ۴ نفره (۰: شما/پایین، ۱: راست، ۲: بالا/یار، ۳: چپ)
       const SEATS = ["bottom", "right", "top", "left"];
       const TARGET_ROUNDS = 7;
       const BID_DISPLAY_MS = 1200;
@@ -2276,11 +2329,11 @@
           type: null,
           roomId: null,
           isOwner: false,
-          mySeatIndex: 0, // ایندکس واقعی من در آرایه بازیکنان اتاق (0..3 یا 0..1)
+          mySeatIndex: 0,
           players: [],
           pollTimer: null,
           lastSyncRev: 0,
-          lastAnimSig: ""
+          lastOpeningSeq: 0
         },
 
         bg: {
@@ -2291,11 +2344,13 @@
           offBlack: 0,
           dice: [],
           dieFaces: [0, 0],
-          turn: "light", // "light" = بازیکن 0 ، "black" = بازیکن 1
+          diceColor: "light",
+          turn: "light",
           selectedFrom: null,
           stake: 1,
           rolling: false,
           openingRollDone: false,
+          openingRoll: null,
           lastMoveAnim: null,
           gameOver: false
         }
@@ -2400,7 +2455,10 @@
         bgBarTop: document.getElementById("bgBarTop"),
         bgBarBot: document.getElementById("bgBarBot"),
         bgOpeningDieOverlay: document.getElementById("bgOpeningDieOverlay"),
-        bgOpeningSingleDie: document.getElementById("bgOpeningSingleDie"),
+        bgOpeningDieLight: document.getElementById("bgOpeningDieLight"),
+        bgOpeningDieBlack: document.getElementById("bgOpeningDieBlack"),
+        bgOpeningLblLight: document.getElementById("bgOpeningLblLight"),
+        bgOpeningLblBlack: document.getElementById("bgOpeningLblBlack"),
         bgOpeningDieCaption: document.getElementById("bgOpeningDieCaption"),
         bgDie1: document.getElementById("bgDie1"),
         bgDie2: document.getElementById("bgDie2"),
@@ -2445,9 +2503,7 @@
           opts.body = JSON.stringify(data);
         }
         const res = await fetch(url, opts);
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       }
 
@@ -2456,14 +2512,8 @@
       const fbPatch = (path, data) => fbRequest("PATCH", path, data);
       const fbDelete = (path) => fbRequest("DELETE", path);
 
-      function getRequiredPlayersForMode(mode) {
-        return mode === "backgammon" ? 2 : 4;
-      }
-
-      function sanitizeRoomId(raw) {
-        return String(raw || "").trim().replace(/[^a-zA-Z0-9_\-\u0600-\u06FF]/g, "").slice(0, 24);
-      }
-
+      function getRequiredPlayersForMode(mode) { return mode === "backgammon" ? 2 : 4; }
+      function sanitizeRoomId(raw) { return String(raw || "").trim().replace(/[^a-zA-Z0-9_\-\u0600-\u06FF]/g, "").slice(0, 24); }
       function getPlayerDisplayName() {
         const val = (el.roomPlayerNameInput?.value || "").trim();
         return val || ("بازیکن_" + CLIENT_ID.slice(-4));
@@ -2478,14 +2528,9 @@
 
       async function cleanupMyQueueAndRoom(deleteRoomIfOwner = false) {
         stopOnlinePolling();
-        try {
-          await fbDelete(`randomQueue/${pendingMode}/${CLIENT_ID}`);
-        } catch (_) {}
-
+        try { await fbDelete(`randomQueue/${pendingMode}/${CLIENT_ID}`); } catch (_) {}
         if (deleteRoomIfOwner && state.online.roomId && state.online.isOwner) {
-          try {
-            await fbDelete(`rooms/${state.online.roomId}`);
-          } catch (_) {}
+          try { await fbDelete(`rooms/${state.online.roomId}`); } catch (_) {}
         }
       }
 
@@ -2493,9 +2538,7 @@
         if (!state.online.roomId || !state.online.isOwner) return;
         const rid = state.online.roomId;
         stopOnlinePolling();
-        try {
-          await fbDelete(`rooms/${rid}`);
-        } catch (_) {}
+        try { await fbDelete(`rooms/${rid}`); } catch (_) {}
         state.online.enabled = false;
         state.online.roomId = null;
         state.online.isOwner = false;
@@ -2507,7 +2550,6 @@
         el.roomManagerScreen.classList.remove("hidden");
       }
 
-      /* نگاشت صندلی جهانی (0..3) به جایگاه بصری صفحه هر کاربر */
       function globalIndexToLocalSeat(globalIdx) {
         if (!state.online.enabled) return SEATS[globalIdx % 4];
         const total = state.online.players.length || 4;
@@ -2522,9 +2564,13 @@
       }
 
       function isMyBgTurn() {
-        const activeColor = state.bg.turn;
-        if (!state.online.enabled) return activeColor === "light";
-        return activeColor === getMyBgColor();
+        if (!state.online.enabled) return state.bg.turn === "light";
+        return state.bg.turn === getMyBgColor();
+      }
+
+      function applyDiceColorTheme(dieEl, color) {
+        dieEl.classList.remove("die-light", "die-black");
+        dieEl.classList.add(color === "black" ? "die-black" : "die-light");
       }
 
       async function syncOnlineGameState(actionTag = "update") {
@@ -2554,9 +2600,7 @@
           updatedAt: Date.now()
         };
 
-        try {
-          await fbPatch(`rooms/${state.online.roomId}`, { gameState: payload });
-        } catch (_) {}
+        try { await fbPatch(`rooms/${state.online.roomId}`, { gameState: payload }); } catch (_) {}
       }
 
       function applyRemoteGameState(remote) {
@@ -2580,10 +2624,20 @@
 
         if (remote.bg) {
           const prevAnim = state.bg.lastMoveAnim;
+          const prevOpenSeq = state.bg.openingRoll?.seq || 0;
           state.bg = { ...state.bg, ...remote.bg };
+
+          if (state.bg.openingRoll && state.bg.openingRoll.seq !== prevOpenSeq) {
+            showOpeningRollResultFromData(state.bg.openingRoll);
+          } else if (state.bg.openingRollDone) {
+            el.bgOpeningDieOverlay.classList.remove("show");
+          }
+
           if (state.bg.dieFaces && state.bg.dieFaces.length === 2) {
             el.bgDie1.textContent = state.bg.dieFaces[0] || "-";
             el.bgDie2.textContent = state.bg.dieFaces[1] || "-";
+            applyDiceColorTheme(el.bgDie1, state.bg.diceColor || state.bg.turn);
+            applyDiceColorTheme(el.bgDie2, state.bg.diceColor || state.bg.turn);
           }
           el.bgStakeVal.textContent = String(state.bg.stake || 1);
 
@@ -2628,6 +2682,10 @@
         el.nameBottom.textContent = ordered[0]?.name || "شما";
         if (state.gameMode === "backgammon") {
           el.nameTop.textContent = ordered[1]?.name || "حریف";
+          const p0Name = playersArr[0]?.name || "بازیکن روشن";
+          const p1Name = playersArr[1]?.name || "بازیکن مشکی";
+          el.bgOpeningLblLight.textContent = `روشن (${p0Name})`;
+          el.bgOpeningLblBlack.textContent = `مشکی (${p1Name})`;
         } else {
           el.nameRight.textContent = ordered[1]?.name || "بازیکن ۲";
           el.nameTop.textContent = ordered[2]?.name || "یار";
@@ -2665,8 +2723,9 @@
             await runOpeningSingleDieRoll();
           } else {
             el.bgOpeningDieOverlay.classList.add("show");
-            el.bgOpeningDieCaption.textContent = "در حال انداختن یک تاس برای تعیین شروع‌کننده...";
-            el.bgOpeningSingleDie.classList.add("animating");
+            el.bgOpeningDieLight.classList.add("animating");
+            el.bgOpeningDieBlack.classList.add("animating");
+            el.bgOpeningDieCaption.textContent = "در حال انداختن تاس برای تعیین شروع‌کننده (تاس کمتر شروع می‌کند)...";
           }
         } else {
           state.roundsWon = { us: 0, them: 0 };
@@ -2859,11 +2918,7 @@
         state.online.pollTimer = setInterval(async () => {
           try {
             let myEntry = null;
-            try {
-              myEntry = await fbGet(`randomQueue/${pendingMode}/${CLIENT_ID}`);
-            } catch (_) {
-              return;
-            }
+            try { myEntry = await fbGet(`randomQueue/${pendingMode}/${CLIENT_ID}`); } catch (_) { return; }
 
             if (myEntry && myEntry.matchedRoomId) {
               const roomSnap = await fbGet(`rooms/${myEntry.matchedRoomId}`);
@@ -2877,11 +2932,7 @@
             }
 
             let queueSnap = null;
-            try {
-              queueSnap = await fbGet(`randomQueue/${pendingMode}`);
-            } catch (_) {
-              return;
-            }
+            try { queueSnap = await fbGet(`randomQueue/${pendingMode}`); } catch (_) { return; }
 
             const waitingList = queueSnap
               ? Object.values(queueSnap)
@@ -2917,9 +2968,7 @@
               });
 
               for (const p of group) {
-                try {
-                  await fbPatch(`randomQueue/${pendingMode}/${p.id}`, { matchedRoomId: matchRoomId });
-                } catch (_) {}
+                try { await fbPatch(`randomQueue/${pendingMode}/${p.id}`, { matchedRoomId: matchRoomId }); } catch (_) {}
               }
 
               stopOnlinePolling();
@@ -3002,28 +3051,44 @@
         return Math.floor(Math.random() * 6) + 1;
       }
 
-      /* انداختن یک تاس با انیمیشن نرم و گرافیکی در شروع تخته نرد (تاس کمتر شروع می‌کند) */
+      function showOpeningRollResultFromData(openData) {
+        if (!openData) return;
+        el.bgOpeningDieLight.classList.remove("animating");
+        el.bgOpeningDieBlack.classList.remove("animating");
+        el.bgOpeningDieLight.textContent = String(openData.dLight);
+        el.bgOpeningDieBlack.textContent = String(openData.dBlack);
+        el.bgOpeningDieOverlay.classList.add("show");
+        el.bgOpeningDieCaption.textContent = openData.caption || "نتیجه تاس شروع";
+      }
+
+      /* انداختن تاس برای شروع تخته نرد: هر تاس رنگ مهره خودش، نمایش ۲ ثانیه‌ای نتیجه، شروع با تاس کمتر */
       async function runOpeningSingleDieRoll() {
         const bg = state.bg;
         bg.openingRollDone = false;
         bg.rolling = true;
         el.bgRollBtn.disabled = true;
         el.bgOpeningDieOverlay.classList.add("show");
-        el.bgOpeningSingleDie.classList.add("animating");
-        el.bgOpeningDieCaption.textContent = "پرتاب یک تاس برای شروع بازی (هرکس تاس کمتر بیاورد شروع می‌کند)...";
+        el.bgOpeningDieLight.classList.add("animating");
+        el.bgOpeningDieBlack.classList.add("animating");
+        el.bgOpeningDieCaption.textContent = "پرتاب تاس برای تعیین شروع‌کننده (تاس کمتر شروع می‌کند)...";
 
         while (true) {
-          const dA = randomDieFace();
-          const dB = randomDieFace();
+          const dLight = randomDieFace();
+          const dBlack = randomDieFace();
 
           const start = performance.now();
           let lastTick = 0;
           await new Promise(resolve => {
             const frame = (now) => {
-              if (now - start < 950) {
-                if (now - lastTick > 70) {
+              if (!state.started || state.gameMode !== "backgammon") {
+                resolve();
+                return;
+              }
+              if (now - start < 900) {
+                if (now - lastTick > 65) {
                   lastTick = now;
-                  el.bgOpeningSingleDie.textContent = String(randomDieFace());
+                  el.bgOpeningDieLight.textContent = String(randomDieFace());
+                  el.bgOpeningDieBlack.textContent = String(randomDieFace());
                 }
                 requestAnimationFrame(frame);
               } else {
@@ -3033,37 +3098,50 @@
             requestAnimationFrame(frame);
           });
 
-          el.bgOpeningSingleDie.classList.remove("animating");
-          el.bgOpeningSingleDie.textContent = `${dA} | ${dB}`;
+          if (!state.started || state.gameMode !== "backgammon") return;
 
-          if (dA === dB) {
-            el.bgOpeningDieCaption.textContent = `هر دو ${dA} آمدند! دوباره یک تاس می‌اندازیم...`;
-            await sleep(800);
-            el.bgOpeningSingleDie.classList.add("animating");
+          el.bgOpeningDieLight.classList.remove("animating");
+          el.bgOpeningDieBlack.classList.remove("animating");
+          el.bgOpeningDieLight.textContent = String(dLight);
+          el.bgOpeningDieBlack.textContent = String(dBlack);
+
+          if (dLight === dBlack) {
+            const tieMsg = `هر دو تاس ${dLight} آمدند! دوباره تاس می‌اندازیم...`;
+            el.bgOpeningDieCaption.textContent = tieMsg;
+            bg.openingRoll = { seq: Date.now(), dLight, dBlack, caption: tieMsg };
+            if (state.online.enabled) await syncOnlineGameState("bg_opening_tie");
+            await sleep(1100);
+            el.bgOpeningDieLight.classList.add("animating");
+            el.bgOpeningDieBlack.classList.add("animating");
             continue;
           }
 
-          // هرکس تاس کمتری آورد بازی را شروع می‌کند
-          const player1Starts = dA < dB;
-          bg.turn = player1Starts ? "light" : "black";
+          const lightStarts = dLight < dBlack;
+          bg.turn = lightStarts ? "light" : "black";
+          const starterTitle = lightStarts
+            ? `مهره روشن (تاس ${dLight} < ${dBlack})`
+            : `مهره مشکی (تاس ${dBlack} < ${dLight})`;
+          const resultCaption = `تاس کمتر: ${starterTitle} — شروع بازی با ${lightStarts ? "روشن" : "مشکی"}`;
+
+          el.bgOpeningDieCaption.textContent = resultCaption;
+          bg.openingRoll = { seq: Date.now(), dLight, dBlack, caption: resultCaption };
+          if (state.online.enabled) await syncOnlineGameState("bg_opening_result");
+
+          // نمایش ۲ ثانیه‌ای نتیجه تاس شروع تا مشخص شود شروع با کیست
+          await sleep(2000);
+          if (!state.started || state.gameMode !== "backgammon") return;
+
           bg.openingRollDone = true;
           bg.rolling = false;
-
-          const starterText = state.online.enabled
-            ? (player1Starts ? `${el.nameBottom.textContent} (تاس ${dA})` : `${el.nameTop.textContent} (تاس ${dB})`)
-            : (player1Starts ? `شما (تاس ${dA})` : `حریف (تاس ${dB})`);
-
-          el.bgOpeningDieCaption.textContent = `تاس کمتر: ${starterText} — بازی شروع می‌شود!`;
-          await sleep(1100);
           el.bgOpeningDieOverlay.classList.remove("show");
           el.bgRollBtn.disabled = !isMyBgTurn();
           el.bgStatusLine.textContent = isMyBgTurn()
-            ? `شروع با شما (تاس کمتر: ${player1Starts ? dA : dB})؛ دکمه «ریختن تاس» را بزنید`
-            : `شروع با حریف (تاس کمتر: ${player1Starts ? dA : dB})؛ در انتظار نوبت شما...`;
+            ? `شروع با شما (${starterTitle})؛ دکمه «ریختن تاس» را بزنید`
+            : `شروع با حریف (${starterTitle})؛ در انتظار نوبت...`;
 
           renderBackgammon();
           if (state.online.enabled) {
-            await syncOnlineGameState("bg_opening_die");
+            await syncOnlineGameState("bg_opening_done");
           } else if (bg.turn === "black") {
             setTimeout(() => runBackgammonAI(), 450);
           }
@@ -3071,21 +3149,24 @@
         }
       }
 
-      function roll3DBackgammonDice(onLanded) {
+      /* ریختن ۲ تاس به رنگ مهره بازیکن فعال و نمایش واضح نتیجه برای همه */
+      function roll3DBackgammonDice(rollerColor, onLanded) {
         const bg = state.bg;
         if (bg.rolling) return;
         bg.rolling = true;
+        bg.diceColor = rollerColor;
         el.bgRollBtn.disabled = true;
+
+        applyDiceColorTheme(el.bgDie1, rollerColor);
+        applyDiceColorTheme(el.bgDie2, rollerColor);
 
         const finalD1 = randomDieFace();
         const finalD2 = randomDieFace();
 
-        el.bgDie1.classList.remove("used");
-        el.bgDie2.classList.remove("used");
         el.bgDie1.classList.add("rolling-a");
         el.bgDie2.classList.add("rolling-b");
 
-        const duration = 850 + Math.floor(Math.random() * 250);
+        const duration = 850 + Math.floor(Math.random() * 200);
         const start = performance.now();
         let lastTick = 0;
 
@@ -3248,9 +3329,7 @@
           flyer.style.transform = "translate(-50%, -50%) scale(1.06)";
         });
 
-        setTimeout(() => {
-          flyer.remove();
-        }, 450);
+        setTimeout(() => { flyer.remove(); }, 450);
       }
 
       function initBackgammonBoard() {
@@ -3272,17 +3351,21 @@
         bg.offBlack = 0;
         bg.dice = [];
         bg.dieFaces = [0, 0];
+        bg.diceColor = "light";
         bg.turn = "light";
         bg.selectedFrom = null;
         bg.stake = 1;
         bg.rolling = false;
         bg.openingRollDone = false;
+        bg.openingRoll = null;
         bg.lastMoveAnim = null;
         bg.gameOver = false;
 
         el.bgStakeVal.textContent = "1";
         el.bgDie1.textContent = "-";
         el.bgDie2.textContent = "-";
+        applyDiceColorTheme(el.bgDie1, "light");
+        applyDiceColorTheme(el.bgDie2, "light");
         el.bgDie1.classList.remove("rolling-a");
         el.bgDie2.classList.remove("rolling-b");
         el.bgRollBtn.disabled = true;
@@ -3295,27 +3378,18 @@
         const bg = state.bg;
         if (color === "light") {
           if (bg.barLight > 0) return false;
-          for (let i = 7; i <= 24; i++) {
-            if (bg.points[i].light > 0) return false;
-          }
+          for (let i = 7; i <= 24; i++) if (bg.points[i].light > 0) return false;
           return true;
         } else {
           if (bg.barBlack > 0) return false;
-          for (let i = 1; i <= 18; i++) {
-            if (bg.points[i].black > 0) return false;
-          }
+          for (let i = 1; i <= 18; i++) if (bg.points[i].black > 0) return false;
           return true;
         }
       }
 
       function getDestPoint(color, fromPt, step) {
-        if (color === "light") {
-          if (fromPt === "bar") return 25 - step;
-          return fromPt - step;
-        } else {
-          if (fromPt === "bar") return step;
-          return fromPt + step;
-        }
+        if (color === "light") return fromPt === "bar" ? 25 - step : fromPt - step;
+        return fromPt === "bar" ? step : fromPt + step;
       }
 
       function canBearOffExactOrHigher(color, fromPt, step) {
@@ -3325,9 +3399,7 @@
           const target = fromPt - step;
           if (target === 0) return true;
           if (target < 0) {
-            for (let p = fromPt + 1; p <= 6; p++) {
-              if (bg.points[p].light > 0) return false;
-            }
+            for (let p = fromPt + 1; p <= 6; p++) if (bg.points[p].light > 0) return false;
             return true;
           }
           return false;
@@ -3335,9 +3407,7 @@
           const target = fromPt + step;
           if (target === 25) return true;
           if (target > 25) {
-            for (let p = fromPt - 1; p >= 19; p--) {
-              if (bg.points[p].black > 0) return false;
-            }
+            for (let p = fromPt - 1; p >= 19; p--) if (bg.points[p].black > 0) return false;
             return true;
           }
           return false;
@@ -3410,12 +3480,7 @@
 
         bg.dice.splice(idx, 1);
         bg.selectedFrom = null;
-        bg.lastMoveAnim = {
-          seq: Date.now() + Math.random(),
-          color,
-          from: fromPt,
-          dest: visualDest
-        };
+        bg.lastMoveAnim = { seq: Date.now() + Math.random(), color, from: fromPt, dest: visualDest };
 
         if (isOff) {
           if (color === "light") bg.offLight++;
@@ -3462,6 +3527,9 @@
         bg.dice = [];
         bg.selectedFrom = null;
         bg.turn = bg.turn === "light" ? "black" : "light";
+        bg.diceColor = bg.turn;
+        applyDiceColorTheme(el.bgDie1, bg.turn);
+        applyDiceColorTheme(el.bgDie2, bg.turn);
         el.bgRollBtn.disabled = !isMyBgTurn() || bg.rolling;
         el.bgBearOffBtn.disabled = true;
         renderBackgammon();
@@ -3470,7 +3538,7 @@
         if (isMyBgTurn()) {
           el.bgStatusLine.textContent = "نوبت شماست؛ دکمه «ریختن تاس» را بزنید";
         } else if (!state.online.enabled) {
-          el.bgStatusLine.textContent = "نوبت حریف (مهره‌های مشکی)؛ در حال ریختن تاس...";
+          el.bgStatusLine.textContent = "نوبت حریف (تاس‌های مشکی)؛ در حال ریختن تاس...";
           setTimeout(() => runBackgammonAI(), 480);
         } else {
           el.bgStatusLine.textContent = "نوبت حریف آنلاین است؛ منتظر بمانید...";
@@ -3482,10 +3550,10 @@
         const bg = state.bg;
 
         if (bg.dice.length === 0) {
-          roll3DBackgammonDice((d1, d2) => {
+          roll3DBackgammonDice("black", (d1, d2) => {
             if (!state.started || state.gameMode !== "backgammon" || state.bg.gameOver) return;
-            el.bgStatusLine.textContent = `حریف تاس انداخت: ${d1} و ${d2}`;
-            setTimeout(() => runBackgammonAI(), 380);
+            el.bgStatusLine.textContent = `حریف (مشکی) تاس انداخت: ${d1} و ${d2}`;
+            setTimeout(() => runBackgammonAI(), 650);
           });
           return;
         }
@@ -3493,7 +3561,7 @@
         const legal = filterForcedMoves("black", bg.dice);
         if (legal.length === 0) {
           el.bgStatusLine.textContent = "حریف حرکت ممکنی نداشت؛ نوبت به شما رسید";
-          setTimeout(() => endBackgammonTurn(), 650);
+          setTimeout(() => endBackgammonTurn(), 750);
           return;
         }
 
@@ -3501,7 +3569,7 @@
         setTimeout(() => {
           if (!state.started || state.gameMode !== "backgammon" || state.bg.gameOver) return;
           executeBackgammonMove("black", chosen.from, chosen.step);
-        }, 420);
+        }, 450);
       }
 
       function finishBackgammonMatch(winnerColor) {
@@ -3524,6 +3592,9 @@
         const bg = state.bg;
         const myColor = getMyBgColor();
         const myTurnNow = isMyBgTurn() && bg.openingRollDone;
+
+        applyDiceColorTheme(el.bgDie1, bg.diceColor || bg.turn);
+        applyDiceColorTheme(el.bgDie2, bg.diceColor || bg.turn);
 
         const configs = [
           { container: el.bgRowTopRight, pts: [13, 14, 15, 16, 17, 18], isTop: true },
@@ -3575,12 +3646,8 @@
             for (let c = 0; c < visibleCount; c++) {
               const chk = document.createElement("div");
               chk.className = `bg-checker-3d ${colorType === "light" ? "light-wood" : "black-stone"}`;
-              if (colorType === myColor && legalMoves.some(m => m.from === ptNum)) {
-                chk.classList.add("can-move");
-              }
-              if (c === visibleCount - 1 && count > 5) {
-                chk.textContent = String(count);
-              }
+              if (colorType === myColor && legalMoves.some(m => m.from === ptNum)) chk.classList.add("can-move");
+              if (c === visibleCount - 1 && count > 5) chk.textContent = String(count);
               stackEl.appendChild(chk);
             }
 
@@ -3659,9 +3726,7 @@
       function createInitialDeck() {
         const deck = [];
         for (const suit of SUITS) {
-          for (const rank of RANKS) {
-            deck.push({ id: `${suit}-${rank}`, suit, rank, isJoker: false });
-          }
+          for (const rank of RANKS) deck.push({ id: `${suit}-${rank}`, suit, rank, isJoker: false });
         }
         if (state.gameMode === "shelem" && state.withJoker) {
           deck.push({ id: "joker-1", suit: "joker", rank: 99, isJoker: true });
@@ -4064,9 +4129,7 @@
         }
 
         let cursor = state.bidding.turnCursor % 4;
-        while (passed.includes(cursor)) {
-          cursor = (cursor + 1) % 4;
-        }
+        while (passed.includes(cursor)) cursor = (cursor + 1) % 4;
         state.bidding.turnCursor = cursor;
 
         const nextBid = state.bidding.currentBid === 0 ? minBid : state.bidding.currentBid + 5;
@@ -4440,9 +4503,7 @@
       el.passBidBtn.addEventListener("click", async () => {
         el.shelemBidModal.classList.remove("show");
         const actorIdx = state.online.enabled ? state.online.mySeatIndex : 0;
-        if (!state.bidding.passedIndices.includes(actorIdx)) {
-          state.bidding.passedIndices.push(actorIdx);
-        }
+        if (!state.bidding.passedIndices.includes(actorIdx)) state.bidding.passedIndices.push(actorIdx);
         state.bidding.turnCursor = (actorIdx + 1) % 4;
         updateHUD();
         await syncOnlineGameState("shelem_bid_pass");
@@ -4465,8 +4526,8 @@
       el.bgRollBtn.addEventListener("click", () => {
         const bg = state.bg;
         if (!isMyBgTurn() || !bg.openingRollDone || bg.gameOver || bg.dice.length > 0 || bg.rolling) return;
-        roll3DBackgammonDice(async (d1, d2) => {
-          const myColor = getMyBgColor();
+        const myColor = getMyBgColor();
+        roll3DBackgammonDice(myColor, async (d1, d2) => {
           const legal = filterForcedMoves(myColor, bg.dice);
           await syncOnlineGameState("bg_roll");
           if (legal.length === 0) {
