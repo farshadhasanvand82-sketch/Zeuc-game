@@ -757,9 +757,15 @@
       max-height: 100dvh;
       display: grid;
       grid-template-rows: auto minmax(0, 1fr) auto;
-      padding: 6px 8px 14px;
+      padding: 6px 8px 12px;
       gap: 4px;
       overflow: hidden;
+    }
+
+    .app.bg-mode {
+      grid-template-rows: auto minmax(0, 1fr);
+      padding: 5px 6px 8px;
+      gap: 4px;
     }
 
     .hud-top {
@@ -1265,35 +1271,36 @@
 
     .animate-fly-in { animation: flyInCard 0.38s cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
 
+    /* ================= استاندارد بزرگ و واضح تخته سنتی ================= */
     .backgammon-stage {
       width: 100%;
       height: 100%;
       min-height: 0;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
       align-items: center;
-      justify-content: center;
+      justify-items: center;
       gap: 6px;
-      padding: 2px 4px;
+      padding: 2px 2px 0;
     }
 
     .backgammon-stage.hidden { display: none; }
 
     .bg-board-frame {
       position: relative;
-      width: min(98vw, 760px);
-      height: min(100%, 425px);
-      min-height: 250px;
-      border-radius: 20px;
-      padding: 11px;
+      width: min(99.2vw, 920px);
+      height: 100%;
+      min-height: 310px;
+      border-radius: 22px;
+      padding: 12px;
       background:
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 8px),
-        linear-gradient(155deg, #5c3317 0%, #3b1e0b 48%, #261205 100%);
-      border: 3px solid #c99746;
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 2px, transparent 2px, transparent 8px),
+        linear-gradient(155deg, #633718 0%, #3f200c 48%, #261205 100%);
+      border: 3px solid #d9a44c;
       box-shadow:
-        0 18px 45px rgba(0, 0, 0, 0.65),
-        inset 0 0 0 2px #7a4b1e,
-        inset 0 0 24px rgba(0, 0, 0, 0.6);
+        0 20px 48px rgba(0, 0, 0, 0.7),
+        inset 0 0 0 2px #855221,
+        inset 0 0 26px rgba(0, 0, 0, 0.65);
       display: flex;
       flex-direction: column;
     }
@@ -1302,17 +1309,17 @@
       position: relative;
       flex: 1;
       min-height: 0;
-      border-radius: 13px;
-      padding: 6px 7px;
+      border-radius: 14px;
+      padding: 7px 8px;
       background:
-        radial-gradient(circle at 25% 50%, rgba(212, 163, 89, 0.14), transparent 55%),
-        radial-gradient(circle at 75% 50%, rgba(212, 163, 89, 0.14), transparent 55%),
-        linear-gradient(180deg, #4b2810 0%, #361b09 50%, #4b2810 100%);
-      border: 2px solid rgba(246, 196, 83, 0.55);
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.65);
+        radial-gradient(circle at 25% 50%, rgba(212, 163, 89, 0.16), transparent 55%),
+        radial-gradient(circle at 75% 50%, rgba(212, 163, 89, 0.16), transparent 55%),
+        linear-gradient(180deg, #4e2a11 0%, #371c09 50%, #4e2a11 100%);
+      border: 2px solid rgba(246, 196, 83, 0.65);
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.7);
       display: grid;
-      grid-template-columns: 1fr 34px 1fr;
-      gap: 6px;
+      grid-template-columns: 1fr 38px 1fr;
+      gap: 7px;
     }
 
     .bg-persian-trim::before,
@@ -1321,9 +1328,9 @@
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 0.62rem;
+      font-size: 0.66rem;
       letter-spacing: 4px;
-      color: rgba(246, 196, 83, 0.65);
+      color: rgba(246, 196, 83, 0.75);
       pointer-events: none;
       z-index: 4;
     }
@@ -1333,7 +1340,7 @@
     .bg-half {
       display: grid;
       grid-template-rows: 1fr 1fr;
-      gap: 4px;
+      gap: 6px;
       min-height: 0;
     }
 
@@ -1351,35 +1358,53 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding: 1px 1px 0;
+      padding: 2px 1px;
       cursor: pointer;
-      border-radius: 6px;
-      transition: background 0.16s ease;
-      overflow: hidden;
+      border-radius: 7px;
+      transition: background 0.16s ease, box-shadow 0.16s ease;
+      overflow: visible;
     }
 
     .bg-row.bottom .bg-point {
       justify-content: flex-end;
-      padding: 0 1px 1px;
     }
 
     .bg-point.selectable-target {
-      background: rgba(246, 196, 83, 0.22);
-      box-shadow: inset 0 0 0 1.5px var(--accent);
+      background: rgba(94, 234, 212, 0.24);
+      box-shadow: inset 0 0 0 2px #5eead4, 0 0 12px rgba(94, 234, 212, 0.35);
+      z-index: 8;
     }
 
     .bg-point.selected-source {
-      background: rgba(94, 234, 212, 0.22);
-      box-shadow: inset 0 0 0 1.5px #5eead4;
+      background: rgba(246, 196, 83, 0.25);
+      box-shadow: inset 0 0 0 2px var(--accent);
+      z-index: 7;
+    }
+
+    .bg-move-chip {
+      position: relative;
+      z-index: 12;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #062117;
+      border: 1px solid #5eead4;
+      color: #a7f3d0;
+      font-size: 0.56rem;
+      font-weight: 900;
+      line-height: 1.25;
+      white-space: nowrap;
+      pointer-events: none;
+      margin: 1px 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
     }
 
     .bg-tri {
       position: absolute;
       left: 5%;
       right: 5%;
-      height: 86%;
+      height: 88%;
       pointer-events: none;
-      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.4));
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
     }
 
     .bg-row.top .bg-tri {
@@ -1393,94 +1418,97 @@
     }
 
     .bg-tri.warm {
-      background: linear-gradient(180deg, #d89b48 0%, #9e6320 100%);
+      background: linear-gradient(180deg, #e2a550 0%, #a56722 100%);
     }
 
     .bg-tri.dark {
-      background: linear-gradient(180deg, #5e2715 0%, #341208 100%);
+      background: linear-gradient(180deg, #682b17 0%, #361308 100%);
     }
 
     .bg-point-num {
       position: relative;
-      z-index: 3;
-      font-size: 0.5rem;
-      font-weight: 800;
-      color: rgba(255, 244, 214, 0.75);
-      line-height: 1.1;
+      z-index: 4;
+      font-size: 0.58rem;
+      font-weight: 900;
+      color: #fff6dc;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0 4px;
+      border-radius: 5px;
+      line-height: 1.2;
       pointer-events: none;
     }
 
+    /* چیدمان ستونی بدون روی هم افتادن مهره‌ها */
     .bg-checkers-stack {
       position: relative;
-      z-index: 4;
+      z-index: 5;
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: 1px;
+      justify-content: flex-start;
+      gap: 2px;
+      margin-top: 2px;
     }
 
     .bg-row.bottom .bg-checkers-stack {
       flex-direction: column-reverse;
       margin-top: 0;
-      margin-bottom: 1px;
-    }
-
-    .bg-row.top .bg-checker-3d + .bg-checker-3d {
-      margin-top: -6px;
-    }
-
-    .bg-row.bottom .bg-checker-3d + .bg-checker-3d {
-      margin-bottom: -6px;
+      margin-bottom: 2px;
     }
 
     .bg-bar {
       border-radius: 10px;
-      background: linear-gradient(90deg, #2b1406 0%, #4d2810 50%, #2b1406 100%);
-      border: 1.5px solid rgba(246, 196, 83, 0.45);
+      background: linear-gradient(90deg, #2b1406 0%, #512a11 50%, #2b1406 100%);
+      border: 1.5px solid rgba(246, 196, 83, 0.5);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 2px;
+      padding: 6px 2px;
       cursor: pointer;
     }
 
+    .bg-bar.selectable-target {
+      box-shadow: inset 0 0 0 2px #5eead4;
+    }
+
     .bg-bar-label {
-      font-size: 0.56rem;
+      font-size: 0.6rem;
       font-weight: 900;
       color: #f6c453;
       writing-mode: vertical-rl;
       letter-spacing: 1px;
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     .bg-bar-stack {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
     }
 
     .bg-checker-3d {
-      width: clamp(23px, 4.5vw, 33px);
-      height: clamp(23px, 4.5vw, 33px);
+      width: clamp(26px, 4.9vw, 36px);
+      height: clamp(26px, 4.9vw, 36px);
       border-radius: 50%;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.62rem;
+      font-size: 0.66rem;
       font-weight: 900;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      flex-shrink: 0;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
     }
 
     .bg-checker-3d.light-wood {
-      background: radial-gradient(circle at 32% 28%, #f0c58b 0%, #c68b49 52%, #7d4c1d 100%);
-      border: 1.5px solid #f7d9ab;
+      background: radial-gradient(circle at 32% 28%, #f4cb92 0%, #c98d4b 52%, #7d4c1d 100%);
+      border: 1.5px solid #fae0b8;
       color: #3d1f07;
       box-shadow:
-        0 3px 0 #593310,
-        0 6px 10px rgba(0, 0, 0, 0.55),
+        0 2px 0 #593310,
+        0 5px 9px rgba(0, 0, 0, 0.55),
         inset 0 2px 3px rgba(255, 255, 255, 0.55);
     }
 
@@ -1494,12 +1522,12 @@
     }
 
     .bg-checker-3d.black-stone {
-      background: radial-gradient(circle at 32% 28%, #525763 0%, #232730 55%, #0c0e12 100%);
-      border: 1.5px solid #7d8597;
+      background: radial-gradient(circle at 32% 28%, #585e6b 0%, #232730 55%, #0c0e12 100%);
+      border: 1.5px solid #8a94a8;
       color: #f6c453;
       box-shadow:
-        0 3px 0 #07080a,
-        0 6px 10px rgba(0, 0, 0, 0.65),
+        0 2px 0 #07080a,
+        0 5px 9px rgba(0, 0, 0, 0.65),
         inset 0 2px 3px rgba(255, 255, 255, 0.25);
     }
 
@@ -1512,8 +1540,8 @@
     }
 
     .bg-checker-3d.can-move {
-      box-shadow: 0 0 0 2.5px var(--accent), 0 4px 0 #42260b, 0 8px 14px rgba(0, 0, 0, 0.6);
-      transform: translateY(-2px);
+      box-shadow: 0 0 0 2.5px var(--accent), 0 3px 0 #42260b, 0 7px 12px rgba(0, 0, 0, 0.6);
+      transform: translateY(-1px);
     }
 
     .bg-flying-checker {
@@ -1618,7 +1646,7 @@
     }
 
     .bg-controls-bar {
-      width: min(98vw, 760px);
+      width: min(99.2vw, 920px);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -1630,6 +1658,7 @@
       border-radius: 16px;
       padding: 6px 10px;
       perspective: 700px;
+      flex-shrink: 0;
     }
 
     .bg-dice-group {
@@ -1640,13 +1669,13 @@
     }
 
     .bg-die-3d {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 900;
       transform-style: preserve-3d;
       transition: transform 0.22s ease, opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
@@ -1698,12 +1727,12 @@
     }
 
     .bg-btn {
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 11px;
       border: 1px solid var(--glass-border);
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-main);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
@@ -1716,7 +1745,7 @@
     }
 
     .bg-btn.bear-off {
-      background: rgba(94, 234, 212, 0.16);
+      background: rgba(94, 234, 212, 0.18);
       border-color: #5eead4;
       color: #a7f3d0;
     }
@@ -1727,7 +1756,7 @@
     }
 
     .bg-status-line {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-main);
       text-align: center;
@@ -1979,10 +2008,9 @@
       .player-spot.left, .player-spot.right { width: 54px; }
       .avatar-wrap { width: 36px; height: 36px; }
       .player-badge { padding: 1px 5px; font-size: 0.58rem; }
-      .bg-board-frame { height: min(100%, 345px); padding: 8px; }
-      .bg-persian-trim { grid-template-columns: 1fr 24px 1fr; padding: 5px; }
-      .bg-row.top .bg-checker-3d + .bg-checker-3d { margin-top: -8px; }
-      .bg-row.bottom .bg-checker-3d + .bg-checker-3d { margin-bottom: -8px; }
+      .bg-board-frame { padding: 8px; border-radius: 18px; }
+      .bg-persian-trim { grid-template-columns: 1fr 24px 1fr; padding: 5px; gap: 4px; }
+      .bg-checker-3d { width: 23px; height: 23px; font-size: 0.56rem; }
     }
   </style>
 </head>
@@ -2543,7 +2571,6 @@
         <div class="bg-action-btns">
           <button type="button" class="bg-btn roll" id="bgRollBtn">ریختن تاس</button>
           <button type="button" class="bg-btn bear-off" id="bgBearOffBtn" disabled>خارج کردن مهره</button>
-          <button type="button" class="bg-btn" id="bgDoubleBtn">پیشنهاد دبل (×<span id="bgStakeVal">1</span>)</button>
         </div>
 
         <div class="bg-status-line" id="bgStatusLine">تاس را بریزید تا حرکت آغاز شود</div>
@@ -2717,6 +2744,7 @@
       };
 
       const el = {
+        gameApp: document.getElementById("gameApp"),
         welcomeSplash: document.getElementById("welcomeSplash"),
         startMenu: document.getElementById("startMenu"),
         openProfileScreenBtn: document.getElementById("openProfileScreenBtn"),
@@ -2848,8 +2876,6 @@
         bgDie2: document.getElementById("bgDie2"),
         bgRollBtn: document.getElementById("bgRollBtn"),
         bgBearOffBtn: document.getElementById("bgBearOffBtn"),
-        bgDoubleBtn: document.getElementById("bgDoubleBtn"),
-        bgStakeVal: document.getElementById("bgStakeVal"),
         bgStatusLine: document.getElementById("bgStatusLine"),
         trickZone: document.getElementById("trickZone"),
         fanHand: document.getElementById("fanHand"),
@@ -3486,7 +3512,6 @@
             applyDiceColorTheme(el.bgDie1, state.bg.diceColor || state.bg.turn);
             applyDiceColorTheme(el.bgDie2, state.bg.diceColor || state.bg.turn);
           }
-          el.bgStakeVal.textContent = String(state.bg.stake || 1);
 
           if (state.bg.lastMoveAnim && state.bg.lastMoveAnim.seq !== prevAnim?.seq) {
             animateCheckerSmooth(
@@ -3934,7 +3959,6 @@
         bg.selectedFrom = null; bg.stake = 1; bg.rolling = false;
         bg.openingRollDone = false; bg.openingRoll = null; bg.lastMoveAnim = null; bg.gameOver = false;
 
-        el.bgStakeVal.textContent = "1";
         el.bgDie1.textContent = "-"; el.bgDie2.textContent = "-";
         applyDiceColorTheme(el.bgDie1, "light"); applyDiceColorTheme(el.bgDie2, "light");
         el.bgDie1.classList.remove("rolling-a"); el.bgDie2.classList.remove("rolling-b");
@@ -4131,7 +4155,7 @@
       function finishBackgammonMatch(winnerColor) {
         const bg = state.bg;
         bg.gameOver = true;
-        const totalEarned = bg.stake;
+        const totalEarned = 1;
         if (winnerColor === "light") state.roundsWon.us += totalEarned;
         else state.roundsWon.them += totalEarned;
         updateHUD();
@@ -4139,7 +4163,7 @@
 
         const winnerLabel = winnerColor === "light" ? "بازیکن روشن (۱)" : "بازیکن مشکی (۲)";
         el.roundModalTitle.textContent = `🏆 ${winnerLabel} برنده شد!`;
-        el.roundModalDesc.textContent = `ضریب دبل: ×${bg.stake} | امتیاز کسب‌شده: ${totalEarned}`;
+        el.roundModalDesc.textContent = `امتیاز کسب‌شده: ${totalEarned}`;
         el.nextRoundBtn.textContent = "شروع دست جدید تخته نرد";
         el.roundModal.classList.add("show");
       }
@@ -4163,14 +4187,29 @@
           ? filterForcedMoves(myColor, bg.dice)
           : [];
 
-        const validDestSet = new Set(
-          legalMoves
-            .filter(m => bg.selectedFrom === null || m.from === bg.selectedFrom)
-            .map(m => m.dest)
-        );
+        const activeMovesForSelection = bg.selectedFrom !== null
+          ? legalMoves.filter(m => m.from === bg.selectedFrom)
+          : [];
+
+        const destHintsMap = new Map();
+        for (const m of activeMovesForSelection) {
+          const prev = destHintsMap.get(m.dest) || [];
+          prev.push(`تاس ${m.step}`);
+          destHintsMap.set(m.dest, prev);
+        }
 
         el.bgRollBtn.disabled = !myTurnNow || bg.dice.length > 0 || bg.rolling || bg.gameOver;
-        el.bgBearOffBtn.disabled = !validDestSet.has("off");
+        el.bgBearOffBtn.disabled = !destHintsMap.has("off");
+        el.bgBar.classList.toggle("selectable-target", bg.selectedFrom === "bar");
+
+        if (bg.selectedFrom !== null) {
+          const summary = activeMovesForSelection.map(m =>
+            m.dest === "off" ? `خارج کردن (تاس ${m.step})` : `خانه ${m.dest} (تاس ${m.step})`
+          );
+          if (summary.length > 0) {
+            el.bgStatusLine.textContent = `بازی‌های ممکن برای این مهره: ${summary.join(" ، ")}`;
+          }
+        }
 
         configs.forEach((cfg, cfgIdx) => {
           cfg.container.innerHTML = "";
@@ -4181,7 +4220,7 @@
             pointEl.className = "bg-point";
             pointEl.dataset.pt = String(ptNum);
             if (bg.selectedFrom === ptNum) pointEl.classList.add("selected-source");
-            if (validDestSet.has(ptNum)) pointEl.classList.add("selectable-target");
+            if (destHintsMap.has(ptNum)) pointEl.classList.add("selectable-target");
 
             const triEl = document.createElement("div");
             triEl.className = `bg-tri ${isWarm ? "warm" : "dark"}`;
@@ -4192,18 +4231,23 @@
             numEl.textContent = String(ptNum);
             pointEl.appendChild(numEl);
 
+            if (destHintsMap.has(ptNum)) {
+              const chipEl = document.createElement("span");
+              chipEl.className = "bg-move-chip";
+              chipEl.textContent = destHintsMap.get(ptNum).join("/");
+              pointEl.appendChild(chipEl);
+            }
+
             const stackEl = document.createElement("div");
             stackEl.className = "bg-checkers-stack";
 
             const colorType = ptData.light > 0 ? "light" : ptData.black > 0 ? "black" : null;
             const count = colorType === "light" ? ptData.light : colorType === "black" ? ptData.black : 0;
-            const visibleCount = Math.min(count, 5);
 
-            for (let c = 0; c < visibleCount; c++) {
+            for (let c = 0; c < count; c++) {
               const chk = document.createElement("div");
               chk.className = `bg-checker-3d ${colorType === "light" ? "light-wood" : "black-stone"}`;
               if (colorType === myColor && legalMoves.some(m => m.from === ptNum)) chk.classList.add("can-move");
-              if (c === visibleCount - 1 && count > 5) chk.textContent = String(count);
               stackEl.appendChild(chk);
             }
 
@@ -4211,12 +4255,8 @@
 
             pointEl.addEventListener("click", () => {
               if (!myTurnNow || bg.gameOver || bg.dice.length === 0 || bg.rolling) return;
-              if (validDestSet.has(ptNum)) {
-                const candidateSources = bg.selectedFrom !== null
-                  ? [bg.selectedFrom]
-                  : [...new Set(legalMoves.filter(m => m.dest === ptNum).map(m => m.from))];
-                const src = candidateSources[0];
-                const matchingMove = legalMoves.find(m => m.from === src && m.dest === ptNum);
+              if (destHintsMap.has(ptNum) && bg.selectedFrom !== null) {
+                const matchingMove = activeMovesForSelection.find(m => m.dest === ptNum);
                 if (matchingMove) {
                   executeBackgammonMove(myColor, matchingMove.from, matchingMove.step);
                   return;
@@ -4233,8 +4273,16 @@
           });
         });
 
+        el.bgBar.onclick = () => {
+          if (!myTurnNow || bg.gameOver || bg.dice.length === 0 || bg.rolling) return;
+          if (legalMoves.some(m => m.from === "bar")) {
+            bg.selectedFrom = bg.selectedFrom === "bar" ? null : "bar";
+            renderBackgammon();
+          }
+        };
+
         el.bgBarTop.innerHTML = "";
-        for (let i = 0; i < Math.min(bg.barBlack, 3); i++) {
+        for (let i = 0; i < bg.barBlack; i++) {
           const d = document.createElement("div");
           d.className = `bg-checker-3d black-stone ${myColor === "black" && legalMoves.some(m => m.from === "bar") ? "can-move" : ""}`;
           d.style.width = "22px"; d.style.height = "22px";
@@ -4242,7 +4290,7 @@
         }
 
         el.bgBarBot.innerHTML = "";
-        for (let i = 0; i < Math.min(bg.barLight, 3); i++) {
+        for (let i = 0; i < bg.barLight; i++) {
           const d = document.createElement("div");
           d.className = `bg-checker-3d light-wood ${myColor === "light" && legalMoves.some(m => m.from === "bar") ? "can-move" : ""}`;
           d.style.width = "22px"; d.style.height = "22px";
@@ -4374,8 +4422,8 @@
           el.themTricks.textContent = `${bg.offBlack}/15`;
           el.usRounds.textContent = String(state.roundsWon.us);
           el.themRounds.textContent = String(state.roundsWon.them);
-          el.centerCaption.textContent = "دبل کیوب";
-          el.trumpBadge.innerHTML = `<span>×${bg.stake}</span>`;
+          el.centerCaption.textContent = "نوبت";
+          el.trumpBadge.innerHTML = `<span>${bg.turn === "light" ? "روشن" : "مشکی"}</span>`;
           return;
         }
 
@@ -4781,6 +4829,7 @@
 
       function setModeStageVisibility(mode) {
         const isBg = mode === "backgammon";
+        el.gameApp.classList.toggle("bg-mode", isBg);
         el.cardArena.classList.toggle("hidden", isBg);
         el.cardDock.classList.toggle("hidden", isBg);
         el.backgammonStage.classList.toggle("hidden", !isBg);
@@ -5135,7 +5184,9 @@
             setTimeout(() => endBackgammonTurn(), 850);
             return;
           }
-          el.bgStatusLine.textContent = d1 === d2 ? `🎉 جفت ${d1} آمد! ۴ حرکت دارید` : `تاس ${d1} و ${d2} آمد؛ مهره را انتخاب کنید`;
+          el.bgStatusLine.textContent = d1 === d2
+            ? `🎉 جفت ${d1} آمد! روی مهره بزنید تا تمام حرکات ممکن دیده شوند`
+            : `تاس ${d1} و ${d2} آمد؛ روی مهره بزنید تا تمام حرکات ممکن دیده شوند`;
           renderBackgammon();
         });
       });
@@ -5148,16 +5199,6 @@
         if (legal.length === 0) return;
         const chosen = bg.selectedFrom !== null ? (legal.find(m => m.from === bg.selectedFrom) || legal[0]) : legal[0];
         executeBackgammonMove(myColor, chosen.from, chosen.step);
-      });
-
-      el.bgDoubleBtn.addEventListener("click", () => {
-        const bg = state.bg;
-        if (bg.gameOver) return;
-        bg.stake = bg.stake >= 64 ? 64 : bg.stake * 2;
-        el.bgStakeVal.textContent = String(bg.stake);
-        updateHUD();
-        syncOnlineGameState("bg_double");
-        el.bgStatusLine.textContent = `دبل کیوب روی ×${bg.stake} تنظیم شد`;
       });
 
       el.btnBackToMenu.addEventListener("click", async () => {
@@ -5206,8 +5247,10 @@
       initThemesUI();
       restoreSessionLocally();
       updateProfileToolbarUI();
-      applyCardScale(1);
-      initBackgammonBoard();
+      applyTheme(state.theme);
+      applyCardScale(state.cardScale);
+      setModeStageVisibility("hokm");
+      updateHUD();
     })();
   </script>
 </body>
