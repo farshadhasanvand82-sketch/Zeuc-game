@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ZEUC GAME | حکم ۴ نفره، حکم دونفره، شلم و تخته سنتی</title>
+  <title>ZEUC GAME | حکم، شلم و تخته سنتی</title>
   <style>
     :root {
       --bg-dark: #071912;
@@ -226,7 +226,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px 16px;
+      padding: 12px 16px;
       gap: 10px;
       background: radial-gradient(circle at 50% 25%, var(--bg-second) 0%, var(--bg-dark) 100%);
       transition: opacity 0.28s ease, transform 0.28s ease;
@@ -241,14 +241,294 @@
       transform: scale(0.97);
     }
 
+    /* تولبار بالای منوی اصلی با دکمه پروفایل */
+    .main-top-toolbar {
+      width: min(94vw, 435px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    .profile-chip-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      padding: 4px 12px 4px 5px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.2s ease;
+    }
+
+    .profile-chip-btn:hover {
+      transform: translateY(-1px);
+      background: var(--accent-soft);
+    }
+
+    .profile-avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #000));
+      border: 1.5px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+      text-align: right;
+    }
+
+    .profile-name-lbl {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .profile-id-lbl {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--accent);
+      direction: ltr;
+    }
+
+    .toolbar-brand-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    /* تب‌های تفکیک‌شده ثبت‌نام و ورود */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .auth-tab-btn {
+      padding: 10px;
+      border-radius: 13px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .auth-feedback {
+      font-size: 0.78rem;
+      font-weight: 800;
+      min-height: 20px;
+      color: #ffd166;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    /* انیمیشن نرم لودینگ گرافیکی صفحه رندوم ۱ دقیقه‌ای */
+    .random-loader-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 0 4px;
+    }
+
+    .random-orbit-box {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .random-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: var(--accent);
+      border-right-color: var(--accent);
+      animation: orbitSpin 1.35s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .random-ring-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 2.5px dashed rgba(255, 255, 255, 0.35);
+      border-bottom-color: #5eead4;
+      animation: orbitSpinReverse 2.1s linear infinite;
+    }
+
+    .random-core-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      animation: pulseCore 1.5s ease-in-out infinite;
+    }
+
+    @keyframes orbitSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes orbitSpinReverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes pulseCore {
+      0%, 100% { transform: scale(0.95); }
+      50% { transform: scale(1.07); }
+    }
+
+    .random-timer-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    /* فضای گرافیکی اتاق با صندلی‌های SVG و تیک اعلام بازی */
+    .seat-lobby-stage {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1.5px solid var(--accent-soft);
+      border-radius: 20px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .seat-table-svg-wrap {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .seat-table-svg-wrap.four-seats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .svg-seat-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border-radius: 16px;
+      border: 1.5px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .svg-seat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .svg-seat-card.occupied {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .svg-seat-card.ready-seat {
+      box-shadow: 0 0 0 2px #5eead4, 0 8px 18px rgba(0, 0, 0, 0.35);
+      border-color: #5eead4;
+    }
+
+    .seat-player-name {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--text-main);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .seat-ready-pill {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text-muted);
+    }
+
+    .seat-ready-pill.is-ready {
+      background: rgba(94, 234, 212, 0.22);
+      color: #5eead4;
+    }
+
+    .ready-toggle-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #5eead4;
+      background: rgba(94, 234, 212, 0.14);
+      color: #a7f3d0;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ready-toggle-btn.active-ready {
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #062117;
+      border-color: #6ee7b7;
+    }
+
     .top-frame-alert {
       width: min(94vw, 435px);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 11px 16px;
-      border-radius: 20px;
+      padding: 9px 14px;
+      border-radius: 18px;
       background: linear-gradient(125deg, rgba(246, 196, 83, 0.24), rgba(214, 40, 57, 0.22), rgba(246, 196, 83, 0.24));
       background-size: 220% 220%;
       backdrop-filter: blur(16px);
@@ -258,25 +538,25 @@
     }
 
     .top-frame-alert-badge {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 9px;
       background: var(--accent);
       color: #111;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 900;
       flex-shrink: 0;
     }
 
     .top-frame-alert-msg {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 900;
       color: var(--text-main);
       text-align: center;
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     @keyframes topAlertFloat {
@@ -286,41 +566,48 @@
 
     .menu-box {
       width: min(94vw, 435px);
+      max-height: calc(100dvh - 115px);
+      overflow-y: auto;
       background: var(--glass);
       backdrop-filter: blur(18px);
       border: 1px solid var(--glass-border);
       border-radius: 28px;
-      padding: 20px 18px;
+      padding: 18px 16px;
       box-shadow: 0 25px 65px rgba(0, 0, 0, 0.55);
       text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+    }
+
+    .sub-screen .menu-box {
+      max-height: 92dvh;
     }
 
     .menu-logo-wrap {
-      width: 58px;
-      height: 58px;
+      width: 54px;
+      height: 54px;
       margin: 0 auto;
-      border-radius: 18px;
+      border-radius: 17px;
       background: var(--accent-soft);
       border: 1.5px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
     }
 
     .menu-title {
       margin: 0;
-      font-size: 1.38rem;
+      font-size: 1.32rem;
       font-weight: 900;
       color: var(--accent);
     }
 
     .menu-subtitle {
       margin: -2px 0 2px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       line-height: 1.45;
     }
@@ -370,12 +657,12 @@
 
     .menu-btn {
       width: 100%;
-      padding: 12px 15px;
+      padding: 11px 14px;
       border-radius: 16px;
       border: 1px solid var(--glass-border);
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-main);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -383,6 +670,7 @@
       gap: 10px;
       cursor: pointer;
       transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+      flex-shrink: 0;
     }
 
     .menu-btn.primary {
@@ -425,12 +713,12 @@
 
     .room-input {
       width: 100%;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 14px;
       border: 1.5px solid var(--glass-border);
       background: rgba(0, 0, 0, 0.32);
       color: var(--text-main);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       text-align: center;
       outline: none;
@@ -630,11 +918,6 @@
 
     .arena.hidden { display: none; }
 
-    .arena.two-player-mode .player-spot.left,
-    .arena.two-player-mode .player-spot.right {
-      display: none;
-    }
-
     .table-felt {
       grid-area: center;
       position: relative;
@@ -808,23 +1091,13 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
     }
 
     .played-card-slot.pos-bottom { transform: translate(-50%, 6%) rotate(-2deg); z-index: 4; }
     .played-card-slot.pos-top    { transform: translate(-50%, -96%) rotate(3deg); z-index: 2; }
     .played-card-slot.pos-left   { transform: translate(-112%, -45%) rotate(-8deg); z-index: 3; }
     .played-card-slot.pos-right  { transform: translate(12%, -45%) rotate(8deg); z-index: 3; }
-
-    .played-card-slot.collect-bottom {
-      transform: translate(-50%, 160px) scale(0.55) rotate(-14deg) !important;
-      opacity: 0 !important;
-    }
-
-    .played-card-slot.collect-top {
-      transform: translate(-50%, -175px) scale(0.55) rotate(14deg) !important;
-      opacity: 0 !important;
-    }
 
     .playing-card {
       width: var(--card-w);
@@ -965,7 +1238,7 @@
       position: absolute;
       bottom: 12px;
       transform-origin: 50% 130%;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease;
       cursor: pointer;
     }
 
@@ -988,8 +1261,8 @@
 
     @keyframes flyInCard {
       0% {
-        opacity: 0.35;
-        transform: translate(var(--from-x, 0px), var(--from-y, 80px)) scale(0.74) rotate(var(--from-rot, 0deg));
+        opacity: 0.4;
+        transform: translate(var(--from-x, 0px), var(--from-y, 80px)) scale(0.78) rotate(var(--from-rot, 0deg));
       }
       100% {
         opacity: 1;
@@ -997,7 +1270,7 @@
       }
     }
 
-    .animate-fly-in { animation: flyInCard 0.42s cubic-bezier(0.2, 0.92, 0.25, 1) forwards; }
+    .animate-fly-in { animation: flyInCard 0.38s cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
 
     .backgammon-stage {
       width: 100%;
@@ -1400,8 +1673,13 @@
       box-shadow: 0 5px 0 #07080a, 0 8px 15px rgba(0, 0, 0, 0.65);
     }
 
-    .bg-die-3d.rolling-a { animation: diceTumbleA 0.65s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-    .bg-die-3d.rolling-b { animation: diceTumbleB 0.65s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .bg-die-3d.rolling-a {
+      animation: diceTumbleA 0.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .bg-die-3d.rolling-b {
+      animation: diceTumbleB 0.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
 
     @keyframes diceTumbleA {
       0%   { transform: translateY(0) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
@@ -1450,7 +1728,10 @@
       color: #a7f3d0;
     }
 
-    .bg-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .bg-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
     .bg-status-line {
       font-size: 0.72rem;
@@ -1745,6 +2026,14 @@
         </linearGradient>
       </g>
 
+      <!-- صندلی گرافیکی SVG برای فضای اتاق -->
+      <g id="svg-chair">
+        <rect x="6" y="4" width="20" height="11" rx="4.5" fill="currentColor" stroke="#fff3b0" stroke-width="1.2"/>
+        <rect x="4" y="15" width="24" height="8" rx="3.5" fill="currentColor" opacity="0.9" stroke="#111" stroke-width="1"/>
+        <rect x="7" y="23" width="3" height="6" rx="1.2" fill="#d4a359"/>
+        <rect x="22" y="23" width="3" height="6" rx="1.2" fill="#d4a359"/>
+      </g>
+
       <g id="suit-spades">
         <path d="M12 2C12 2 4 9.5 4 14.5C4 17.6 6.4 19.5 9 19.5C10.3 19.5 11.3 19 11.8 18.2L10.3 22H13.7L12.2 18.2C12.7 19 13.7 19.5 15 19.5C17.6 19.5 20 17.6 20 14.5C20 9.5 12 2 12 2Z" fill="currentColor"/>
       </g>
@@ -1780,6 +2069,20 @@
   </svg>
 
   <section class="start-menu" id="startMenu" aria-label="منوی شروع ZEUC GAME">
+    <!-- تولبار بالای منوی اصلی با عکس پروفایل -->
+    <header class="main-top-toolbar">
+      <button type="button" class="profile-chip-btn" id="openProfileScreenBtn" title="پروفایل کاربری (ثبت‌نام / ورود)">
+        <span class="profile-avatar-circle" id="toolbarAvatarWrap">
+          <svg width="24" height="24" viewBox="0 0 36 36"><use href="#svg-avatar"/></svg>
+        </span>
+        <span class="profile-meta">
+          <span class="profile-name-lbl" id="toolbarProfileName">مهمان / ساخت پروفایل</span>
+          <span class="profile-id-lbl" id="toolbarProfileId">@guest</span>
+        </span>
+      </button>
+      <span class="toolbar-brand-tag">ZEUC CLUB</span>
+    </header>
+
     <div class="top-frame-alert" role="alert">
       <div class="top-frame-alert-badge">⚡</div>
       <div class="top-frame-alert-msg">بازی با دوستان (آنلاین) نیاز به روشن بودن فیلترشکن داره</div>
@@ -1811,6 +2114,55 @@
     </div>
   </section>
 
+  <!-- صفحه پروفایل تفکیک‌شده: ثبت‌نام و ورود -->
+  <section class="sub-screen hidden" id="profileAuthScreen" aria-label="پروفایل کاربری">
+    <div class="menu-box">
+      <div class="menu-logo-wrap">
+        <svg width="32" height="32" viewBox="0 0 36 36"><use href="#svg-avatar"/></svg>
+      </div>
+      <h2 class="menu-title">پروفایل کاربری</h2>
+      <p class="menu-subtitle" id="profileCurrentStatus">وضعیت: وارد نشده (می‌توانید ثبت‌نام کنید یا وارد شوید)</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="tabRegisterBtn">ثبت‌نام (ساخت حساب)</button>
+        <button type="button" class="auth-tab-btn" id="tabLoginBtn">ورود به حساب</button>
+      </div>
+
+      <!-- فرم ثبت‌نام -->
+      <div id="registerFormBox" style="display:flex;flex-direction:column;gap:8px">
+        <input type="text" class="room-input" id="regNicknameInput" placeholder="نام نمایشی شما (مثلاً: سهراب)" maxlength="18" />
+        <input type="text" class="room-input" id="regUserIdInput" placeholder="آیدی اختصاصی (فقط حروف انگلیسی و عدد، بدون تکرار)" maxlength="20" dir="ltr" />
+        <input type="password" class="room-input" id="regPasswordInput" placeholder="رمز اختصاصی (حداقل ۴ کاراکتر)" maxlength="24" dir="ltr" />
+        <button type="button" class="menu-btn primary" id="submitRegisterBtn">
+          <span>ثبت‌نام و ذخیره در دیتابیس</span>
+          <span>✓</span>
+        </button>
+      </div>
+
+      <!-- فرم ورود -->
+      <div id="loginFormBox" class="hidden" style="display:none;flex-direction:column;gap:8px">
+        <input type="text" class="room-input" id="loginUserIdInput" placeholder="آیدی ثبت‌شده شما" maxlength="20" dir="ltr" />
+        <input type="password" class="room-input" id="loginPasswordInput" placeholder="رمز عبور شما" maxlength="24" dir="ltr" />
+        <button type="button" class="menu-btn primary" id="submitLoginBtn">
+          <span>ورود به پروفایل</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <div class="auth-feedback" id="authFeedbackText"></div>
+
+      <button type="button" class="menu-btn danger-btn hidden" id="logoutProfileBtn">
+        <span>خروج از حساب کاربری</span>
+        <span>⏏</span>
+      </button>
+
+      <button type="button" class="menu-btn secondary" id="backFromProfileBtn">
+        <span>بازگشت به منوی اصلی</span>
+        <span>↩</span>
+      </button>
+    </div>
+  </section>
+
   <section class="sub-screen hidden" id="cardGamesScreen" aria-label="بازی‌های پاسوری">
     <div class="menu-box">
       <div class="menu-logo-wrap">
@@ -1822,13 +2174,8 @@
       <p class="menu-subtitle">یکی از بازی‌های پاسوری را انتخاب کنید</p>
 
       <button class="menu-btn primary" id="chooseHokmGameBtn">
-        <span>بازی هوشمند حکم (۴ نفره)</span>
+        <span>بازی هوشمند حکم</span>
         <span>▶</span>
-      </button>
-
-      <button class="menu-btn shelem-btn" id="chooseHokm2PGameBtn">
-        <span>حکم دونفره (اصولی)</span>
-        <span>⚔️</span>
       </button>
 
       <button class="menu-btn shelem-btn" id="chooseShelemGameBtn">
@@ -1902,6 +2249,7 @@
     </div>
   </section>
 
+  <!-- فضای اتاق آنلاین با صندلی‌های SVG و تیک اعلام بازی -->
   <section class="sub-screen hidden" id="roomManagerScreen" aria-label="مدیریت اتاق آنلاین">
     <div class="menu-box">
       <div class="menu-logo-wrap">
@@ -1912,17 +2260,23 @@
       <h2 class="menu-title" id="roomScreenTitle">اتاق آنلاین</h2>
       <p class="menu-subtitle" id="roomScreenSub">آیدی یکتا وارد کنید تا اتاق بسازید یا وارد اتاق شوید</p>
 
-      <input type="text" class="room-input" id="roomPlayerNameInput" placeholder="نام شما (مثلاً: علی یا سارا)" maxlength="18" />
-      <input type="text" class="room-input" id="roomIdInput" placeholder="آیدی اتاق (مثلاً: ZEUC-707)" maxlength="24" />
-
-      <div class="shelem-bid-row" style="margin-bottom:0">
-        <button type="button" class="shelem-bid-btn primary-bid" id="createRoomBtn">ساخت اتاق جدید</button>
-        <button type="button" class="shelem-bid-btn pass-bid" id="joinRoomBtn">ورود به اتاق</button>
+      <div id="roomCreateJoinControls" style="display:flex;flex-direction:column;gap:8px">
+        <input type="text" class="room-input" id="roomIdInput" placeholder="آیدی اتاق (مثلاً: ZEUC-707)" maxlength="24" />
+        <div class="shelem-bid-row" style="margin-bottom:0">
+          <button type="button" class="shelem-bid-btn primary-bid" id="createRoomBtn">ساخت اتاق جدید</button>
+          <button type="button" class="shelem-bid-btn pass-bid" id="joinRoomBtn">ورود به اتاق</button>
+        </div>
       </div>
 
-      <div class="room-status-box hidden" id="activeRoomBox">
-        <div id="activeRoomInfo">در حال اتصال...</div>
-        <div class="room-players-list" id="activeRoomPlayers"></div>
+      <!-- فضای گرافیکی صندلی‌ها پس از ساخت یا ورود به اتاق -->
+      <div class="seat-lobby-stage hidden" id="seatLobbyStage">
+        <div id="activeRoomInfo" style="font-size:0.8rem;font-weight:800;color:var(--accent)">در حال اتصال...</div>
+        <div class="seat-table-svg-wrap" id="svgSeatsContainer"></div>
+        <button type="button" class="ready-toggle-btn" id="toggleSeatReadyBtn">☐ اعلام آمادگی برای بازی (تیک بازی)</button>
+        <button type="button" class="menu-btn primary hidden" id="ownerStartRoomGameBtn">
+          <span>▶ شروع بازی توسط سازنده اتاق</span>
+          <span>⚡</span>
+        </button>
       </div>
 
       <button type="button" class="menu-btn danger-btn hidden" id="ownerDeleteRoomBtn">
@@ -1937,15 +2291,20 @@
     </div>
   </section>
 
+  <!-- صفحه رندوم با انیمیشن نرم گرافیکی لودینگ و مهلت ۱ دقیقه‌ای -->
   <section class="sub-screen hidden" id="randomMatchScreen" aria-label="هم‌رسانی رندوم آنلاین">
     <div class="menu-box">
-      <div class="menu-logo-wrap">
-        <svg width="36" height="36" viewBox="0 0 24 24" style="color:var(--accent)">
-          <use href="#svg-crown"/>
-        </svg>
+      <div class="random-loader-stage">
+        <div class="random-orbit-box" aria-hidden="true">
+          <div class="random-ring-outer"></div>
+          <div class="random-ring-inner"></div>
+          <div class="random-core-icon">🎲</div>
+        </div>
+        <div class="random-timer-badge" id="randomCountdownBadge">زمان باقی‌مانده: 60s</div>
       </div>
+
       <h2 class="menu-title">هم‌رسانی رندوم آنلاین</h2>
-      <p class="menu-subtitle" id="randomMatchSub">در حال جستجوی هم‌بازی‌های آنلاین...</p>
+      <p class="menu-subtitle" id="randomMatchSub">در حال جستجوی هم‌بازی‌های آنلاین (حداکثر ۱ دقیقه)...</p>
 
       <div class="room-status-box" id="randomMatchStatus">
         <div id="randomQueueText">در حال اتصال به دیتابیس...</div>
@@ -1974,7 +2333,7 @@
         </button>
         <button type="button" class="diff-choice-btn" data-diff="hard">
           <span class="diff-choice-title">سخت</span>
-          <span class="diff-choice-desc">حریفان فوق‌هوشمند با شمارش کارت و ریسک حساب‌شده</span>
+          <span class="diff-choice-desc">حریفان فوق‌هوشمند با شمارش مهره و تاس</span>
         </button>
       </div>
     </div>
@@ -2247,6 +2606,7 @@
   <script>
     (() => {
       const FIREBASE_DB_URL = "https://zeuc-game-default-rtdb.firebaseio.com";
+      const SESSION_STORAGE_KEY = "zeuc_game_session_v1";
       const CLIENT_ID = "user_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
 
       const THEMES = [
@@ -2298,7 +2658,7 @@
       const BID_DISPLAY_MS = 1200;
 
       const state = {
-        gameMode: "hokm", // "hokm" | "hokm2p" | "shelem" | "backgammon"
+        gameMode: "hokm",
         withJoker: false,
         shelemGoal: 600,
         difficulty: "medium",
@@ -2331,6 +2691,12 @@
         cardScale: 1,
         rafId: null,
 
+        profile: {
+          userId: "",
+          nickname: "",
+          loggedIn: false
+        },
+
         online: {
           enabled: false,
           type: null,
@@ -2338,7 +2704,10 @@
           isOwner: false,
           mySeatIndex: 0,
           players: [],
+          seatsMap: {}, // { seatIdx: { id, userId, name, ready } }
+          gameLaunched: false,
           pollTimer: null,
+          randomCountdownTimer: null,
           lastSyncRev: 0
         },
 
@@ -2362,16 +2731,34 @@
         }
       };
 
-      let pendingMode = "hokm";
-
       const el = {
         welcomeSplash: document.getElementById("welcomeSplash"),
         startMenu: document.getElementById("startMenu"),
+        openProfileScreenBtn: document.getElementById("openProfileScreenBtn"),
+        toolbarProfileName: document.getElementById("toolbarProfileName"),
+        toolbarProfileId: document.getElementById("toolbarProfileId"),
+
+        profileAuthScreen: document.getElementById("profileAuthScreen"),
+        profileCurrentStatus: document.getElementById("profileCurrentStatus"),
+        tabRegisterBtn: document.getElementById("tabRegisterBtn"),
+        tabLoginBtn: document.getElementById("tabLoginBtn"),
+        registerFormBox: document.getElementById("registerFormBox"),
+        loginFormBox: document.getElementById("loginFormBox"),
+        regNicknameInput: document.getElementById("regNicknameInput"),
+        regUserIdInput: document.getElementById("regUserIdInput"),
+        regPasswordInput: document.getElementById("regPasswordInput"),
+        submitRegisterBtn: document.getElementById("submitRegisterBtn"),
+        loginUserIdInput: document.getElementById("loginUserIdInput"),
+        loginPasswordInput: document.getElementById("loginPasswordInput"),
+        submitLoginBtn: document.getElementById("submitLoginBtn"),
+        authFeedbackText: document.getElementById("authFeedbackText"),
+        logoutProfileBtn: document.getElementById("logoutProfileBtn"),
+        backFromProfileBtn: document.getElementById("backFromProfileBtn"),
+
         btnCardGamesMenu: document.getElementById("btnCardGamesMenu"),
         btnBackgammonMenu: document.getElementById("btnBackgammonMenu"),
         cardGamesScreen: document.getElementById("cardGamesScreen"),
         chooseHokmGameBtn: document.getElementById("chooseHokmGameBtn"),
-        chooseHokm2PGameBtn: document.getElementById("chooseHokm2PGameBtn"),
         chooseShelemGameBtn: document.getElementById("chooseShelemGameBtn"),
         backFromCardGamesBtn: document.getElementById("backFromCardGamesBtn"),
         matchModeScreen: document.getElementById("matchModeScreen"),
@@ -2392,17 +2779,20 @@
         roomManagerScreen: document.getElementById("roomManagerScreen"),
         roomScreenTitle: document.getElementById("roomScreenTitle"),
         roomScreenSub: document.getElementById("roomScreenSub"),
-        roomPlayerNameInput: document.getElementById("roomPlayerNameInput"),
+        roomCreateJoinControls: document.getElementById("roomCreateJoinControls"),
         roomIdInput: document.getElementById("roomIdInput"),
         createRoomBtn: document.getElementById("createRoomBtn"),
         joinRoomBtn: document.getElementById("joinRoomBtn"),
-        activeRoomBox: document.getElementById("activeRoomBox"),
+        seatLobbyStage: document.getElementById("seatLobbyStage"),
         activeRoomInfo: document.getElementById("activeRoomInfo"),
-        activeRoomPlayers: document.getElementById("activeRoomPlayers"),
+        svgSeatsContainer: document.getElementById("svgSeatsContainer"),
+        toggleSeatReadyBtn: document.getElementById("toggleSeatReadyBtn"),
+        ownerStartRoomGameBtn: document.getElementById("ownerStartRoomGameBtn"),
         ownerDeleteRoomBtn: document.getElementById("ownerDeleteRoomBtn"),
         backFromRoomScreenBtn: document.getElementById("backFromRoomScreenBtn"),
 
         randomMatchScreen: document.getElementById("randomMatchScreen"),
+        randomCountdownBadge: document.getElementById("randomCountdownBadge"),
         randomMatchSub: document.getElementById("randomMatchSub"),
         randomQueueText: document.getElementById("randomQueueText"),
         randomMatchedPlayers: document.getElementById("randomMatchedPlayers"),
@@ -2498,26 +2888,7 @@
       };
 
       /* ==========================================================
-         کمک‌کننده‌های حالت دو نفره vs چهار نفره
-         ========================================================== */
-      function isTwoPlayerCardMode(mode = state.gameMode) {
-        return mode === "hokm2p";
-      }
-
-      function getPlayerCountForMode(mode = state.gameMode) {
-        if (mode === "backgammon" || mode === "hokm2p") return 2;
-        return 4;
-      }
-
-      function getModePersianTitle(mode) {
-        if (mode === "hokm2p") return "حکم دونفره (اصولی)";
-        if (mode === "shelem") return "بازی شلم";
-        if (mode === "backgammon") return "تخته سنتی";
-        return "بازی هوشمند حکم (۴ نفره)";
-      }
-
-      /* ==========================================================
-         اتصال به Firebase Realtime Database
+         اتصال مقاوم به Firebase Realtime Database
          ========================================================== */
       async function fbRequest(method, path, data = null) {
         const cleanPath = String(path).replace(/^\/+|\/+$/g, "");
@@ -2540,10 +2911,161 @@
       const fbPatch = (path, data) => fbRequest("PATCH", path, data);
       const fbDelete = (path) => fbRequest("DELETE", path);
 
+      /* ==========================================================
+         سیستم پروفایل تفکیک‌شده (ثبت‌نام و ورود + آیدی بدون تکرار حروف بزرگ/کوچک)
+         ========================================================== */
+      function normalizeUserId(rawId) {
+        return String(rawId || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
+      }
+
+      function simpleHashPass(pass) {
+        let h = 2166136261;
+        for (let i = 0; i < pass.length; i++) {
+          h ^= pass.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+      }
+
+      function updateProfileToolbarUI() {
+        if (state.profile.loggedIn && state.profile.userId) {
+          el.toolbarProfileName.textContent = state.profile.nickname || state.profile.userId;
+          el.toolbarProfileId.textContent = "@" + state.profile.userId;
+          el.profileCurrentStatus.textContent = `وارد شده با آیدی @${state.profile.userId} (${state.profile.nickname})`;
+          el.logoutProfileBtn.classList.remove("hidden");
+        } else {
+          el.toolbarProfileName.textContent = "ساخت پروفایل / ورود";
+          el.toolbarProfileId.textContent = "@guest";
+          el.profileCurrentStatus.textContent = "وضعیت: وارد نشده (می‌توانید ثبت‌نام کنید یا وارد شوید)";
+          el.logoutProfileBtn.classList.add("hidden");
+        }
+      }
+
+      function saveSessionLocally() {
+        try {
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(state.profile));
+        } catch (_) {}
+      }
+
+      function restoreSessionLocally() {
+        try {
+          const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.loggedIn && parsed.userId) {
+            state.profile = {
+              userId: normalizeUserId(parsed.userId),
+              nickname: String(parsed.nickname || parsed.userId),
+              loggedIn: true
+            };
+            updateProfileToolbarUI();
+          }
+        } catch (_) {}
+      }
+
+      function switchAuthTab(mode) {
+        const isReg = mode === "register";
+        el.tabRegisterBtn.classList.toggle("active", isReg);
+        el.tabLoginBtn.classList.toggle("active", !isReg);
+        el.registerFormBox.style.display = isReg ? "flex" : "none";
+        el.loginFormBox.style.display = isReg ? "none" : "flex";
+        el.authFeedbackText.textContent = "";
+      }
+
+      async function handleRegisterSubmit() {
+        const nick = (el.regNicknameInput.value || "").trim();
+        const normId = normalizeUserId(el.regUserIdInput.value);
+        const pass = (el.regPasswordInput.value || "").trim();
+
+        if (!nick) {
+          el.authFeedbackText.textContent = "لطفاً نام نمایشی خود را وارد کنید.";
+          return;
+        }
+        if (normId.length < 3) {
+          el.authFeedbackText.textContent = "آیدی باید حداقل ۳ کاراکتر انگلیسی یا عدد باشد (بدون فاصله).";
+          return;
+        }
+        if (pass.length < 4) {
+          el.authFeedbackText.textContent = "رمز اختصاصی باید حداقل ۴ کاراکتر باشد.";
+          return;
+        }
+
+        el.authFeedbackText.textContent = "در حال بررسی یکتا بودن آیدی در دیتابیس...";
+        try {
+          // کلید در دیتابیس حروف کوچک است تا هیچ‌کس با حروف بزرگ/کوچک آیدی تکراری نسازد
+          const existing = await fbGet(`users/${normId}`);
+          if (existing) {
+            el.authFeedbackText.textContent = `❌ آیدی «${normId}» قبلاً ثبت شده (حروف بزرگ و کوچک یکسان هستند).`;
+            return;
+          }
+
+          await fbPut(`users/${normId}`, {
+            userId: normId,
+            nickname: nick,
+            passHash: simpleHashPass(pass),
+            createdAt: Date.now()
+          });
+
+          state.profile = { userId: normId, nickname: nick, loggedIn: true };
+          saveSessionLocally();
+          updateProfileToolbarUI();
+          el.authFeedbackText.textContent = `✅ پروفایل @${normId} با موفقیت ساخته و ذخیره شد!`;
+        } catch (_) {
+          el.authFeedbackText.textContent = "خطا در ارتباط با دیتابیس (فیلترشکن را بررسی کنید).";
+        }
+      }
+
+      async function handleLoginSubmit() {
+        const normId = normalizeUserId(el.loginUserIdInput.value);
+        const pass = (el.loginPasswordInput.value || "").trim();
+
+        if (!normId || !pass) {
+          el.authFeedbackText.textContent = "لطفاً آیدی و رمز عبور را وارد کنید.";
+          return;
+        }
+
+        el.authFeedbackText.textContent = "در حال بررسی اطلاعات ورود...";
+        try {
+          const userRecord = await fbGet(`users/${normId}`);
+          if (!userRecord) {
+            el.authFeedbackText.textContent = `❌ کاربری با آیدی «${normId}» پیدا نشد.`;
+            return;
+          }
+          if (userRecord.passHash !== simpleHashPass(pass)) {
+            el.authFeedbackText.textContent = "❌ رمز عبور اشتباه است.";
+            return;
+          }
+
+          state.profile = {
+            userId: normId,
+            nickname: userRecord.nickname || normId,
+            loggedIn: true
+          };
+          saveSessionLocally();
+          updateProfileToolbarUI();
+          el.authFeedbackText.textContent = `✅ خوش آمدید ${state.profile.nickname}!`;
+        } catch (_) {
+          el.authFeedbackText.textContent = "خطا در ورود به حساب (فیلترشکن را بررسی کنید).";
+        }
+      }
+
+      function handleLogoutProfile() {
+        state.profile = { userId: "", nickname: "", loggedIn: false };
+        saveSessionLocally();
+        updateProfileToolbarUI();
+        el.authFeedbackText.textContent = "از حساب کاربری خارج شدید.";
+      }
+
+      /* ==========================================================
+         اتاق با صندلی‌های گرافیکی SVG، انتخاب صندلی و تیک اعلام بازی
+         ========================================================== */
+      function getRequiredPlayersForMode(mode) { return mode === "backgammon" ? 2 : 4; }
       function sanitizeRoomId(raw) { return String(raw || "").trim().replace(/[^a-zA-Z0-9_\-\u0600-\u06FF]/g, "").slice(0, 24); }
       function getPlayerDisplayName() {
-        const val = (el.roomPlayerNameInput?.value || "").trim();
-        return val || ("بازیکن_" + CLIENT_ID.slice(-4));
+        if (state.profile.loggedIn && state.profile.nickname) {
+          return `${state.profile.nickname} (@${state.profile.userId})`;
+        }
+        return "مهمان_" + CLIENT_ID.slice(-4);
       }
 
       function stopOnlinePolling() {
@@ -2551,14 +3073,15 @@
           clearInterval(state.online.pollTimer);
           state.online.pollTimer = null;
         }
+        if (state.online.randomCountdownTimer) {
+          clearInterval(state.online.randomCountdownTimer);
+          state.online.randomCountdownTimer = null;
+        }
       }
 
       async function cleanupMyQueueAndRoom(deleteRoomIfOwner = false) {
         stopOnlinePolling();
-        const modesToClean = [...new Set([pendingMode, state.gameMode].filter(Boolean))];
-        for (const m of modesToClean) {
-          try { await fbDelete(`randomQueue/${m}/${CLIENT_ID}`); } catch (_) {}
-        }
+        try { await fbDelete(`randomQueue/${pendingMode}/${CLIENT_ID}`); } catch (_) {}
         if (deleteRoomIfOwner && state.online.roomId && state.online.isOwner) {
           try { await fbDelete(`rooms/${state.online.roomId}`); } catch (_) {}
         }
@@ -2572,20 +3095,348 @@
         state.online.enabled = false;
         state.online.roomId = null;
         state.online.isOwner = false;
+        state.online.seatsMap = {};
+        state.online.gameLaunched = false;
         state.started = false;
         el.btnHudDeleteRoom.classList.add("hidden");
         el.ownerDeleteRoomBtn.classList.add("hidden");
-        el.activeRoomBox.classList.add("hidden");
+        el.seatLobbyStage.classList.add("hidden");
+        el.roomCreateJoinControls.style.display = "flex";
         el.roomScreenSub.textContent = `اتاق «${rid}» توسط سازنده حذف شد.`;
         el.roomManagerScreen.classList.remove("hidden");
       }
 
-      function globalIndexToLocalSeat(globalIdx) {
-        const total = getPlayerCountForMode(state.gameMode);
-        if (!state.online.enabled) {
-          if (total === 2) return (globalIdx % 2) === 0 ? "bottom" : "top";
-          return SEATS[globalIdx % 4];
+      function findMySeatIndexInSeatsMap(seatsMap) {
+        if (!seatsMap) return -1;
+        for (const [sIdx, occupant] of Object.entries(seatsMap)) {
+          if (occupant && occupant.id === CLIENT_ID) return Number(sIdx);
         }
+        return -1;
+      }
+
+      function renderSvgSeatsLobby(roomId, seatsMap, totalSeats, isOwner) {
+        const safeMap = seatsMap || {};
+        state.online.seatsMap = safeMap;
+        const mySeat = findMySeatIndexInSeatsMap(safeMap);
+        state.online.mySeatIndex = mySeat >= 0 ? mySeat : 0;
+
+        el.svgSeatsContainer.innerHTML = "";
+        for (let i = 0; i < totalSeats; i++) {
+          const occ = safeMap[String(i)] || safeMap[i] || null;
+          const isMine = occ && occ.id === CLIENT_ID;
+          const isReady = Boolean(occ && occ.ready);
+
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = `svg-seat-card ${occ ? "occupied" : ""} ${isReady ? "ready-seat" : ""}`;
+          card.style.color = isReady ? "#5eead4" : (occ ? "var(--accent)" : "#9eb3a9");
+
+          card.innerHTML = `
+            <svg width="34" height="32" viewBox="0 0 32 32" aria-hidden="true">
+              <use href="#svg-chair"/>
+            </svg>
+            <span class="seat-player-name">${occ ? (isMine ? "★ " + occ.name : occ.name) : `صندلی ${i + 1} (خالی)`}</span>
+            <span class="seat-ready-pill ${isReady ? "is-ready" : ""}">${occ ? (isReady ? "✔ آماده بازی" : "در انتظار تیک") : "ضربه بزنید"}</span>
+          `;
+
+          card.addEventListener("click", async () => {
+            if (!state.online.roomId) return;
+            const latest = await fbGet(`rooms/${roomId}/seats`);
+            const currSeats = latest || {};
+            const targetOcc = currSeats[String(i)] || null;
+            if (targetOcc && targetOcc.id !== CLIENT_ID) return;
+
+            // آزاد کردن صندلی قبلی من اگر در صندلی دیگری نشسته بودم
+            for (const [k, v] of Object.entries(currSeats)) {
+              if (v && v.id === CLIENT_ID) {
+                await fbDelete(`rooms/${roomId}/seats/${k}`);
+              }
+            }
+
+            await fbPut(`rooms/${roomId}/seats/${i}`, {
+              id: CLIENT_ID,
+              userId: state.profile.userId || "",
+              name: getPlayerDisplayName(),
+              ready: false,
+              updatedAt: Date.now()
+            });
+            refreshRoomSeatsUI();
+          });
+
+          el.svgSeatsContainer.appendChild(card);
+        }
+
+        const myOcc = mySeat >= 0 ? (safeMap[String(mySeat)] || safeMap[mySeat]) : null;
+        const amIReady = Boolean(myOcc && myOcc.ready);
+        el.toggleSeatReadyBtn.disabled = mySeat < 0;
+        el.toggleSeatReadyBtn.classList.toggle("active-ready", amIReady);
+        el.toggleSeatReadyBtn.textContent = mySeat < 0
+          ? "ابتدا روی یک صندلی خالی ضربه بزنید"
+          : (amIReady ? "✔ تیک آمادگی شما زده شد (لغو تیک)" : "☐ اعلام آمادگی برای بازی (تیک بازی)");
+
+        const seatedList = Object.values(safeMap).filter(Boolean);
+        const allSeatedReady = seatedList.length >= 2 && seatedList.every(p => Boolean(p.ready));
+
+        if (isOwner) {
+          el.ownerStartRoomGameBtn.classList.remove("hidden");
+          el.ownerStartRoomGameBtn.disabled = !allSeatedReady;
+          el.activeRoomInfo.textContent = allSeatedReady
+            ? `اتاق «${roomId}» — همه نفرات (${seatedList.length}/${totalSeats}) تیک زدند! دکمه شروع را بزنید.`
+            : `اتاق «${roomId}» — نفرات نشسته: ${seatedList.length}/${totalSeats} (همه باید تیک آمادگی بزنند)`;
+        } else {
+          el.ownerStartRoomGameBtn.classList.add("hidden");
+          el.activeRoomInfo.textContent = allSeatedReady
+            ? `اتاق «${roomId}» — همه آماده شدند! منتظر دستور سازنده اتاق برای شروع...`
+            : `اتاق «${roomId}» — صندلی خود را انتخاب کرده و تیک آمادگی را بزنید`;
+        }
+      }
+
+      async function refreshRoomSeatsUI() {
+        if (!state.online.roomId) return;
+        try {
+          const snap = await fbGet(`rooms/${state.online.roomId}`);
+          if (!snap) return;
+          const totalSeats = snap.maxPlayers || getRequiredPlayersForMode(snap.gameMode || pendingMode);
+          const isOwner = snap.ownerId === CLIENT_ID;
+          state.online.isOwner = isOwner;
+          el.ownerDeleteRoomBtn.classList.toggle("hidden", !isOwner);
+          renderSvgSeatsLobby(state.online.roomId, snap.seats || {}, totalSeats, isOwner);
+
+          if (snap.gameLaunched && !state.started) {
+            const seatedArr = Object.entries(snap.seats || {})
+              .filter(([, v]) => Boolean(v))
+              .sort((a, b) => Number(a[0]) - Number(b[0]))
+              .map(([idx, v]) => ({ ...v, seatIndex: Number(idx) }));
+            startOnlineMatchWithPlayers(state.online.roomId, seatedArr, isOwner, snap.gameState || null);
+          }
+        } catch (_) {}
+      }
+
+      async function enterSeatLobbyScreen(roomId, snap, isOwner) {
+        state.online.type = "room";
+        state.online.roomId = roomId;
+        state.online.isOwner = isOwner;
+        state.online.gameLaunched = false;
+
+        el.roomCreateJoinControls.style.display = "none";
+        el.seatLobbyStage.classList.remove("hidden");
+        el.ownerDeleteRoomBtn.classList.toggle("hidden", !isOwner);
+
+        const totalSeats = snap.maxPlayers || getRequiredPlayersForMode(snap.gameMode || pendingMode);
+        renderSvgSeatsLobby(roomId, snap.seats || {}, totalSeats, isOwner);
+
+        stopOnlinePolling();
+        state.online.pollTimer = setInterval(async () => {
+          try {
+            const s = await fbGet(`rooms/${roomId}`);
+            if (!s) {
+              stopOnlinePolling();
+              el.activeRoomInfo.textContent = "اتاق توسط سازنده حذف شد.";
+              el.ownerStartRoomGameBtn.classList.add("hidden");
+              el.ownerDeleteRoomBtn.classList.add("hidden");
+              return;
+            }
+            const tSeats = s.maxPlayers || getRequiredPlayersForMode(s.gameMode || pendingMode);
+            renderSvgSeatsLobby(roomId, s.seats || {}, tSeats, s.ownerId === CLIENT_ID);
+            if (s.gameLaunched && !state.started) {
+              stopOnlinePolling();
+              const seatedArr = Object.entries(s.seats || {})
+                .filter(([, v]) => Boolean(v))
+                .sort((a, b) => Number(a[0]) - Number(b[0]))
+                .map(([idx, v]) => ({ ...v, seatIndex: Number(idx) }));
+              startOnlineMatchWithPlayers(roomId, seatedArr, s.ownerId === CLIENT_ID, s.gameState || null);
+            }
+          } catch (_) {}
+        }, 1200);
+      }
+
+      async function createOnlineRoom() {
+        const roomId = sanitizeRoomId(el.roomIdInput.value);
+        if (!roomId) {
+          el.roomScreenSub.textContent = "لطفاً یک آیدی معتبر برای اتاق وارد کنید.";
+          return;
+        }
+        el.roomScreenSub.textContent = "در حال بررسی یکتا بودن آیدی در دیتابیس...";
+        try {
+          const existing = await fbGet(`rooms/${roomId}`);
+          if (existing) {
+            el.roomScreenSub.textContent = `آیدی «${roomId}» تکراری است! یک آیدی دیگر انتخاب کنید.`;
+            return;
+          }
+
+          const needed = getRequiredPlayersForMode(pendingMode);
+          const creatorSeat = {
+            id: CLIENT_ID,
+            userId: state.profile.userId || "",
+            name: getPlayerDisplayName(),
+            ready: false,
+            joinedAt: Date.now()
+          };
+          const roomObj = {
+            roomId,
+            gameMode: pendingMode,
+            ownerId: CLIENT_ID,
+            maxPlayers: needed,
+            gameLaunched: false,
+            createdAt: Date.now(),
+            seats: { "0": creatorSeat }
+          };
+          await fbPut(`rooms/${roomId}`, roomObj);
+          el.roomScreenSub.textContent = "فضای صندلی‌های اتاق باز شد؛ صندلی خود را انتخاب کنید و تیک بزنید.";
+          enterSeatLobbyScreen(roomId, roomObj, true);
+        } catch (_) {
+          el.roomScreenSub.textContent = "خطا در ارتباط با دیتابیس (فیلترشکن را بررسی کنید).";
+        }
+      }
+
+      async function joinOnlineRoom() {
+        const roomId = sanitizeRoomId(el.roomIdInput.value);
+        if (!roomId) {
+          el.roomScreenSub.textContent = "لطفاً آیدی اتاق را وارد کنید.";
+          return;
+        }
+        el.roomScreenSub.textContent = "در حال جستجوی اتاق...";
+        try {
+          const snap = await fbGet(`rooms/${roomId}`);
+          if (!snap) {
+            el.roomScreenSub.textContent = `اتاقی با آیدی «${roomId}» پیدا نشد.`;
+            return;
+          }
+          const needed = snap.maxPlayers || getRequiredPlayersForMode(snap.gameMode || pendingMode);
+          const seats = snap.seats || {};
+          const alreadySeated = Object.values(seats).some(s => s && s.id === CLIENT_ID);
+          const occupiedCount = Object.values(seats).filter(Boolean).length;
+
+          if (!alreadySeated && occupiedCount >= needed) {
+            el.roomScreenSub.textContent = "تمام صندلی‌های این اتاق پر شده است.";
+            return;
+          }
+
+          el.roomScreenSub.textContent = "وارد اتاق شدید؛ روی یک صندلی خالی بزنید و تیک بازی را فعال کنید.";
+          enterSeatLobbyScreen(roomId, snap, snap.ownerId === CLIENT_ID);
+        } catch (_) {
+          el.roomScreenSub.textContent = "خطا در ورود به اتاق (فیلترشکن را بررسی کنید).";
+        }
+      }
+
+      /* ==========================================================
+         هم‌رسانی رندوم با انیمیشن نرم گرافیکی و مهلت ۱ دقیقه‌ای (۶۰ ثانیه)
+         ========================================================== */
+      async function startRandomOnlineMatchmaking() {
+        const needed = getRequiredPlayersForMode(pendingMode);
+        state.online.type = "random";
+        el.friendsLobbyScreen.classList.add("hidden");
+        el.randomMatchScreen.classList.remove("hidden");
+        el.randomMatchSub.textContent = needed === 4
+          ? "حالت ۴ نفره: حداکثر ۱ دقیقه برای یافتن ۴ بازیکن و تشکیل یار و رقیب تلاش می‌شود"
+          : "حالت ۲ نفره: حداکثر ۱ دقیقه برای یافتن حریف تخته سنتی تلاش می‌شود";
+        el.randomQueueText.textContent = "در حال ثبت در صف آنلاین...";
+        el.randomMatchedPlayers.innerHTML = "";
+
+        let secondsLeft = 60;
+        el.randomCountdownBadge.textContent = `زمان باقی‌مانده: ${secondsLeft}s`;
+
+        const me = {
+          id: CLIENT_ID,
+          userId: state.profile.userId || "",
+          name: getPlayerDisplayName(),
+          joinedAt: Date.now(),
+          matchedRoomId: ""
+        };
+
+        try {
+          await fbPut(`randomQueue/${pendingMode}/${CLIENT_ID}`, me);
+        } catch (_) {
+          el.randomQueueText.textContent = "ارتباط با صف برقرار نشد؛ لطفاً فیلترشکن را بررسی کنید.";
+          return;
+        }
+
+        stopOnlinePolling();
+
+        state.online.randomCountdownTimer = setInterval(async () => {
+          secondsLeft -= 1;
+          if (secondsLeft >= 0) {
+            el.randomCountdownBadge.textContent = `زمان باقی‌مانده: ${secondsLeft}s`;
+          }
+          if (secondsLeft <= 0) {
+            stopOnlinePolling();
+            try { await fbDelete(`randomQueue/${pendingMode}/${CLIENT_ID}`); } catch (_) {}
+            el.randomQueueText.textContent = "⏱️ مهلت ۱ دقیقه‌ای جستجوی رندوم به پایان رسید و هم‌بازی کافی پیدا نشد.";
+            el.randomCountdownBadge.textContent = "اتمام مهلت ۱ دقیقه";
+          }
+        }, 1000);
+
+        state.online.pollTimer = setInterval(async () => {
+          try {
+            let myEntry = null;
+            try { myEntry = await fbGet(`randomQueue/${pendingMode}/${CLIENT_ID}`); } catch (_) { return; }
+
+            if (myEntry && myEntry.matchedRoomId) {
+              const roomSnap = await fbGet(`rooms/${myEntry.matchedRoomId}`);
+              if (roomSnap && roomSnap.players) {
+                const plist = Object.values(roomSnap.players);
+                stopOnlinePolling();
+                try { await fbDelete(`randomQueue/${pendingMode}/${CLIENT_ID}`); } catch (_) {}
+                startOnlineMatchWithPlayers(myEntry.matchedRoomId, plist, roomSnap.ownerId === CLIENT_ID, roomSnap.gameState || null);
+                return;
+              }
+            }
+
+            let queueSnap = null;
+            try { queueSnap = await fbGet(`randomQueue/${pendingMode}`); } catch (_) { return; }
+
+            const waitingList = queueSnap
+              ? Object.values(queueSnap)
+                  .filter(item => item && item.id && !item.matchedRoomId)
+                  .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0))
+              : [];
+
+            el.randomQueueText.textContent = `نفرات در صف انتظار: ${waitingList.length} از ${needed}`;
+            el.randomMatchedPlayers.innerHTML = waitingList.map(p =>
+              `<span class="room-player-chip">🎲 ${p.name || "بازیکن"}</span>`
+            ).join("");
+
+            if (waitingList.length >= needed && waitingList[0].id === CLIENT_ID) {
+              const group = waitingList.slice(0, needed);
+              for (let i = group.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [group[i], group[j]] = [group[j], group[i]];
+              }
+              const matchRoomId = `RAND_${pendingMode.toUpperCase()}_${Date.now().toString(36)}`;
+              const playersMap = {};
+              group.forEach((p, idx) => {
+                playersMap[p.id] = { id: p.id, name: p.name || ("بازیکن_" + p.id.slice(-4)), joinedAt: p.joinedAt || Date.now(), seatIndex: idx };
+              });
+
+              await fbPut(`rooms/${matchRoomId}`, {
+                roomId: matchRoomId,
+                gameMode: pendingMode,
+                ownerId: CLIENT_ID,
+                isRandomMatch: true,
+                gameLaunched: true,
+                maxPlayers: needed,
+                createdAt: Date.now(),
+                players: playersMap
+              });
+
+              for (const p of group) {
+                try { await fbPatch(`randomQueue/${pendingMode}/${p.id}`, { matchedRoomId: matchRoomId }); } catch (_) {}
+              }
+
+              stopOnlinePolling();
+              try { await fbDelete(`randomQueue/${pendingMode}/${CLIENT_ID}`); } catch (_) {}
+              startOnlineMatchWithPlayers(matchRoomId, Object.values(playersMap), true);
+            }
+          } catch (_) {}
+        }, 1300);
+      }
+
+      /* ==========================================================
+         همگام‌سازی بازی آنلاین و نوبت‌دهی دقیق
+         ========================================================== */
+      function globalIndexToLocalSeat(globalIdx) {
+        if (!state.online.enabled) return SEATS[globalIdx % 4];
+        const total = state.online.players.length || 4;
         const rel = (globalIdx - state.online.mySeatIndex + total) % total;
         if (total === 2) return rel === 0 ? "bottom" : "top";
         return SEATS[rel % 4];
@@ -2713,14 +3564,12 @@
         }
 
         el.nameBottom.textContent = ordered[0]?.name || "شما";
-        if (state.gameMode === "backgammon" || isTwoPlayerCardMode()) {
+        if (state.gameMode === "backgammon") {
           el.nameTop.textContent = ordered[1]?.name || "حریف";
-          if (state.gameMode === "backgammon") {
-            const p0Name = playersArr[0]?.name || "بازیکن روشن";
-            const p1Name = playersArr[1]?.name || "بازیکن مشکی";
-            el.bgOpeningLblLight.textContent = `روشن (${p0Name})`;
-            el.bgOpeningLblBlack.textContent = `مشکی (${p1Name})`;
-          }
+          const p0Name = playersArr[0]?.name || "بازیکن روشن";
+          const p1Name = playersArr[1]?.name || "بازیکن مشکی";
+          el.bgOpeningLblLight.textContent = `روشن (${p0Name})`;
+          el.bgOpeningLblBlack.textContent = `مشکی (${p1Name})`;
         } else {
           el.nameRight.textContent = ordered[1]?.name || "بازیکن ۲";
           el.nameTop.textContent = ordered[2]?.name || "یار";
@@ -2728,23 +3577,7 @@
         }
       }
 
-      function applyLocalNamesForAI() {
-        el.nameBottom.textContent = "شما";
-        if (isTwoPlayerCardMode()) {
-          const oppName = state.difficulty === "hard" ? "استاد حکم" : state.difficulty === "easy" ? "حریف ساده" : "رقیب حکم";
-          el.nameTop.textContent = oppName;
-        } else {
-          el.nameTop.textContent = "یار (سهراب)";
-          el.nameRight.textContent = "نیما";
-          el.nameLeft.textContent = "آرش";
-        }
-      }
-
-      async function startOnlineMatchWithPlayers(roomId, playersArr, isOwner, existingGameState = null, forcedMode = null) {
-        const activeMode = forcedMode || pendingMode || state.gameMode;
-        pendingMode = activeMode;
-        state.gameMode = activeMode;
-
+      async function startOnlineMatchWithPlayers(roomId, playersArr, isOwner, existingGameState = null) {
         state.online.enabled = true;
         state.online.roomId = roomId;
         state.online.isOwner = isOwner;
@@ -2761,11 +3594,9 @@
         el.friendsLobbyScreen.classList.add("hidden");
         el.roomManagerScreen.classList.add("hidden");
         el.randomMatchScreen.classList.add("hidden");
-        el.difficultyModal.classList.remove("show");
-        el.shelemVariantModal.classList.remove("show");
-        el.roundModal.classList.remove("show");
 
-        setModeStageVisibility(state.gameMode);
+        setModeStageVisibility(pendingMode);
+        state.gameMode = pendingMode;
 
         if (existingGameState) {
           applyRemoteGameState({ ...existingGameState, actorId: "remote_init", rev: Date.now() });
@@ -2817,224 +3648,6 @@
             }
             if (roomData.gameState) {
               applyRemoteGameState(roomData.gameState);
-            }
-          } catch (_) {}
-        }, 1200);
-      }
-
-      async function createOnlineRoom() {
-        const roomId = sanitizeRoomId(el.roomIdInput.value);
-        if (!roomId) {
-          el.roomScreenSub.textContent = "لطفاً یک آیدی معتبر برای اتاق وارد کنید.";
-          return;
-        }
-        el.roomScreenSub.textContent = "در حال بررسی یکتا بودن آیدی در دیتابیس...";
-        try {
-          const existing = await fbGet(`rooms/${roomId}`);
-          if (existing) {
-            el.roomScreenSub.textContent = `آیدی «${roomId}» تکراری است! یک آیدی دیگر انتخاب کنید.`;
-            return;
-          }
-
-          const needed = getPlayerCountForMode(pendingMode);
-          const me = { id: CLIENT_ID, name: getPlayerDisplayName(), joinedAt: Date.now() };
-          await fbPut(`rooms/${roomId}`, {
-            roomId,
-            gameMode: pendingMode,
-            ownerId: CLIENT_ID,
-            maxPlayers: needed,
-            createdAt: Date.now(),
-            players: { [CLIENT_ID]: me }
-          });
-
-          state.online.type = "room";
-          state.online.roomId = roomId;
-          state.online.isOwner = true;
-
-          el.activeRoomBox.classList.remove("hidden");
-          el.ownerDeleteRoomBtn.classList.remove("hidden");
-          el.activeRoomInfo.textContent = `اتاق «${roomId}» ساخته شد (شما سازنده هستید) — منتظر بازیکنان (1/${needed})`;
-          el.activeRoomPlayers.innerHTML = `<span class="room-player-chip">👑 ${me.name}</span>`;
-          el.roomScreenSub.textContent = "به محض تکمیل ظرفیت، بازی به‌صورت خودکار شروع می‌شود.";
-
-          stopOnlinePolling();
-          state.online.pollTimer = setInterval(async () => {
-            try {
-              const snap = await fbGet(`rooms/${roomId}`);
-              if (!snap) return;
-              const list = snap.players ? Object.values(snap.players) : [];
-              el.activeRoomInfo.textContent = `اتاق «${roomId}» — نفرات حاضر: ${list.length}/${needed}`;
-              el.activeRoomPlayers.innerHTML = list.map((p, idx) =>
-                `<span class="room-player-chip">${idx === 0 ? "👑 " : ""}${p.name}</span>`
-              ).join("");
-              if (list.length >= needed) {
-                stopOnlinePolling();
-                startOnlineMatchWithPlayers(roomId, list, true, snap.gameState || null, snap.gameMode || pendingMode);
-              }
-            } catch (_) {}
-          }, 1300);
-        } catch (err) {
-          el.roomScreenSub.textContent = "خطا در ارتباط با دیتابیس (فیلترشکن را بررسی کنید).";
-        }
-      }
-
-      async function joinOnlineRoom() {
-        const roomId = sanitizeRoomId(el.roomIdInput.value);
-        if (!roomId) {
-          el.roomScreenSub.textContent = "لطفاً آیدی اتاق را وارد کنید.";
-          return;
-        }
-        el.roomScreenSub.textContent = "در حال جستجوی اتاق...";
-        try {
-          const snap = await fbGet(`rooms/${roomId}`);
-          if (!snap) {
-            el.roomScreenSub.textContent = `اتاقی با آیدی «${roomId}» پیدا نشد.`;
-            return;
-          }
-          const roomMode = snap.gameMode || pendingMode;
-          const needed = snap.maxPlayers || getPlayerCountForMode(roomMode);
-          const currentPlayers = snap.players ? Object.values(snap.players) : [];
-          const alreadyInside = currentPlayers.some(p => p.id === CLIENT_ID);
-          if (!alreadyInside && currentPlayers.length >= needed) {
-            el.roomScreenSub.textContent = "ظرفیت این اتاق تکمیل شده است.";
-            return;
-          }
-
-          const me = { id: CLIENT_ID, name: getPlayerDisplayName(), joinedAt: Date.now() };
-          await fbPut(`rooms/${roomId}/players/${CLIENT_ID}`, me);
-
-          const updatedSnap = await fbGet(`rooms/${roomId}`);
-          const list = updatedSnap?.players ? Object.values(updatedSnap.players) : [...currentPlayers, me];
-          const isOwner = updatedSnap?.ownerId === CLIENT_ID;
-
-          state.online.type = "room";
-          state.online.roomId = roomId;
-          state.online.isOwner = isOwner;
-
-          el.activeRoomBox.classList.remove("hidden");
-          el.ownerDeleteRoomBtn.classList.toggle("hidden", !isOwner);
-          el.activeRoomInfo.textContent = `وارد اتاق «${roomId}» شدید (${list.length}/${needed})`;
-          el.activeRoomPlayers.innerHTML = list.map((p, idx) =>
-            `<span class="room-player-chip">${idx === 0 ? "👑 " : ""}${p.name}</span>`
-          ).join("");
-
-          if (list.length >= needed) {
-            stopOnlinePolling();
-            startOnlineMatchWithPlayers(roomId, list, isOwner, updatedSnap?.gameState || null, roomMode);
-          } else {
-            stopOnlinePolling();
-            state.online.pollTimer = setInterval(async () => {
-              try {
-                const s = await fbGet(`rooms/${roomId}`);
-                if (!s) {
-                  stopOnlinePolling();
-                  el.activeRoomInfo.textContent = "اتاق توسط سازنده حذف شد.";
-                  el.ownerDeleteRoomBtn.classList.add("hidden");
-                  return;
-                }
-                const l = s.players ? Object.values(s.players) : [];
-                el.activeRoomInfo.textContent = `در انتظار تکمیل ظرفیت اتاق «${roomId}» (${l.length}/${needed})`;
-                el.activeRoomPlayers.innerHTML = l.map((p, idx) =>
-                  `<span class="room-player-chip">${idx === 0 ? "👑 " : ""}${p.name}</span>`
-                ).join("");
-                if (l.length >= needed) {
-                  stopOnlinePolling();
-                  startOnlineMatchWithPlayers(roomId, l, s.ownerId === CLIENT_ID, s.gameState || null, s.gameMode || roomMode);
-                }
-              } catch (_) {}
-            }, 1300);
-          }
-        } catch (_) {
-          el.roomScreenSub.textContent = "خطا در ورود به اتاق (فیلترشکن را بررسی کنید).";
-        }
-      }
-
-      async function startRandomOnlineMatchmaking() {
-        const modeToMatch = pendingMode;
-        const needed = getPlayerCountForMode(modeToMatch);
-        state.online.type = "random";
-        el.friendsLobbyScreen.classList.add("hidden");
-        el.randomMatchScreen.classList.remove("hidden");
-        el.randomMatchSub.textContent = needed === 4
-          ? "حالت ۴ نفره: پس از رسیدن به ۴ نفر، یار و رقیب‌ها به‌صورت رندوم مشخص می‌شوند"
-          : "حالت ۲ نفره: در حال جستجوی حریف رندوم برای رقابت رو در رو";
-        el.randomQueueText.textContent = "در حال ثبت در صف آنلاین...";
-        el.randomMatchedPlayers.innerHTML = "";
-
-        const me = { id: CLIENT_ID, name: getPlayerDisplayName(), joinedAt: Date.now(), matchedRoomId: "" };
-        try {
-          await fbPut(`randomQueue/${modeToMatch}/${CLIENT_ID}`, me);
-        } catch (err) {
-          el.randomQueueText.textContent = "ارتباط با صف برقرار نشد؛ لطفاً فیلترشکن را بررسی کنید و دوباره بزنید.";
-          return;
-        }
-
-        stopOnlinePolling();
-        state.online.pollTimer = setInterval(async () => {
-          try {
-            let myEntry = null;
-            try { myEntry = await fbGet(`randomQueue/${modeToMatch}/${CLIENT_ID}`); } catch (_) { return; }
-
-            if (myEntry && myEntry.matchedRoomId) {
-              const roomSnap = await fbGet(`rooms/${myEntry.matchedRoomId}`);
-              if (roomSnap && roomSnap.players) {
-                const plist = Object.values(roomSnap.players);
-                stopOnlinePolling();
-                try { await fbDelete(`randomQueue/${modeToMatch}/${CLIENT_ID}`); } catch (_) {}
-                startOnlineMatchWithPlayers(
-                  myEntry.matchedRoomId,
-                  plist,
-                  roomSnap.ownerId === CLIENT_ID,
-                  roomSnap.gameState || null,
-                  roomSnap.gameMode || modeToMatch
-                );
-                return;
-              }
-            }
-
-            let queueSnap = null;
-            try { queueSnap = await fbGet(`randomQueue/${modeToMatch}`); } catch (_) { return; }
-
-            const waitingList = queueSnap
-              ? Object.values(queueSnap)
-                  .filter(item => item && item.id && !item.matchedRoomId)
-                  .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0) || String(a.id).localeCompare(String(b.id)))
-              : [];
-
-            el.randomQueueText.textContent = `نفرات در صف انتظار: ${waitingList.length} از ${needed}`;
-            el.randomMatchedPlayers.innerHTML = waitingList.map(p =>
-              `<span class="room-player-chip">🎲 ${p.name || "بازیکن"}</span>`
-            ).join("");
-
-            if (waitingList.length >= needed && waitingList[0].id === CLIENT_ID) {
-              const group = waitingList.slice(0, needed);
-              for (let i = group.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [group[i], group[j]] = [group[j], group[i]];
-              }
-              const matchRoomId = `RAND_${modeToMatch.toUpperCase()}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-              const playersMap = {};
-              group.forEach((p, idx) => {
-                playersMap[p.id] = { id: p.id, name: p.name || ("بازیکن_" + p.id.slice(-4)), joinedAt: p.joinedAt || Date.now(), seatIndex: idx };
-              });
-
-              await fbPut(`rooms/${matchRoomId}`, {
-                roomId: matchRoomId,
-                gameMode: modeToMatch,
-                ownerId: CLIENT_ID,
-                isRandomMatch: true,
-                maxPlayers: needed,
-                createdAt: Date.now(),
-                players: playersMap
-              });
-
-              for (const p of group) {
-                try { await fbPatch(`randomQueue/${modeToMatch}/${p.id}`, { matchedRoomId: matchRoomId }); } catch (_) {}
-              }
-
-              stopOnlinePolling();
-              try { await fbDelete(`randomQueue/${modeToMatch}/${CLIENT_ID}`); } catch (_) {}
-              startOnlineMatchWithPlayers(matchRoomId, Object.values(playersMap), true, null, modeToMatch);
             }
           } catch (_) {}
         }, 1200);
@@ -3108,9 +3721,7 @@
         `;
       }
 
-      function randomDieFace() {
-        return Math.floor(Math.random() * 6) + 1;
-      }
+      function randomDieFace() { return Math.floor(Math.random() * 6) + 1; }
 
       function showOpeningRollResultFromData(openData) {
         if (!openData) return;
@@ -3140,10 +3751,7 @@
           let lastTick = 0;
           await new Promise(resolve => {
             const frame = (now) => {
-              if (!state.started || state.gameMode !== "backgammon") {
-                resolve();
-                return;
-              }
+              if (!state.started || state.gameMode !== "backgammon") { resolve(); return; }
               if (now - start < 900) {
                 if (now - lastTick > 65) {
                   lastTick = now;
@@ -3261,10 +3869,7 @@
         let lastFaceTick = 0;
 
         const step = (now) => {
-          if (!state.started) {
-            el.diceStage.classList.remove("active");
-            return;
-          }
+          if (!state.started) { el.diceStage.classList.remove("active"); return; }
 
           const elapsed = now - startTime;
           const t = Math.min(1, elapsed / duration);
@@ -3339,8 +3944,8 @@
               state.hakemIndex = 0;
               el.statusBanner.textContent = `تاس شما ${usDie} در برابر ${themDie} حریف! شما حاکم شدید`;
             } else {
-              state.hakemIndex = isTwoPlayerCardMode() ? 1 : (Math.random() < 0.5 ? 1 : 3);
-              const rivalName = isTwoPlayerCardMode() ? el.nameTop.textContent : (state.hakemIndex === 1 ? "نیما" : "آرش");
+              state.hakemIndex = Math.random() < 0.5 ? 1 : 3;
+              const rivalName = state.hakemIndex === 1 ? "نیما" : "آرش";
               el.statusBanner.textContent = `تاس حریف ${themDie} در برابر ${usDie} شما! ${rivalName} حاکم شد`;
             }
 
@@ -3513,9 +4118,7 @@
         return moves;
       }
 
-      function filterForcedMoves(color, diceSteps) {
-        return getAllPossibleMovesForColor(color, diceSteps);
-      }
+      function filterForcedMoves(color, diceSteps) { return getAllPossibleMovesForColor(color, diceSteps); }
 
       function executeBackgammonMove(color, fromPt, step) {
         const bg = state.bg;
@@ -3755,28 +4358,23 @@
       }
 
       /* ==========================================================
-         توابع حکم ۴ نفره، حکم دونفره و شلم با قوانین اصلی و انیمیشن
+         توابع حکم و شلم با نوبت‌دهی دقیق آنلاین
          ========================================================== */
       function rankText(rank) { return RANK_LABELS[rank] || String(rank); }
-      function getTeam(seat) {
-        if (isTwoPlayerCardMode()) return seat === "bottom" ? "us" : "them";
-        return (seat === "bottom" || seat === "top") ? "us" : "them";
-      }
+      function getTeam(seat) { return (seat === "bottom" || seat === "top") ? "us" : "them"; }
       function getDeckSizeForCurrentMode() { return state.gameMode === "shelem" && state.withJoker ? 54 : 52; }
       function getMaxShelemPoints() { return state.withJoker ? 200 : 165; }
       function getMinShelemBid() { return state.withJoker ? 120 : 100; }
 
       function isMyCardTurn() {
         if (!state.started) return false;
-        const nPlayers = getPlayerCountForMode(state.gameMode);
-        if (!state.online.enabled) return (state.turnIndex % nPlayers) === 0;
+        if (!state.online.enabled) return SEATS[state.turnIndex] === "bottom";
         return state.turnIndex === state.online.mySeatIndex;
       }
 
       function isMyHakem() {
         if (!state.started) return false;
-        const nPlayers = getPlayerCountForMode(state.gameMode);
-        if (!state.online.enabled) return (state.hakemIndex % nPlayers) === 0;
+        if (!state.online.enabled) return SEATS[state.hakemIndex] === "bottom";
         return state.hakemIndex === state.online.mySeatIndex;
       }
 
@@ -3891,13 +4489,8 @@
           return;
         }
 
-        if (isTwoPlayerCardMode()) {
-          el.usTeamTitle.textContent = "من";
-          el.themTeamTitle.textContent = "حریف";
-        } else {
-          el.usTeamTitle.textContent = "تیم ما";
-          el.themTeamTitle.textContent = "حریف";
-        }
+        el.usTeamTitle.textContent = "تیم ما";
+        el.themTeamTitle.textContent = "حریف";
 
         if (state.gameMode === "shelem") {
           el.usPrimaryLabel.textContent = "امتیاز دست";
@@ -3918,7 +4511,7 @@
           el.themTricks.textContent = `${state.tricksWon.them}/7`;
           el.usRounds.textContent = String(state.roundsWon.us);
           el.themRounds.textContent = String(state.roundsWon.them);
-          el.centerCaption.textContent = isTwoPlayerCardMode() ? "حکم ۲نفره" : "خال حکم";
+          el.centerCaption.textContent = "خال حکم";
         }
 
         if (state.trumpSuit) {
@@ -3930,9 +4523,8 @@
 
         const hakemLocal = globalIndexToLocalSeat(state.hakemIndex);
         const activeLocal = globalIndexToLocalSeat(state.turnIndex);
-        const activeSeats = isTwoPlayerCardMode() ? ["bottom", "top"] : SEATS;
 
-        for (const seat of activeSeats) {
+        for (const seat of SEATS) {
           el.spots[seat].classList.toggle("is-hakem", seat === hakemLocal);
           el.spots[seat].classList.toggle("active-turn", state.started && seat === activeLocal && !state.locked && !state.gameOver);
           el.counts[seat].textContent = (state.hands[seat] || []).length;
@@ -4038,34 +4630,12 @@
       }
 
       function chooseCardAI(hand) {
-        if (!Array.isArray(hand) || hand.length === 0) return null;
         const leadSuit = state.leadSuit;
-        const trump = state.trumpSuit;
-
         if (leadSuit) {
           const matching = hand.filter(c => !c.isJoker && c.suit === leadSuit).sort((a, b) => a.rank - b.rank);
-          if (matching.length > 0) {
-            if (state.difficulty === "hard" && state.trick.length > 0) {
-              const currWinner = determineTrickWinnerGlobal(state.trick, trump, leadSuit);
-              const winningNow = getTeam(globalIndexToLocalSeat(currWinner)) === "them";
-              if (!winningNow) {
-                const highMatch = matching.find(c => isCardHigher(c, state.trick[0].card, trump, leadSuit));
-                if (highMatch) return highMatch;
-              }
-            }
-            return matching[0];
-          }
-          if (state.difficulty !== "easy" && trump) {
-            const trumps = hand.filter(c => !c.isJoker && c.suit === trump).sort((a, b) => a.rank - b.rank);
-            if (trumps.length > 0 && (state.difficulty === "hard" || Math.random() < 0.65)) {
-              return trumps[0];
-            }
-          }
+          if (matching.length > 0) return matching[0];
         }
-
-        const nonTrump = hand.filter(c => c.suit !== trump).sort((a, b) => a.rank - b.rank);
-        if (nonTrump.length > 0) return nonTrump[0];
-        return [...hand].sort((a, b) => a.rank - b.rank)[0];
+        return hand[0];
       }
 
       function getFlyOrigin(seat) {
@@ -4088,20 +4658,9 @@
         }
       }
 
-      async function animateTrickCollectToWinner(winnerLocalSeat) {
-        const slots = [...el.trickZone.querySelectorAll(".played-card-slot")];
-        if (slots.length === 0) return;
-        const collectClass = winnerLocalSeat === "bottom" ? "collect-bottom" : "collect-top";
-        slots.forEach(s => s.classList.add(collectClass));
-        await sleep(420);
-        el.trickZone.innerHTML = "";
-      }
-
       async function playCardByGlobalSeat(globalSeatIdx, cardId) {
         if (!state.started || state.locked || state.gameOver || state.awaitingHumanTrumpInHand || state.discardNeededCount > 0) return;
-        const nPlayers = getPlayerCountForMode(state.gameMode);
-        const normGlobalIdx = globalSeatIdx % nPlayers;
-        const localSeat = globalIndexToLocalSeat(normGlobalIdx);
+        const localSeat = globalIndexToLocalSeat(globalSeatIdx);
         const hand = state.hands[localSeat] || [];
         const idx = hand.findIndex(c => c.id === cardId);
         if (idx === -1) return;
@@ -4109,7 +4668,7 @@
         state.locked = true;
         const [card] = hand.splice(idx, 1);
         if (state.trick.length === 0) state.leadSuit = card.isJoker ? state.trumpSuit : card.suit;
-        state.trick.push({ globalSeat: normGlobalIdx, seat: localSeat, card });
+        state.trick.push({ globalSeat: globalSeatIdx, seat: localSeat, card });
         state.playedHistory.push(card);
 
         updateHUD();
@@ -4125,10 +4684,10 @@
         slot.innerHTML = renderCardHTML(card);
         el.trickZone.appendChild(slot);
 
-        await sleep(400);
+        await sleep(390);
         if (!state.started) return;
 
-        if (state.trick.length === nPlayers) {
+        if (state.trick.length === 4) {
           const winnerGlobalSeat = determineTrickWinnerGlobal(state.trick, state.trumpSuit, state.leadSuit);
           const winnerLocalSeat = globalIndexToLocalSeat(winnerGlobalSeat);
           const winnerTeam = getTeam(winnerLocalSeat);
@@ -4137,8 +4696,8 @@
           if (state.gameMode === "shelem") state.handPoints[winnerTeam] += calculateShelemTrickPoints(state.trick);
 
           updateHUD();
-          await sleep(850);
-          await animateTrickCollectToWinner(winnerLocalSeat);
+          await sleep(1400);
+          el.trickZone.innerHTML = "";
           state.trick = [];
           state.leadSuit = null;
 
@@ -4148,13 +4707,10 @@
               await syncOnlineGameState("shelem_end");
               return;
             }
-          } else {
-            const cardsLeft = getMyCardsHand().length;
-            if (state.tricksWon.us >= 7 || state.tricksWon.them >= 7 || cardsLeft === 0) {
-              finishHokmRound();
-              await syncOnlineGameState("hokm_end");
-              return;
-            }
+          } else if (state.tricksWon.us >= 7 || state.tricksWon.them >= 7) {
+            finishHokmRound();
+            await syncOnlineGameState("hokm_end");
+            return;
           }
 
           state.turnIndex = winnerGlobalSeat;
@@ -4164,7 +4720,7 @@
           await syncOnlineGameState("trick_done");
           promptTurn();
         } else {
-          state.turnIndex = (normGlobalIdx + 1) % nPlayers;
+          state.turnIndex = (state.turnIndex + 1) % 4;
           state.locked = false;
           updateHUD();
           renderPlayerHand();
@@ -4180,24 +4736,15 @@
       }
 
       function finishHokmRound() {
-        let roundWinner = "us";
-        if (state.tricksWon.us >= 7) roundWinner = "us";
-        else if (state.tricksWon.them >= 7) roundWinner = "them";
-        else roundWinner = state.tricksWon.us >= state.tricksWon.them ? "us" : "them";
-
+        const roundWinner = state.tricksWon.us >= 7 ? "us" : "them";
         state.roundsWon[roundWinner] += 1;
         updateHUD();
-
         const hakemTeam = getTeam(globalIndexToLocalSeat(state.hakemIndex));
-        const nPlayers = getPlayerCountForMode(state.gameMode);
-        if (roundWinner !== hakemTeam) {
-          state.hakemIndex = (state.hakemIndex + 1) % nPlayers;
-        }
-
+        if (roundWinner !== hakemTeam) state.hakemIndex = (state.hakemIndex + 1) % 4;
         const isMatchFinished = state.roundsWon.us >= TARGET_ROUNDS || state.roundsWon.them >= TARGET_ROUNDS;
         state.gameOver = isMatchFinished;
-        el.roundModalTitle.textContent = roundWinner === "us" ? "🏆 این راند را شما بردید!" : "این راند را حریف برد!";
-        el.roundModalDesc.textContent = `دست‌های این راند: ما ${state.tricksWon.us} — حریف ${state.tricksWon.them} | راندها: ${state.roundsWon.us} به ${state.roundsWon.them}`;
+        el.roundModalTitle.textContent = roundWinner === "us" ? "این راند را تیم شما برد!" : "این راند را تیم حریف برد!";
+        el.roundModalDesc.textContent = `راندهای برده: ما ${state.roundsWon.us} — حریف ${state.roundsWon.them}`;
         el.nextRoundBtn.textContent = isMatchFinished ? "شروع بازی جدید" : "پخش راند بعدی";
         el.roundModal.classList.add("show");
       }
@@ -4326,20 +4873,17 @@
 
       async function promptTurn() {
         if (!state.started || state.gameOver || !state.trumpSuit || state.awaitingHumanTrumpInHand || state.discardNeededCount > 0 || state.bidding.active) return;
-        const nPlayers = getPlayerCountForMode(state.gameMode);
-        const currentGlobalSeat = state.turnIndex % nPlayers;
-        const currentLocalSeat = globalIndexToLocalSeat(currentGlobalSeat);
+        const currentLocalSeat = globalIndexToLocalSeat(state.turnIndex);
         if (isMyCardTurn()) {
-          const leadText = state.leadSuit ? ` (خال زمین: ${SUIT_META[state.leadSuit].fa})` : " (شروع دست جدید)";
-          el.statusBanner.textContent = `نوبت شماست${leadText}؛ یک کارت انتخاب کنید`;
+          el.statusBanner.textContent = "نوبت شماست؛ یک کارت انتخاب کنید";
           renderPlayerHand();
         } else if (!state.online.enabled) {
           el.statusBanner.textContent = "در حال فکر کردن حریف...";
-          await sleep(520);
-          if (!state.started || state.locked || state.gameOver || (state.turnIndex % nPlayers) === 0) return;
+          await sleep(550);
+          if (!state.started || state.locked || state.gameOver || state.turnIndex === 0) return;
           const aiHand = state.hands[currentLocalSeat] || [];
           const chosen = chooseCardAI(aiHand);
-          if (chosen) playCardByGlobalSeat(currentGlobalSeat, chosen.id);
+          if (chosen) playCardByGlobalSeat(state.turnIndex, chosen.id);
         } else {
           el.statusBanner.textContent = "نوبت بازیکن دیگر در اتاق آنلاین است؛ منتظر بمانید...";
         }
@@ -4350,7 +4894,6 @@
         el.cardArena.classList.toggle("hidden", isBg);
         el.cardDock.classList.toggle("hidden", isBg);
         el.backgammonStage.classList.toggle("hidden", !isBg);
-        el.cardArena.classList.toggle("two-player-mode", isTwoPlayerCardMode(mode));
       }
 
       function startNewMatch(mode) {
@@ -4361,11 +4904,8 @@
         el.btnHudDeleteRoom.classList.add("hidden");
 
         state.gameMode = mode || state.gameMode;
-        pendingMode = state.gameMode;
         state.gameOver = false;
         state.started = true;
-
-        applyLocalNamesForAI();
 
         el.startMenu.classList.add("hidden");
         el.cardGamesScreen.classList.add("hidden");
@@ -4432,11 +4972,10 @@
           return;
         }
 
-        const nPlayers = getPlayerCountForMode(state.gameMode);
         let cursor = 0;
         for (let r = 0; r < 5; r++) {
-          for (let i = 0; i < nPlayers; i++) {
-            const gIdx = (state.hakemIndex + i) % nPlayers;
+          for (let i = 0; i < 4; i++) {
+            const gIdx = (state.hakemIndex + i) % 4;
             state.hands[globalIndexToLocalSeat(gIdx)].push(deck[cursor++]);
           }
         }
@@ -4452,12 +4991,9 @@
           state.awaitingHumanTrumpInHand = true;
           state.locked = false;
           renderPlayerHand();
-          el.statusBanner.textContent = isTwoPlayerCardMode()
-            ? "شما حاکم دونفره هستید! یک برگ بزنید تا خال حکم مشخص شود"
-            : "شما حاکم هستید! روی یک برگ از خال حکم ضربه بزنید";
+          el.statusBanner.textContent = "شما حاکم هستید! روی یک برگ از خال حکم ضربه بزنید";
         } else if (!state.online.enabled) {
-          const hakemSeat = globalIndexToLocalSeat(state.hakemIndex);
-          el.statusBanner.textContent = "حریف در حال انتخاب خال حکم است...";
+          const hakemSeat = SEATS[state.hakemIndex];
           setTimeout(() => {
             if (!state.started) return;
             applyHokmTrumpAndDealRest(chooseTrumpAI(state.hands[hakemSeat]));
@@ -4470,49 +5006,58 @@
       async function applyHokmTrumpAndDealRest(suit) {
         state.trumpSuit = suit;
         state.awaitingHumanTrumpInHand = false;
-        const nPlayers = getPlayerCountForMode(state.gameMode);
-        const targetCardsPerPlayer = isTwoPlayerCardMode() ? 13 : 12;
         const rest = state._remainingDeck || [];
         let idx = 0;
-
-        while (idx < rest.length) {
-          let dealtAny = false;
-          for (let i = 0; i < nPlayers; i++) {
-            const gIdx = (state.hakemIndex + i) % nPlayers;
-            const seat = globalIndexToLocalSeat(gIdx);
-            if (state.hands[seat].length < targetCardsPerPlayer && idx < rest.length) {
-              state.hands[seat].push(rest[idx++]);
-              dealtAny = true;
+        for (let batch = 0; batch < 2; batch++) {
+          for (let c = 0; c < 4; c++) {
+            for (let i = 0; i < 4; i++) {
+              const gIdx = (state.hakemIndex + i) % 4;
+              if (idx < rest.length) state.hands[globalIndexToLocalSeat(gIdx)].push(rest[idx++]);
             }
           }
-          if (!dealtAny) break;
         }
-
-        const activeSeats = isTwoPlayerCardMode() ? ["bottom", "top"] : SEATS;
-        for (const seat of activeSeats) state.hands[seat] = sortHand(state.hands[seat]);
-        state.turnIndex = state.hakemIndex % nPlayers;
+        for (const seat of SEATS) state.hands[seat] = sortHand(state.hands[seat]);
+        state.turnIndex = state.hakemIndex;
         state.locked = false;
         updateHUD();
         renderPlayerHand();
-        el.statusBanner.textContent = `حکم «${SUIT_META[suit].fa}» انتخاب شد! کارت‌ها تکمیل شدند`;
         await syncOnlineGameState("trump_set");
-        setTimeout(() => promptTurn(), 420);
+        setTimeout(() => promptTurn(), 350);
       }
 
       function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 
       /* ==========================================================
-         رویدادهای منوها و دکمه‌ها
+         رویدادهای منوها، پروفایل، صندلی‌ها و بازی
          ========================================================== */
+      let pendingMode = "hokm";
+
       function openMatchModeScreen(mode) {
         pendingMode = mode;
-        const gameLabel = getModePersianTitle(mode);
+        const gameLabel = mode === "shelem" ? "بازی شلم" : mode === "backgammon" ? "تخته سنتی" : "بازی هوشمند حکم";
         el.matchModeTitle.textContent = gameLabel;
         el.matchModeSubtitle.textContent = `حالت مورد نظر برای ${gameLabel} را انتخاب کنید`;
         el.startMenu.classList.add("hidden");
         el.cardGamesScreen.classList.add("hidden");
         el.matchModeScreen.classList.remove("hidden");
       }
+
+      el.openProfileScreenBtn.addEventListener("click", () => {
+        el.authFeedbackText.textContent = "";
+        el.startMenu.classList.add("hidden");
+        el.profileAuthScreen.classList.remove("hidden");
+      });
+
+      el.tabRegisterBtn.addEventListener("click", () => switchAuthTab("register"));
+      el.tabLoginBtn.addEventListener("click", () => switchAuthTab("login"));
+      el.submitRegisterBtn.addEventListener("click", handleRegisterSubmit);
+      el.submitLoginBtn.addEventListener("click", handleLoginSubmit);
+      el.logoutProfileBtn.addEventListener("click", handleLogoutProfile);
+
+      el.backFromProfileBtn.addEventListener("click", () => {
+        el.profileAuthScreen.classList.add("hidden");
+        el.startMenu.classList.remove("hidden");
+      });
 
       el.btnCardGamesMenu.addEventListener("click", () => {
         el.startMenu.classList.add("hidden");
@@ -4527,7 +5072,6 @@
       });
 
       el.chooseHokmGameBtn.addEventListener("click", () => openMatchModeScreen("hokm"));
-      el.chooseHokm2PGameBtn.addEventListener("click", () => openMatchModeScreen("hokm2p"));
       el.chooseShelemGameBtn.addEventListener("click", () => openMatchModeScreen("shelem"));
 
       el.backFromMatchModeBtn.addEventListener("click", () => {
@@ -4542,13 +5086,13 @@
       });
 
       el.btnModeFriends.addEventListener("click", () => {
-        const needed = getPlayerCountForMode(pendingMode);
-        const gTitle = getModePersianTitle(pendingMode);
+        const isBg = pendingMode === "backgammon";
+        const gTitle = pendingMode === "shelem" ? "بازی شلم" : isBg ? "تخته سنتی" : "بازی هوشمند حکم";
         el.friendsLobbyTitle.textContent = `بازی با دوستات — ${gTitle}`;
-        el.friendsLobbySub.textContent = needed === 2
-          ? `${gTitle} آنلاین (۲ نفره): ساخت/ورود به اتاق یا هم‌رسانی رندوم`
+        el.friendsLobbySub.textContent = isBg
+          ? "تخته سنتی آنلاین (۲ نفره): ساخت/ورود به اتاق یا هم‌رسانی رندوم"
           : `${gTitle} آنلاین (۴ نفره): ساخت/ورود به اتاق یا هم‌رسانی رندوم با یار و رقیب`;
-        el.btnChoiceRandomLabel.textContent = needed === 2 ? "رندوم (۲ نفره)" : "رندوم (۴ نفره)";
+        el.btnChoiceRandomLabel.textContent = isBg ? "رندوم (۲ نفره)" : "رندوم (۴ نفره)";
         el.matchModeScreen.classList.add("hidden");
         el.friendsLobbyScreen.classList.remove("hidden");
       });
@@ -4559,10 +5103,11 @@
       });
 
       el.btnChoiceRoom.addEventListener("click", () => {
-        const needed = getPlayerCountForMode(pendingMode);
-        el.roomScreenTitle.textContent = `اتاق ${getModePersianTitle(pendingMode)} (${needed} نفره)`;
+        const isBg = pendingMode === "backgammon";
+        el.roomScreenTitle.textContent = isBg ? "اتاق تخته سنتی (۲ نفره)" : "اتاق بازی پاسوری (۴ نفره)";
         el.roomScreenSub.textContent = "آیدی یکتا وارد کنید؛ در صورت تکراری بودن، پیام خطا نمایش داده می‌شود.";
-        el.activeRoomBox.classList.add("hidden");
+        el.roomCreateJoinControls.style.display = "flex";
+        el.seatLobbyStage.classList.add("hidden");
         el.ownerDeleteRoomBtn.classList.add("hidden");
         el.friendsLobbyScreen.classList.add("hidden");
         el.roomManagerScreen.classList.remove("hidden");
@@ -4576,6 +5121,44 @@
 
       el.createRoomBtn.addEventListener("click", createOnlineRoom);
       el.joinRoomBtn.addEventListener("click", joinOnlineRoom);
+
+      el.toggleSeatReadyBtn.addEventListener("click", async () => {
+        const rid = state.online.roomId;
+        const mySeat = findMySeatIndexInSeatsMap(state.online.seatsMap);
+        if (!rid || mySeat < 0) return;
+        const occ = state.online.seatsMap[String(mySeat)] || state.online.seatsMap[mySeat];
+        if (!occ) return;
+        const nextReady = !Boolean(occ.ready);
+        await fbPatch(`rooms/${rid}/seats/${mySeat}`, { ready: nextReady });
+        refreshRoomSeatsUI();
+      });
+
+      el.ownerStartRoomGameBtn.addEventListener("click", async () => {
+        const rid = state.online.roomId;
+        if (!rid || !state.online.isOwner) return;
+        const snap = await fbGet(`rooms/${rid}`);
+        if (!snap) return;
+        const seatedArr = Object.entries(snap.seats || {})
+          .filter(([, v]) => Boolean(v))
+          .sort((a, b) => Number(a[0]) - Number(b[0]))
+          .map(([idx, v]) => ({ ...v, seatIndex: Number(idx) }));
+
+        if (seatedArr.length < 2 || !seatedArr.every(p => Boolean(p.ready))) return;
+
+        const playersObj = {};
+        seatedArr.forEach((p, idx) => {
+          playersObj[p.id] = { id: p.id, name: p.name, seatIndex: idx };
+        });
+
+        await fbPatch(`rooms/${rid}`, {
+          gameLaunched: true,
+          players: playersObj
+        });
+
+        stopOnlinePolling();
+        startOnlineMatchWithPlayers(rid, Object.values(playersObj), true);
+      });
+
       el.ownerDeleteRoomBtn.addEventListener("click", handleOwnerDeleteRoom);
       el.btnHudDeleteRoom.addEventListener("click", handleOwnerDeleteRoom);
 
@@ -4687,68 +5270,61 @@
       el.bgDoubleBtn.addEventListener("click", () => {
         const bg = state.bg;
         if (bg.gameOver) return;
-        bg.stake = Math.min(64, bg.stake * 2);
+        bg.stake = bg.stake >= 64 ? 64 : bg.stake * 2;
         el.bgStakeVal.textContent = String(bg.stake);
         updateHUD();
         syncOnlineGameState("bg_double");
+        el.bgStatusLine.textContent = `دبل کیوب روی ×${bg.stake} تنظیم شد`;
+      });
+
+      el.btnBackToMenu.addEventListener("click", async () => {
+        await cleanupMyQueueAndRoom(false);
+        state.online.enabled = false;
+        state.online.roomId = null;
+        state.online.isOwner = false;
+        state.started = false;
+        el.btnHudDeleteRoom.classList.add("hidden");
+        el.roundModal.classList.remove("show");
+        el.shelemBidModal.classList.remove("show");
+        el.shelemSuitModal.classList.remove("show");
+        el.startMenu.classList.remove("hidden");
       });
 
       el.btnOpenSettingsFromMenu.addEventListener("click", () => el.settingsModal.classList.add("show"));
       el.btnOpenSettingsHud.addEventListener("click", () => el.settingsModal.classList.add("show"));
       el.closeSettingsBtn.addEventListener("click", () => el.settingsModal.classList.remove("show"));
-
-      el.btnBackToMenu.addEventListener("click", async () => {
-        await cleanupMyQueueAndRoom(false);
-        state.started = false;
-        state.locked = true;
-        state.online.enabled = false;
-        state.online.roomId = null;
-        state.online.isOwner = false;
-        el.btnHudDeleteRoom.classList.add("hidden");
-        el.roundModal.classList.remove("show");
-        el.startMenu.classList.remove("hidden");
-      });
-
       el.cardSizeSlider.addEventListener("input", (e) => applyCardScale(e.target.value));
 
       el.nextRoundBtn.addEventListener("click", async () => {
         el.roundModal.classList.remove("show");
-        if (!state.started && el.roundModalTitle.textContent === "اتاق بسته شد") {
+        if (!state.started && !state.online.enabled) {
           el.startMenu.classList.remove("hidden");
           return;
         }
         if (state.gameMode === "backgammon") {
           initBackgammonBoard();
-          runOpeningSingleDieRoll();
+          await runOpeningSingleDieRoll();
           return;
         }
         if (state.gameOver) {
-          if (state.online.enabled && state.online.mySeatIndex === 0) {
-            state.roundsWon = { us: 0, them: 0 };
-            state.totalScores = { us: 0, them: 0 };
-            state.gatheredPile = [];
-            state.hakemIndex = 0;
-            startNewRound();
-            await syncOnlineGameState("rematch_start");
-          } else if (!state.online.enabled) {
-            startNewMatch(state.gameMode);
-          }
-        } else {
-          if (!state.online.enabled || state.online.mySeatIndex === 0) {
-            startNewRound();
-            await syncOnlineGameState("next_round");
-          }
+          state.roundsWon = { us: 0, them: 0 };
+          state.totalScores = { us: 0, them: 0 };
+          state.gatheredPile = [];
+          state.gameOver = false;
         }
+        startNewRound();
+        if (state.online.enabled) await syncOnlineGameState("next_round");
       });
 
       window.addEventListener("resize", () => {
-        if (state.gameMode !== "backgammon") renderPlayerHand();
+        if (state.started && state.gameMode !== "backgammon") renderPlayerHand();
       });
 
       initThemesUI();
-      applyTheme(state.theme);
-      applyCardScale(state.cardScale);
-      updateHUD();
+      restoreSessionLocally();
+      updateProfileToolbarUI();
+      applyCardScale(1);
+      initBackgammonBoard();
     })();
   </script>
 </body>
