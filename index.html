@@ -1073,12 +1073,6 @@
 
     .arena.hidden { display: none; }
 
-    .arena.two-player-mode .player-spot.left,
-    .arena.two-player-mode .player-spot.right {
-      visibility: hidden;
-      pointer-events: none;
-    }
-
     .table-felt {
       grid-area: center;
       position: relative;
@@ -1460,63 +1454,6 @@
     }
 
     .animate-fly-in { animation: flyInCard 0.38s cubic-bezier(0.2, 0.9, 0.25, 1) forwards; }
-
-    .hokm2-draft-panel {
-      width: min(96vw, 660px);
-      background: var(--glass);
-      backdrop-filter: blur(16px);
-      border: 1.5px solid var(--accent);
-      border-radius: 20px;
-      padding: 8px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
-    }
-
-    .hokm2-draft-panel.hidden { display: none; }
-
-    .hokm2-cards-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .hokm2-graphic-card-btn {
-      background: transparent;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transition: transform 0.16s ease;
-    }
-
-    .hokm2-graphic-card-btn:hover {
-      transform: translateY(-4px) scale(1.04);
-    }
-
-    .hokm2-action-btn {
-      padding: 7px 13px;
-      border-radius: 12px;
-      border: 1.5px solid var(--accent);
-      background: rgba(255, 255, 255, 0.09);
-      color: var(--text-main);
-      font-size: 0.78rem;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform 0.14s ease, background 0.18s ease;
-    }
-
-    .hokm2-action-btn:hover {
-      transform: translateY(-2px);
-      background: var(--accent-soft);
-    }
 
     .backgammon-stage {
       width: 100%;
@@ -2637,11 +2574,6 @@
         <svg width="18" height="18" viewBox="0 0 24 24"><use href="#suit-spades"/></svg>
       </button>
 
-      <button class="menu-btn shelem-btn" id="chooseHokm2GameBtn">
-        <span>بازی حکم دونفره (۱ در برابر ۱)</span>
-        <svg width="18" height="18" viewBox="0 0 24 24"><use href="#suit-diamonds"/></svg>
-      </button>
-
       <button class="menu-btn shelem-btn" id="chooseShelemGameBtn">
         <span>بازی شلم</span>
         <svg width="18" height="18" viewBox="0 0 24 24"><use href="#suit-hearts"/></svg>
@@ -3014,10 +2946,6 @@
     </section>
 
     <footer class="hand-dock" id="cardDock">
-      <div class="hokm2-draft-panel hidden" id="hokm2DraftPanel">
-        <div id="hokm2DraftTitle" style="font-size:0.78rem;font-weight:900;color:var(--accent)"></div>
-        <div class="hokm2-cards-row" id="hokm2DraftCardsRow"></div>
-      </div>
       <div class="status-banner" id="statusBanner">در حال آماده‌سازی بازی...</div>
       <div class="fan-hand" id="fanHand"></div>
     </footer>
@@ -3250,14 +3178,6 @@
         awaitingHumanTrumpInHand: false,
         discardNeededCount: 0,
         remainingDeckAfter5: [],
-        hokm2Phase: "none",
-        hokm2TwoCards: [],
-        hokm2RemovedCards: [],
-        hokm2TableDeck: [],
-        hokm2PendingPair: [],
-        hokm2DrawerIndex: 0,
-        hokm2RevealedCard: null,
-        hokm2ForcedCard: null,
         bidding: {
           active: false,
           currentBid: 80,
@@ -3372,7 +3292,6 @@
         btnTicTacToeMenu: document.getElementById("btnTicTacToeMenu"),
         cardGamesScreen: document.getElementById("cardGamesScreen"),
         chooseHokmGameBtn: document.getElementById("chooseHokmGameBtn"),
-        chooseHokm2GameBtn: document.getElementById("chooseHokm2GameBtn"),
         chooseShelemGameBtn: document.getElementById("chooseShelemGameBtn"),
         backFromCardGamesBtn: document.getElementById("backFromCardGamesBtn"),
         matchModeScreen: document.getElementById("matchModeScreen"),
@@ -3453,9 +3372,6 @@
         trumpBadge: document.getElementById("trumpBadge"),
         cardArena: document.getElementById("cardArena"),
         cardDock: document.getElementById("cardDock"),
-        hokm2DraftPanel: document.getElementById("hokm2DraftPanel"),
-        hokm2DraftTitle: document.getElementById("hokm2DraftTitle"),
-        hokm2DraftCardsRow: document.getElementById("hokm2DraftCardsRow"),
         backgammonStage: document.getElementById("backgammonStage"),
         bgNeonTurnBanner: document.getElementById("bgNeonTurnBanner"),
         bgRowTopRight: document.getElementById("bgRowTopRight"),
@@ -3512,9 +3428,8 @@
       }
 
       function getDiffCfg() { return HARD_AI_CONFIG; }
-      function isTwoPlayerCardGame() { return state.gameMode === "hokm2"; }
-      function getActivePlayerCountForCardGame() { return isTwoPlayerCardGame() ? 2 : 4; }
-      function getActiveSeatOrder() { return isTwoPlayerCardGame() ? ["bottom", "top"] : SEATS; }
+      function getActivePlayerCountForCardGame() { return 4; }
+      function getActiveSeatOrder() { return SEATS; }
 
       function formatFirebaseError(err) {
         const msg = String(err?.message || "");
@@ -3758,7 +3673,7 @@
       }
 
       function getRequiredPlayersForMode(mode) {
-        if (mode === "backgammon" || mode === "tictactoe" || mode === "hokm2") return 2;
+        if (mode === "backgammon" || mode === "tictactoe") return 2;
         return 4;
       }
 
@@ -3778,7 +3693,7 @@
 
       async function cleanupMyQueueAndRoom(deleteRoomIfOwner = false) {
         stopOnlinePolling();
-        const modesToClean = [...new Set([pendingMode, state.gameMode, "hokm", "hokm2", "shelem", "backgammon", "tictactoe"])];
+        const modesToClean = [...new Set([pendingMode, state.gameMode, "hokm", "shelem", "backgammon", "tictactoe"])];
         for (const m of modesToClean) {
           try { await fbDelete(`randomQueue/${m}/${CLIENT_ID}`); } catch (_) {}
         }
@@ -4090,7 +4005,6 @@
 
       function globalIndexToLocalSeat(globalIdx) {
         if (!state.online.enabled) {
-          if (state.gameMode === "hokm2") return globalIdx % 2 === 0 ? "bottom" : "top";
           return SEATS[globalIdx % 4];
         }
         const total = state.online.players.length || getActivePlayerCountForCardGame();
@@ -4100,7 +4014,6 @@
       }
 
       function getBgTeam(seat) {
-        if (state.gameMode === "hokm2") return seat === "bottom" ? "us" : "them";
         return (seat === "bottom" || seat === "top") ? "us" : "them";
       }
 
@@ -4135,10 +4048,6 @@
           awaitingHumanTrumpInHand: state.awaitingHumanTrumpInHand,
           discardNeededCount: state.discardNeededCount,
           remainingDeckAfter5: state.remainingDeckAfter5,
-          hokm2Phase: state.hokm2Phase, hokm2TwoCards: state.hokm2TwoCards,
-          hokm2RemovedCards: state.hokm2RemovedCards, hokm2TableDeck: state.hokm2TableDeck,
-          hokm2PendingPair: state.hokm2PendingPair, hokm2DrawerIndex: state.hokm2DrawerIndex,
-          hokm2RevealedCard: state.hokm2RevealedCard, hokm2ForcedCard: state.hokm2ForcedCard,
           turnIndex: state.turnIndex, leadSuit: state.leadSuit, trick: state.trick,
           tricksWon: state.tricksWon, handPoints: state.handPoints,
           roundsWon: state.roundsWon, totalScores: state.totalScores,
@@ -4159,14 +4068,6 @@
         state.awaitingHumanTrumpInHand = Boolean(remote.awaitingHumanTrumpInHand);
         state.discardNeededCount = Number(remote.discardNeededCount || 0);
         state.remainingDeckAfter5 = remote.remainingDeckAfter5 || [];
-        state.hokm2Phase = remote.hokm2Phase || "none";
-        state.hokm2TwoCards = remote.hokm2TwoCards || [];
-        state.hokm2RemovedCards = remote.hokm2RemovedCards || [];
-        state.hokm2TableDeck = remote.hokm2TableDeck || [];
-        state.hokm2PendingPair = remote.hokm2PendingPair || [];
-        state.hokm2DrawerIndex = remote.hokm2DrawerIndex ?? 0;
-        state.hokm2RevealedCard = remote.hokm2RevealedCard || null;
-        state.hokm2ForcedCard = remote.hokm2ForcedCard || null;
         state.turnIndex = remote.turnIndex ?? 0;
         state.leadSuit = remote.leadSuit ?? null;
         state.trick = Array.isArray(remote.trick) ? remote.trick : [];
@@ -4222,7 +4123,6 @@
         if (state.gameMode === "backgammon") renderBackgammon();
         else if (state.gameMode === "tictactoe") renderTicTacToe();
         else {
-          renderHokm2DraftUI();
           renderPlayerHand();
           promptTurn();
         }
@@ -4240,8 +4140,6 @@
           el.nameTop.textContent = ordered[1]?.name || "حریف";
           el.bgOpeningLblLight.textContent = `روشن (${playersArr[0]?.name || "بازیکن روشن"})`;
           el.bgOpeningLblBlack.textContent = `مشکی (${playersArr[1]?.name || "بازیکن مشکی"})`;
-        } else if (state.gameMode === "hokm2") {
-          el.nameTop.textContent = ordered[1]?.name || "حریف دونفره";
         } else if (state.gameMode !== "tictactoe") {
           el.nameRight.textContent = ordered[1]?.name || "بازیکن ۲";
           el.nameTop.textContent = ordered[2]?.name || "یار";
@@ -4295,8 +4193,8 @@
           state.gatheredPile = [];
           state.hakemIndex = 0;
           if (state.online.mySeatIndex === 0) {
-            if (state.gameMode === "hokm2") rollDiceForHokm2Hakem();
-            else { startNewRound(); await syncOnlineGameState("round_init"); }
+            startNewRound();
+            await syncOnlineGameState("round_init");
           } else {
             el.statusBanner.textContent = "در حال دریافت وضعیت دست از میزبان...";
           }
@@ -4379,7 +4277,7 @@
         if (pct < 92) desc = "ریز";
         else if (pct > 108) desc = "درشت";
         el.cardSizeLabel.textContent = `${desc} (${pct}%)`;
-        if (state.gameMode === "hokm" || state.gameMode === "hokm2" || state.gameMode === "shelem") renderPlayerHand();
+        if (state.gameMode === "hokm" || state.gameMode === "shelem") renderPlayerHand();
       }
 
       function renderDiceSVG(face, isRed = false) {
@@ -4626,8 +4524,8 @@
               state.hakemIndex = 0;
               el.statusBanner.textContent = `تاس شما ${usDie} در برابر ${themDie} حریف! شما حاکم شدید`;
             } else {
-              state.hakemIndex = isTwoPlayerCardGame() ? 1 : (Math.random() < 0.5 ? 1 : 3);
-              const rivalName = isTwoPlayerCardGame() ? "حریف" : (state.hakemIndex === 1 ? "نیما" : "آرش");
+              state.hakemIndex = Math.random() < 0.5 ? 1 : 3;
+              const rivalName = state.hakemIndex === 1 ? "نیما" : "آرش";
               el.statusBanner.textContent = `تاس حریف ${themDie} در برابر ${usDie} شما! ${rivalName} حاکم شد`;
             }
             updateHUD();
@@ -4640,287 +4538,6 @@
         };
 
         attemptRoll();
-      }
-
-      function rollDiceForHokm2Hakem() {
-        rollDiceForHakem(() => {
-          startHokm2TwoCardRemoval();
-        });
-      }
-
-      function startHokm2TwoCardRemoval() {
-        const fullDeck = shuffle(createDeck(false));
-        const twos = fullDeck.filter(c => c.rank === 2);
-        const remaining = fullDeck.filter(c => c.rank !== 2);
-
-        state.hokm2TwoCards = twos;
-        state.hokm2RemovedCards = [];
-        state.hokm2TableDeck = remaining;
-        state.hokm2PendingPair = [];
-        state.hokm2RevealedCard = null;
-        state.hokm2ForcedCard = null;
-        state.hands = { bottom: [], right: [], top: [], left: [] };
-        state.trumpSuit = null;
-        state.leadSuit = null;
-        state.trick = [];
-        state.tricksWon = { us: 0, them: 0 };
-        state.hokm2Phase = "pick_two_remove";
-
-        updateHUD();
-        renderHokm2DraftUI();
-        renderPlayerHand();
-
-        if (state.hakemIndex === 0) {
-          el.statusBanner.textContent = "روی یکی از دو برگ ۲ گرافیکی ضربه بزنید تا حذف شود (برگ دیگر به حریف می‌رسد)";
-        } else {
-          el.statusBanner.textContent = "حریف در حال انتخاب یکی از دو برگ ۲ برای حذف است...";
-          setTimeout(() => {
-            if (!state.started || state.hokm2Phase !== "pick_two_remove") return;
-            const hakemPick = twos[0];
-            const userPick = twos[1];
-            state.hokm2RemovedCards = [hakemPick, userPick];
-            state.hands.top.push(hakemPick);
-            state.hands.bottom.push(userPick);
-            state.hokm2Phase = "await_trump_before_46";
-            updateHUD();
-            renderHokm2DraftUI();
-            renderPlayerHand();
-            state.trumpSuit = chooseBestTrumpForSeat("top");
-            el.statusBanner.textContent = `حاکم برگ ۲ را برداشت؛ خال حکم «${SUIT_META[state.trumpSuit].fa}» انتخاب شد. آماده کشیدن از ۴۶ برگ روی زمین...`;
-            setTimeout(() => {
-              if (state.started) beginHokm2TableDraft46();
-            }, 800);
-          }, 900);
-        }
-      }
-
-      function handleHokm2TwoCardChoice(chosenCardId) {
-        if (state.hokm2Phase !== "pick_two_remove" || state.hakemIndex !== 0) return;
-        const chosen = state.hokm2TwoCards.find(c => c.id === chosenCardId);
-        const other = state.hokm2TwoCards.find(c => c.id !== chosenCardId);
-        if (!chosen || !other) return;
-
-        SoundFX.dropCard();
-        state.hokm2RemovedCards = [chosen, other];
-        state.hands.bottom.push(chosen);
-        state.hands.top.push(other);
-        state.hokm2Phase = "await_trump_before_46";
-        state.awaitingHumanTrumpInHand = true;
-        updateHUD();
-        renderHokm2DraftUI();
-        renderPlayerHand();
-        el.statusBanner.textContent = "یکی از دو برگ ۲ انتخاب شد؛ اکنون خال حکم را انتخاب کنید";
-        openTrumpModal("خال حکم را انتخاب کنید (سپس ۲ برگ حذف و ۴۶ برگ روی زمین کشیده می‌شود)");
-      }
-
-      function finishHokm2TrumpAndStart46Draft() {
-        state.awaitingHumanTrumpInHand = false;
-        const extra1 = state.hokm2TableDeck.shift();
-        const extra2 = state.hokm2TableDeck.shift();
-        if (extra1 && extra2) {
-          state.hokm2RemovedCards.push(extra1, extra2);
-        }
-        beginHokm2TableDraft46();
-      }
-
-      function beginHokm2TableDraft46() {
-        state.hokm2Phase = "table_draft";
-        state.hokm2DrawerIndex = state.hakemIndex;
-        state.hokm2RevealedCard = null;
-        state.hokm2ForcedCard = null;
-        stepHokm2DraftTurn();
-      }
-
-      function stepHokm2DraftTurn() {
-        if (state.hokm2Phase !== "table_draft") return;
-
-        if (state.hands.bottom.length >= 13 && state.hands.top.length >= 13) {
-          state.hokm2Phase = "playing";
-          state.hokm2RevealedCard = null;
-          state.hokm2ForcedCard = null;
-          state.hands.bottom = sortHand(state.hands.bottom.slice(0, 13));
-          state.hands.top = sortHand(state.hands.top.slice(0, 13));
-          state.turnIndex = state.hakemIndex;
-          renderHokm2DraftUI();
-          updateHUD();
-          renderPlayerHand();
-          el.statusBanner.textContent = "دست هر دو بازیکن ۱۳ برگی شد! بازی با حاکم آغاز می‌شود";
-          if (state.online.enabled) syncOnlineGameState("hokm2_play_start");
-          promptTurn();
-          return;
-        }
-
-        if (state.hokm2TableDeck.length < 2) {
-          while (state.hands.bottom.length < 13 && state.hokm2TableDeck.length > 0) {
-            state.hands.bottom.push(state.hokm2TableDeck.shift());
-          }
-          while (state.hands.top.length < 13 && state.hokm2TableDeck.length > 0) {
-            state.hands.top.push(state.hokm2TableDeck.shift());
-          }
-          stepHokm2DraftTurn();
-          return;
-        }
-
-        if (!state.hokm2PendingPair || state.hokm2PendingPair.length < 2) {
-          const c1 = state.hokm2TableDeck.shift();
-          const c2 = state.hokm2TableDeck.shift();
-          state.hokm2PendingPair = [c1, c2];
-          state.hokm2RevealedCard = c1;
-          state.hokm2ForcedCard = null;
-        }
-
-        renderHokm2DraftUI();
-        updateHUD();
-        renderPlayerHand();
-
-        const drawerSeat = state.hokm2DrawerIndex === 0 ? "bottom" : "top";
-        if (drawerSeat === "bottom") {
-          if (state.hokm2ForcedCard) {
-            el.statusBanner.textContent = `برگ اول حذف شد؛ برگ دوم (${getRankText(state.hokm2ForcedCard.rank)} ${SUIT_META[state.hokm2ForcedCard.suit].fa}) به شما داده شد و باید بردارید`;
-          } else {
-            el.statusBanner.textContent = `نوبت شما (${state.hokm2TableDeck.length + 2} برگ روی زمین): برگ اول (${getRankText(state.hokm2RevealedCard.rank)} ${SUIT_META[state.hokm2RevealedCard.suit].fa}) را بردارید یا حذف کنید`;
-          }
-          if (state.online.enabled) syncOnlineGameState("hokm2_draft_turn");
-        } else {
-          if (state.online.enabled) {
-            el.statusBanner.textContent = "حریف در حال تصمیم‌گیری روی برگ‌های روی زمین است...";
-            syncOnlineGameState("hokm2_draft_wait");
-            return;
-          }
-          el.statusBanner.textContent = "حریف در حال تصمیم‌گیری روی برگ‌های روی زمین است...";
-          setTimeout(() => {
-            if (!state.started || state.hokm2Phase !== "table_draft" || state.hokm2DrawerIndex !== 1) return;
-            const c1 = state.hokm2PendingPair[0];
-            const c2 = state.hokm2PendingPair[1];
-            const isGood = (c1.suit === state.trumpSuit && c1.rank >= 10) || c1.rank >= 13;
-            if (isGood && state.hands.top.length < 13) {
-              state.hands.top.push(c1);
-              state.hokm2RemovedCards.push(c2);
-              state.hokm2PendingPair = [];
-              state.hokm2RevealedCard = null;
-              state.hokm2ForcedCard = null;
-              state.hokm2DrawerIndex = 0;
-              SoundFX.dealCards();
-              stepHokm2DraftTurn();
-            } else {
-              state.hokm2RemovedCards.push(c1);
-              if (state.hands.top.length < 13) state.hands.top.push(c2);
-              state.hokm2PendingPair = [];
-              state.hokm2RevealedCard = null;
-              state.hokm2ForcedCard = null;
-              state.hokm2DrawerIndex = 0;
-              SoundFX.dropCard();
-              stepHokm2DraftTurn();
-            }
-          }, 700);
-        }
-      }
-
-      function handleHokm2TakeFirstCard() {
-        if (state.hokm2Phase !== "table_draft" || state.hokm2DrawerIndex !== 0 || state.hokm2ForcedCard) return;
-        const [c1, c2] = state.hokm2PendingPair;
-        if (!c1) return;
-        if (state.hands.bottom.length < 13) state.hands.bottom.push(c1);
-        if (c2) state.hokm2RemovedCards.push(c2);
-        state.hokm2PendingPair = [];
-        state.hokm2RevealedCard = null;
-        state.hokm2ForcedCard = null;
-        state.hokm2DrawerIndex = 1;
-        SoundFX.dealCards();
-        stepHokm2DraftTurn();
-      }
-
-      function handleHokm2DiscardFirstRevealSecond() {
-        if (state.hokm2Phase !== "table_draft" || state.hokm2DrawerIndex !== 0 || state.hokm2ForcedCard) return;
-        const [c1, c2] = state.hokm2PendingPair;
-        if (c1) state.hokm2RemovedCards.push(c1);
-        SoundFX.dropCard();
-        state.hokm2ForcedCard = c2 || null;
-        stepHokm2DraftTurn();
-      }
-
-      function handleHokm2TakeForcedSecondCard() {
-        if (state.hokm2Phase !== "table_draft" || state.hokm2DrawerIndex !== 0 || !state.hokm2ForcedCard) return;
-        if (state.hands.bottom.length < 13) state.hands.bottom.push(state.hokm2ForcedCard);
-        state.hokm2PendingPair = [];
-        state.hokm2RevealedCard = null;
-        state.hokm2ForcedCard = null;
-        state.hokm2DrawerIndex = 1;
-        SoundFX.dealCards();
-        stepHokm2DraftTurn();
-      }
-
-      function renderHokm2DraftUI() {
-        if (state.gameMode !== "hokm2" || (state.hokm2Phase !== "pick_two_remove" && state.hokm2Phase !== "table_draft")) {
-          el.hokm2DraftPanel.classList.add("hidden");
-          el.hokm2DraftCardsRow.innerHTML = "";
-          return;
-        }
-
-        el.hokm2DraftPanel.classList.remove("hidden");
-        el.hokm2DraftCardsRow.innerHTML = "";
-
-        if (state.hokm2Phase === "pick_two_remove" && state.hakemIndex === 0) {
-          el.hokm2DraftTitle.textContent = "روی یکی از دو برگ ۲ گرافیکی بزنید تا حذف شود:";
-          state.hokm2TwoCards.forEach(c => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "hokm2-graphic-card-btn";
-            btn.innerHTML = `
-              ${renderCardHTML(c)}
-              <span style="font-size:0.68rem;font-weight:800;color:var(--accent);">حذف این برگ</span>
-            `;
-            btn.addEventListener("click", () => handleHokm2TwoCardChoice(c.id));
-            el.hokm2DraftCardsRow.appendChild(btn);
-          });
-          return;
-        }
-
-        if (state.hokm2Phase === "table_draft" && state.hokm2DrawerIndex === 0) {
-          const lastRemoved = state.hokm2RemovedCards[state.hokm2RemovedCards.length - 1];
-          const removedInfo = lastRemoved ? ` | آخرین برگ حذف‌شده: ${getRankText(lastRemoved.rank)} ${SUIT_META[lastRemoved.suit].fa}` : "";
-          el.hokm2DraftTitle.textContent = `برگ‌های روی زمین: ${state.hokm2TableDeck.length} برگ پشت‌رو${removedInfo}`;
-
-          if (state.hokm2ForcedCard) {
-            const fc = state.hokm2ForcedCard;
-            const cardWrap = document.createElement("div");
-            cardWrap.className = "hokm2-graphic-card-btn";
-            cardWrap.innerHTML = renderCardHTML(fc);
-
-            const takeForcedBtn = document.createElement("button");
-            takeForcedBtn.type = "button";
-            takeForcedBtn.className = "hokm2-action-btn";
-            takeForcedBtn.style.background = "rgba(94, 234, 212, 0.24)";
-            takeForcedBtn.textContent = `برداشتن اجباری برگ دوم (${getRankText(fc.rank)} ${SUIT_META[fc.suit].fa})`;
-            takeForcedBtn.addEventListener("click", handleHokm2TakeForcedSecondCard);
-
-            el.hokm2DraftCardsRow.append(cardWrap, takeForcedBtn);
-          } else if (state.hokm2RevealedCard) {
-            const rc = state.hokm2RevealedCard;
-            const cardWrap = document.createElement("div");
-            cardWrap.className = "hokm2-graphic-card-btn";
-            cardWrap.innerHTML = renderCardHTML(rc);
-
-            const takeBtn = document.createElement("button");
-            takeBtn.type = "button";
-            takeBtn.className = "hokm2-action-btn";
-            takeBtn.style.background = "var(--accent)";
-            takeBtn.style.color = "#111";
-            takeBtn.textContent = `برداشتن این برگ (${getRankText(rc.rank)} ${SUIT_META[rc.suit].fa})`;
-            takeBtn.addEventListener("click", handleHokm2TakeFirstCard);
-
-            const discardBtn = document.createElement("button");
-            discardBtn.type = "button";
-            discardBtn.className = "hokm2-action-btn";
-            discardBtn.textContent = "حذف این برگ و دیدن برگ دوم";
-            discardBtn.addEventListener("click", handleHokm2DiscardFirstRevealSecond);
-
-            el.hokm2DraftCardsRow.append(cardWrap, takeBtn, discardBtn);
-          }
-          return;
-        }
-
-        el.hokm2DraftTitle.textContent = `تعداد برگ‌های باقی‌مانده روی زمین: ${state.hokm2TableDeck.length} برگ (نوبت حریف برای انتخاب)`;
       }
 
       function initTicTacToe() {
@@ -5333,27 +4950,27 @@
             bg.turn = "black";
             el.bgRollBtn.disabled = true;
             triggerNeonTurnBanner("نوبت حریف است!", true);
-            el.bgStatusLine.textContent = `تاس ${d1} و ${d2}: حرکتی برای شما ممکن نبود؛ نوبت حریف است`;
+            el.bgStatusLine.textContent = `تاس ${d1} و ${d2}: حرکتی برای شما ممکن نبود؛ نوبت حریف شد`;
             renderBackgammon();
             if (bgAiTimerId) clearTimeout(bgAiTimerId);
             bgAiTimerId = setTimeout(() => runBackgammonAI(), 650);
             return;
           }
-          el.bgStatusLine.textContent = `تاس ${d1} و ${d2} روی تخته افتاد! مهره روشن را انتخاب کنید`;
+          el.bgStatusLine.textContent = `تاس ${d1} و ${d2} روی تخته افتاد! یک مهره روشن انتخاب کنید`;
           renderBackgammon();
         });
       }
 
       function runBackgammonAI() {
-        if (!state.started || state.gameMode !== "backgammon" || state.online.enabled) return;
         const bg = state.bg;
-        if (bg.gameOver || bg.turn !== "black" || bg.rolling || !bg.openingRollDone) return;
+        if (!state.started || state.gameMode !== "backgammon" || bg.gameOver || bg.turn !== "black" || state.online.enabled) return;
 
         if (!bg.dice.length) {
           roll3DBackgammonDiceOnBoard("black", (d1, d2) => {
+            if (!state.started || state.gameMode !== "backgammon" || bg.gameOver) return;
             el.bgDiceSummaryText.textContent = d1 === d2
-              ? `تاس حریف روی تخته: جفت ${d1}`
-              : `تاس حریف روی تخته: ${d1} و ${d2}`;
+              ? `تاس حریف: جفت ${d1} (${bg.dice.join(" - ")})`
+              : `تاس حریف: ${d1} و ${d2}`;
             if (!hasAnyBgMove("black")) {
               bg.dice = [];
               bg.dieFaces = [0, 0];
@@ -5361,12 +4978,13 @@
               bg.turn = "light";
               el.bgRollBtn.disabled = false;
               triggerNeonTurnBanner("نوبت شماست!", false);
-              el.bgStatusLine.textContent = `حریف تاس ${d1} و ${d2} آورد (حرکتی نداشت)؛ نوبت شماست`;
+              el.bgStatusLine.textContent = `حریف تاس ${d1} و ${d2} آورد و حرکتی نداشت؛ نوبت شماست!`;
               renderBackgammon();
               return;
             }
-            el.bgStatusLine.textContent = `حریف تاس ${d1} و ${d2} ریخت و در حال حرکت است...`;
+            el.bgStatusLine.textContent = `حریف تاس ${d1} و ${d2} آورد و در حال حرکت مهره‌هاست...`;
             renderBackgammon();
+            if (bgAiTimerId) clearTimeout(bgAiTimerId);
             bgAiTimerId = setTimeout(() => runBackgammonAI(), 550);
           });
           return;
@@ -5390,15 +5008,22 @@
           bg.turn = "light";
           el.bgRollBtn.disabled = false;
           triggerNeonTurnBanner("نوبت شماست!", false);
-          el.bgStatusLine.textContent = "حرکت حریف تمام شد؛ نوبت شماست";
+          el.bgStatusLine.textContent = "حرکت حریف تمام شد؛ نوبت شماست!";
           renderBackgammon();
           return;
         }
 
         candidates.sort((a, b) => {
-          const scoreA = (a.move.hit ? 120 : 0) + (a.move.bearOff ? 90 : 0) + (typeof a.move.dest === "number" ? a.move.dest : 25);
-          const scoreB = (b.move.hit ? 120 : 0) + (b.move.bearOff ? 90 : 0) + (typeof b.move.dest === "number" ? b.move.dest : 25);
-          return scoreB - scoreA;
+          let sa = 0, sb = 0;
+          if (a.move.hit) sa += 40;
+          if (b.move.hit) sb += 40;
+          if (a.move.bearOff) sa += 30;
+          if (b.move.bearOff) sb += 30;
+          if (typeof a.move.dest === "number" && bg.points[a.move.dest].black >= 1) sa += 14;
+          if (typeof b.move.dest === "number" && bg.points[b.move.dest].black >= 1) sb += 14;
+          if (typeof a.from === "number") sa += a.from * 0.4;
+          if (typeof b.from === "number") sb += b.from * 0.4;
+          return sb - sa;
         });
 
         const chosen = candidates[0];
@@ -5408,927 +5033,878 @@
       function renderBackgammon() {
         const bg = state.bg;
         const activeColor = state.online.enabled ? getMyBgColor() : "light";
-        const myTurnNow = isMyBgTurn();
-
-        const validSources = new Set();
-        const destDieMap = new Map();
-        if (bg.openingRollDone && !bg.gameOver && myTurnNow && bg.dice.length) {
-          if (bg.barLight > 0 && activeColor === "light") {
-            if (getBgDestinationsFrom("bar", "light").length) validSources.add("bar");
-          } else if (bg.barBlack > 0 && activeColor === "black") {
-            if (getBgDestinationsFrom("bar", "black").length) validSources.add("bar");
-          } else {
-            for (let p = 1; p <= 24; p++) {
-              if (getBgCheckerCount(bg.points[p], activeColor) > 0 && getBgDestinationsFrom(p, activeColor).length > 0) {
-                validSources.add(p);
-              }
-            }
-          }
-          if (bg.selectedFrom !== null) {
-            for (const m of getBgDestinationsFrom(bg.selectedFrom, activeColor)) {
-              const prev = destDieMap.get(m.dest) || [];
-              prev.push(m.dieUsed);
-              destDieMap.set(m.dest, prev);
-            }
+        const myTurnNow = !bg.gameOver && bg.openingRollDone && bg.turn === activeColor && bg.dice.length > 0;
+        const validDests = myTurnNow && bg.selectedFrom !== null ? getBgDestinationsFrom(bg.selectedFrom, activeColor) : [];
+        const destMap = new Map();
+        for (const d of validDests) {
+          if (typeof d.dest === "number") {
+            const prev = destMap.get(d.dest);
+            if (!prev || d.dieUsed < prev.dieUsed) destMap.set(d.dest, d);
           }
         }
 
-        const buildPoint = (ptNum, rowType) => {
-          const pt = bg.points[ptNum];
-          const isWarm = ptNum % 2 === 0;
-          const isTarget = destDieMap.has(ptNum);
-          const isSource = bg.selectedFrom === ptNum;
-          const canMoveHere = validSources.has(ptNum);
+        const hasBearOffOption = validDests.some(d => d.bearOff);
+        el.bgBearOffBtn.disabled = !hasBearOffOption;
 
-          const cell = document.createElement("div");
-          cell.className = `bg-point ${isTarget ? "selectable-target" : ""} ${isSource ? "selected-source" : ""}`;
-          cell.dataset.point = String(ptNum);
+        if (!bg.dice.length) {
+          el.bgDiceSummaryText.textContent = "تاس‌ها روی تخته: -";
+        } else if (bg.dieFaces && bg.dieFaces[0] === bg.dieFaces[1] && bg.dieFaces[0] > 0) {
+          el.bgDiceSummaryText.textContent = `جفت ${bg.dieFaces[0]} — باقی‌مانده: [${bg.dice.join(", ")}]`;
+        } else {
+          el.bgDiceSummaryText.textContent = `تاس‌ها: [${bg.dice.join(", ")}]`;
+        }
+
+        const buildPointEl = (ptNum, isBottomRow) => {
+          const ptData = bg.points[ptNum];
+          const div = document.createElement("div");
+          div.className = "bg-point";
+          div.dataset.point = String(ptNum);
+
+          const isSource = bg.selectedFrom === ptNum;
+          const moveInfo = destMap.get(ptNum);
+          if (isSource) div.classList.add("selected-source");
+          if (moveInfo) div.classList.add("selectable-target");
 
           const tri = document.createElement("div");
-          tri.className = `bg-tri ${isWarm ? "warm" : "dark"}`;
-          cell.appendChild(tri);
+          tri.className = `bg-tri ${ptNum % 2 === 0 ? "warm" : "dark"}`;
+          div.appendChild(tri);
 
-          const numLbl = document.createElement("span");
-          numLbl.className = "bg-point-num";
-          numLbl.textContent = String(ptNum);
-          cell.appendChild(numLbl);
+          const numSpan = document.createElement("span");
+          numSpan.className = "bg-point-num";
+          numSpan.textContent = String(ptNum);
+          div.appendChild(numSpan);
 
-          if (isTarget) {
+          if (moveInfo) {
             const chip = document.createElement("span");
             chip.className = "bg-move-chip";
-            chip.textContent = `مقصد (${destDieMap.get(ptNum).join("/")})`;
-            cell.appendChild(chip);
+            chip.textContent = moveInfo.hit ? `زنش (${moveInfo.dieUsed})` : `برو (${moveInfo.dieUsed})`;
+            div.appendChild(chip);
           }
 
           const stack = document.createElement("div");
           stack.className = "bg-checkers-stack";
 
-          const renderColorCheckers = (count, colorName) => {
+          const addCheckers = (count, cssClass, checkerColor) => {
+            if (count <= 0) return;
             const showCount = Math.min(count, 5);
+            const canThisCheckerMove = myTurnNow && getBgDestinationsFrom(ptNum, activeColor).length > 0 && activeColor === checkerColor;
+            const isCurrentTurnColor = !bg.gameOver && bg.openingRollDone && bg.turn === checkerColor;
             for (let i = 0; i < showCount; i++) {
-              const ch = document.createElement("div");
-              const isTurnColor = bg.openingRollDone && !bg.gameOver && bg.turn === colorName;
-              const isMovableLight = colorName === "light" && canMoveHere && i === showCount - 1;
-              const isMovableBlack = colorName === "black" && canMoveHere && i === showCount - 1;
-              ch.className = `bg-checker-3d ${colorName === "light" ? "light-wood" : "black-stone"} ${isTurnColor ? "active-turn-glow" : ""} ${(isMovableLight || isMovableBlack) ? "can-move" : ""}`;
-              if (i === showCount - 1 && count > 5) ch.textContent = String(count);
-              stack.appendChild(ch);
+              const chk = document.createElement("div");
+              chk.className = `bg-checker-3d ${cssClass}`;
+              if (isCurrentTurnColor) chk.classList.add("active-turn-glow");
+              if (canThisCheckerMove && i === showCount - 1) chk.classList.add("can-move");
+              if (i === showCount - 1 && count > 5) chk.textContent = String(count);
+              stack.appendChild(chk);
             }
           };
 
-          if (pt.light > 0) renderColorCheckers(pt.light, "light");
-          if (pt.black > 0) renderColorCheckers(pt.black, "black");
+          if (isBottomRow) {
+            addCheckers(ptData.light, "light-wood", "light");
+            addCheckers(ptData.black, "black-stone", "black");
+          } else {
+            addCheckers(ptData.black, "black-stone", "black");
+            addCheckers(ptData.light, "light-wood", "light");
+          }
 
-          cell.appendChild(stack);
-          cell.addEventListener("click", () => handleBgPointOrBarClick(ptNum));
-          return cell;
+          div.appendChild(stack);
+          div.addEventListener("click", () => handleBgPointOrBarClick(ptNum));
+          return div;
         };
 
         el.bgRowTopRight.innerHTML = "";
-        el.bgRowBotRight.innerHTML = "";
-        el.bgRowTopLeft.innerHTML = "";
-        el.bgRowBotLeft.innerHTML = "";
+        for (let p = 13; p <= 18; p++) el.bgRowTopRight.appendChild(buildPointEl(p, false));
 
-        for (let p = 18; p >= 13; p--) el.bgRowTopRight.appendChild(buildPoint(p, "top"));
-        for (let p = 24; p >= 19; p--) el.bgRowTopLeft.appendChild(buildPoint(p, "top"));
-        for (let p = 7; p <= 12; p++) el.bgRowBotRight.appendChild(buildPoint(p, "bottom"));
-        for (let p = 1; p <= 6; p++) el.bgRowBotLeft.appendChild(buildPoint(p, "bottom"));
+        el.bgRowTopLeft.innerHTML = "";
+        for (let p = 19; p <= 24; p++) el.bgRowTopLeft.appendChild(buildPointEl(p, false));
+
+        el.bgRowBotRight.innerHTML = "";
+        for (let p = 12; p >= 7; p--) el.bgRowBotRight.appendChild(buildPointEl(p, true));
+
+        el.bgRowBotLeft.innerHTML = "";
+        for (let p = 6; p >= 1; p--) el.bgRowBotLeft.appendChild(buildPointEl(p, true));
 
         el.bgBarTop.innerHTML = "";
         for (let i = 0; i < Math.min(bg.barBlack, 4); i++) {
-          const ch = document.createElement("div");
-          ch.className = `bg-checker-3d black-stone ${bg.turn === "black" ? "active-turn-glow" : ""} ${validSources.has("bar") && activeColor === "black" ? "can-move" : ""}`;
-          if (i === 0 && bg.barBlack > 1) ch.textContent = String(bg.barBlack);
-          el.bgBarTop.appendChild(ch);
+          const c = document.createElement("div");
+          c.className = "bg-checker-3d black-stone";
+          if (i === 0 && bg.barBlack > 4) c.textContent = String(bg.barBlack);
+          el.bgBarTop.appendChild(c);
         }
 
         el.bgBarBot.innerHTML = "";
         for (let i = 0; i < Math.min(bg.barLight, 4); i++) {
-          const ch = document.createElement("div");
-          ch.className = `bg-checker-3d light-wood ${bg.turn === "light" ? "active-turn-glow" : ""} ${validSources.has("bar") && activeColor === "light" ? "can-move" : ""}`;
-          if (i === 0 && bg.barLight > 1) ch.textContent = String(bg.barLight);
-          el.bgBarBot.appendChild(ch);
+          const c = document.createElement("div");
+          c.className = "bg-checker-3d light-wood";
+          if (bg.selectedFrom === "bar" && i === 0) c.classList.add("can-move");
+          if (i === 0 && bg.barLight > 4) c.textContent = String(bg.barLight);
+          el.bgBarBot.appendChild(c);
         }
 
-        el.bgBar.classList.toggle("selectable-target", bg.selectedFrom === "bar" || destDieMap.has("bar"));
-        el.bgBar.onclick = () => handleBgPointOrBarClick("bar");
-
-        if (bg.dice.length > 0) {
-          el.bgDiceSummaryText.textContent = `تاس‌های باقی‌مانده: ${bg.dice.join(" - ")}`;
-        } else if (bg.dieFaces[0] > 0) {
-          el.bgDiceSummaryText.textContent = `آخرین تاس: ${bg.dieFaces[0]} و ${bg.dieFaces[1]}`;
-        } else {
-          el.bgDiceSummaryText.textContent = "تاس‌ها روی تخته: -";
-        }
-
-        el.bgRollBtn.disabled = bg.rolling || !bg.openingRollDone || bg.gameOver || !myTurnNow || bg.dice.length > 0;
-        const canOffSelected = bg.selectedFrom !== null && getBgDestinationsFrom(bg.selectedFrom, activeColor).some(m => m.bearOff);
-        el.bgBearOffBtn.disabled = !canOffSelected;
+        el.bgBar.classList.toggle("selectable-target", bg.barLight > 0 && myTurnNow);
       }
 
-      function setModeStageVisibility(mode) {
-        const isBG = mode === "backgammon";
-        const isTTT = mode === "tictactoe";
-        el.gameApp.classList.toggle("bg-mode", isBG);
-        el.gameApp.classList.toggle("ttt-mode", isTTT);
-        el.cardArena.classList.toggle("hidden", isBG || isTTT);
-        el.cardDock.classList.toggle("hidden", isBG || isTTT);
-        el.backgammonStage.classList.toggle("hidden", !isBG);
-        el.tttStage.classList.toggle("hidden", !isTTT);
-        el.cardArena.classList.toggle("two-player-mode", mode === "hokm2");
-        if (mode !== "hokm2") {
-          el.hokm2DraftPanel.classList.add("hidden");
-        }
-      }
-
-      function openFriendsLobbyForMode(mode) {
-        pendingMode = mode;
-        state.gameMode = mode;
-        const needed = getRequiredPlayersForMode(mode);
-        const modeFa = { hokm: "حکم ۴ نفره", hokm2: "حکم دونفره", shelem: "شلم", backgammon: "تخته سنتی", tictactoe: "بازی دوز" }[mode] || mode;
-        el.friendsLobbyTitle.textContent = `بازی با دوستات — ${modeFa}`;
-        el.friendsLobbySub.textContent = needed === 4
-          ? "حالت ۴ نفره: ساخت/ورود به اتاق با صندلی یا هم‌رسانی رندوم ۴ نفره"
-          : "حالت ۲ نفره: ساخت/ورود به اتاق با صندلی یا هم‌رسانی رندوم ۲ نفره";
-        el.btnChoiceRandomLabel.textContent = needed === 4 ? "رندوم (۴ نفره)" : "رندوم (۲ نفره)";
-        el.roomScreenTitle.textContent = `اتاق آنلاین — ${modeFa}`;
-        el.roomScreenSub.textContent = "آیدی یکتا وارد کنید تا اتاق بسازید یا وارد اتاق شوید";
-        el.seatLobbyStage.classList.add("hidden");
-        el.ownerDeleteRoomBtn.classList.add("hidden");
-        el.roomCreateJoinControls.style.display = "flex";
-        el.matchModeScreen.classList.add("hidden");
-        el.friendsLobbyScreen.classList.remove("hidden");
-      }
-
-      function startSinglePlayerMode(mode) {
-        clearPendingGameTimers();
-        stopOnlinePolling();
-        state.online.enabled = false;
-        state.online.roomId = null;
-        state.online.isOwner = false;
-        state.online.lastNeonTurn = null;
-        el.btnHudDeleteRoom.classList.add("hidden");
-
-        pendingMode = mode;
-        state.gameMode = mode;
-        state.difficulty = "hard";
-        state.started = true;
-        state.gameOver = false;
-        state.roundsWon = { us: 0, them: 0 };
-        state.totalScores = { us: 0, them: 0 };
-        state.gatheredPile = [];
-
-        el.nameBottom.textContent = "شما";
-        el.nameTop.textContent = mode === "hokm2" ? "ربات دونفره" : "یار (سهراب)";
-        el.nameRight.textContent = "نیما";
-        el.nameLeft.textContent = "آرش";
-        el.bgOpeningLblLight.textContent = "روشن (شما)";
-        el.bgOpeningLblBlack.textContent = "مشکی (ربات)";
-
-        el.startMenu.classList.add("hidden");
-        el.cardGamesScreen.classList.add("hidden");
-        el.matchModeScreen.classList.add("hidden");
-        el.friendsLobbyScreen.classList.add("hidden");
-        el.roomManagerScreen.classList.add("hidden");
-        el.randomMatchScreen.classList.add("hidden");
-        setModeStageVisibility(mode);
-
-        if (mode === "backgammon") {
-          initBackgammonBoard();
-          runOpeningSingleDieRoll();
-        } else if (mode === "tictactoe") {
-          initTicTacToe();
-        } else if (mode === "hokm2") {
-          state.hakemIndex = 0;
-          rollDiceForHokm2Hakem();
-        } else {
-          state.hakemIndex = 0;
-          rollDiceForHakem();
-        }
-      }
-
-      function createDeck(includeJokers = false) {
+      function createDeck() {
         const deck = [];
         for (const suit of SUITS) {
-          for (const rank of RANKS) deck.push({ id: `${suit}-${rank}`, suit, rank, isJoker: false });
-        }
-        if (includeJokers) {
-          deck.push({ id: "joker-1", suit: "spades", rank: 15, isJoker: true, jokerTitle: "جوکر بزرگ" });
-          deck.push({ id: "joker-2", suit: "hearts", rank: 15, isJoker: true, jokerTitle: "جوکر کوچک" });
+          for (const rank of RANKS) {
+            deck.push({ id: `${suit}-${rank}`, suit, rank });
+          }
         }
         return deck;
       }
 
-      function shuffle(arr) {
-        const a = [...arr];
-        for (let i = a.length - 1; i > 0; i--) {
+      function shuffleDeck(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [a[i], a[j]] = [a[j], a[i]];
+          [copy[i], copy[j]] = [copy[j], copy[i]];
         }
-        return a;
+        return copy;
       }
 
-      function getRankText(rank) { return RANK_LABELS[rank] || String(rank); }
-
-      function getTeamOfSeat(seat) {
-        if (state.gameMode === "hokm2") return seat === "bottom" ? "us" : "them";
-        return (seat === "bottom" || seat === "top") ? "us" : "them";
-      }
-
-      function getCardPointValue(card) {
-        if (state.gameMode !== "shelem") return 0;
-        if (card.isJoker) return 25;
-        if (card.rank === 14) return 10;
-        if (card.rank === 10 || card.rank === 5) return 5;
-        return 0;
-      }
-
-      function compareCards(a, b, leadSuit, trumpSuit) {
-        if (state.gameMode === "shelem") {
-          if (a.isJoker && !b.isJoker) return 1;
-          if (!a.isJoker && b.isJoker) return -1;
-          if (a.isJoker && b.isJoker) return 0;
-        }
-        const aTrump = trumpSuit && a.suit === trumpSuit;
-        const bTrump = trumpSuit && b.suit === trumpSuit;
-        if (aTrump && !bTrump) return 1;
-        if (!aTrump && bTrump) return -1;
-        if (aTrump && bTrump) return a.rank - b.rank;
-
-        const aLead = leadSuit && a.suit === leadSuit;
-        const bLead = leadSuit && b.suit === leadSuit;
-        if (aLead && !bLead) return 1;
-        if (!aLead && bLead) return -1;
-        if (aLead && bLead) return a.rank - b.rank;
-        return 0;
-      }
-
-      function sortHand(cards) {
+      function sortCards(cards) {
         const suitOrder = { spades: 0, hearts: 1, clubs: 2, diamonds: 3 };
-        return [...cards].sort((a, b) => {
-          if (a.isJoker && !b.isJoker) return 1;
-          if (!a.isJoker && b.isJoker) return -1;
+        return cards.slice().sort((a, b) => {
+          if (a.suit === "joker" && b.suit !== "joker") return -1;
+          if (b.suit === "joker" && a.suit !== "joker") return 1;
+          if (a.suit === "joker" && b.suit === "joker") return b.rank - a.rank;
           if (a.suit !== b.suit) return suitOrder[a.suit] - suitOrder[b.suit];
-          return b.rank - a.rank;
+          return a.rank - b.rank;
         });
       }
 
-      function renderSuitIconSVG(suit, extraClass = "") {
-        const meta = SUIT_META[suit];
-        return `<svg class="${extraClass}" viewBox="0 0 24 24" aria-hidden="true"><use href="#${meta.icon}"/></svg>`;
+      function rankLabel(rank) { return RANK_LABELS[rank] || String(rank); }
+      function getTeamOfSeat(seat) { return (seat === "bottom" || seat === "top") ? "us" : "them"; }
+      function getSeatByIndex(idx) { return SEATS[(idx + 4) % 4]; }
+
+      function getTrickCardPoints(card) {
+        if (!card) return 0;
+        if (card.suit === "joker") return 25;
+        if (card.rank === 14) return 10;
+        if (card.rank === 10 || card.rank === 5) return 10;
+        return 0;
       }
 
-      function renderCardCenter(card) {
-        if (card.isJoker) {
-          return `
-            <div class="card-center">
-              <div class="joker-center">
-                <svg width="24" height="24" viewBox="0 0 24 24"><use href="#svg-crown"/></svg>
-                <span>JOKER</span>
-              </div>
-            </div>
-          `;
+      function getShelemTotalHandPoints(cards) {
+        let pts = 0;
+        for (const c of cards) pts += getTrickCardPoints(c);
+        return pts;
+      }
+
+      function buildSuitSVG(iconId, extraClass = "") {
+        return `<svg class="${extraClass}" viewBox="0 0 24 24" aria-hidden="true"><use href="#${iconId}"/></svg>`;
+      }
+
+      function renderCardCenterHTML(card) {
+        if (card.suit === "joker") {
+          return `<div class="card-center"><div class="joker-center">${buildSuitSVG("svg-crown", "")}<span>JOKER</span></div></div>`;
         }
         const meta = SUIT_META[card.suit];
         if (card.rank === 14) {
-          return `<div class="card-center ace-center">${renderSuitIconSVG(card.suit)}</div>`;
+          return `<div class="card-center ace-center">${buildSuitSVG(meta.icon)}</div>`;
         }
         if (card.rank >= 11 && card.rank <= 13) {
-          const courtIcon = card.rank === 13 ? "#svg-crown" : (card.rank === 12 ? "#suit-hearts" : "#suit-spades");
-          return `
-            <div class="card-center court-center">
-              <svg viewBox="0 0 24 24" style="color:${meta.color === "red" ? "#d62839" : "#1f2937"}">
-                <use href="${courtIcon}"/>
-              </svg>
-            </div>
-          `;
+          const courtIcon = card.rank === 13 ? "svg-crown" : meta.icon;
+          return `<div class="card-center court-center">${buildSuitSVG(courtIcon)}</div>`;
         }
-        const layout = PIP_LAYOUTS[card.rank] || [];
-        const pipsHtml = layout.map(([x, y, flip]) => `
-          <span class="pip ${flip ? "flipped" : ""}" style="left:${x}%;top:${y}%">
-            ${renderSuitIconSVG(card.suit)}
-          </span>
-        `).join("");
+        const layout = PIP_LAYOUTS[card.rank] || PIP_LAYOUTS[2];
+        const pipsHtml = layout.map(([x, y, flipped]) => `<span class="pip ${flipped ? "flipped" : ""}" style="left:${x}%;top:${y}%">${buildSuitSVG(meta.icon)}</span>`).join("");
         return `<div class="card-center"><div class="pips-grid">${pipsHtml}</div></div>`;
       }
 
-      function renderCardHTML(card, faceDown = false) {
-        if (faceDown) {
-          return `
-            <div class="playing-card back-style">
-              <div style="display:flex;align-items:center;justify-content:center;height:100%;color:#f6c453;opacity:0.75;">
-                <svg width="22" height="22" viewBox="0 0 24 24"><use href="#svg-crown"/></svg>
-              </div>
-            </div>
-          `;
-        }
-        if (card.isJoker) {
+      function renderCardHTML(card) {
+        if (card.suit === "joker") {
+          const rLbl = card.rank === 16 ? "J★" : "J☆";
           return `
             <div class="playing-card joker-card">
-              <div class="card-corner">
-                <span class="card-rank">★</span>
-                <span style="font-size:0.56rem;font-weight:900">J</span>
-              </div>
-              ${renderCardCenter(card)}
-              <div class="card-corner bottom-right">
-                <span class="card-rank">★</span>
-              </div>
+              <div class="card-corner top-left"><span class="card-rank">${rLbl}</span></div>
+              ${renderCardCenterHTML(card)}
+              <div class="card-corner bottom-right"><span class="card-rank">${rLbl}</span></div>
             </div>
           `;
         }
         const meta = SUIT_META[card.suit];
-        const rankTxt = getRankText(card.rank);
-        const cornerIcon = renderSuitIconSVG(card.suit);
+        const rLbl = rankLabel(card.rank);
+        const cornerSvg = buildSuitSVG(meta.icon);
         return `
           <div class="playing-card ${meta.color}">
-            <div class="card-corner">
-              <span class="card-rank">${rankTxt}</span>
-              <span style="width:11px;height:11px;display:inline-flex">${cornerIcon}</span>
-            </div>
-            ${renderCardCenter(card)}
-            <div class="card-corner bottom-right">
-              <span class="card-rank">${rankTxt}</span>
-              <span style="width:11px;height:11px;display:inline-flex">${cornerIcon}</span>
-            </div>
+            <div class="card-corner top-left"><span class="card-rank">${rLbl}</span>${cornerSvg}</div>
+            ${renderCardCenterHTML(card)}
+            <div class="card-corner bottom-right"><span class="card-rank">${rLbl}</span>${cornerSvg}</div>
           </div>
         `;
       }
 
       function updateHUD() {
-        if (state.gameMode === "backgammon") {
-          el.usTeamTitle.textContent = "مهره روشن (ما)";
-          el.themTeamTitle.textContent = "مهره مشکی (حریف)";
-          el.usPrimaryLabel.textContent = "خارج‌شده";
-          el.themPrimaryLabel.textContent = "خارج‌شده";
-          el.usSecondaryLabel.textContent = "بار";
-          el.themSecondaryLabel.textContent = "بار";
-          el.centerCaption.textContent = "وضعیت تخته";
-          el.usTricks.textContent = `${state.bg.offLight}/15`;
-          el.themTricks.textContent = `${state.bg.offBlack}/15`;
-          el.usRounds.textContent = String(state.bg.barLight);
-          el.themRounds.textContent = String(state.bg.barBlack);
-          el.trumpBadge.innerHTML = `<span>${state.bg.turn === "light" ? "نوبت روشن" : "نوبت مشکی"}</span>`;
-          return;
-        }
+        const isBG = state.gameMode === "backgammon";
+        const isTTT = state.gameMode === "tictactoe";
+        const isShelem = state.gameMode === "shelem";
 
-        if (state.gameMode === "tictactoe") {
+        el.gameApp.classList.toggle("bg-mode", isBG);
+        el.gameApp.classList.toggle("ttt-mode", isTTT);
+
+        if (isTTT) {
           el.usTeamTitle.textContent = "بازیکن X";
           el.themTeamTitle.textContent = "بازیکن O";
-          el.usPrimaryLabel.textContent = "برد";
-          el.themPrimaryLabel.textContent = "برد";
+          el.usPrimaryLabel.textContent = "برد X";
+          el.themPrimaryLabel.textContent = "برد O";
           el.usSecondaryLabel.textContent = "نوبت";
-          el.themSecondaryLabel.textContent = "نوبت";
-          el.centerCaption.textContent = "دوز ۳×۳";
+          el.themSecondaryLabel.textContent = "وضعیت";
           el.usTricks.textContent = String(state.roundsWon.us);
           el.themTricks.textContent = String(state.roundsWon.them);
-          el.usRounds.textContent = state.ttt.turn === "X" ? "فعال" : "-";
-          el.themRounds.textContent = state.ttt.turn === "O" ? "فعال" : "-";
-          el.trumpBadge.innerHTML = `<span>نوبت ${state.ttt.turn}</span>`;
-          return;
-        }
-
-        if (state.gameMode === "hokm2") {
-          el.usTeamTitle.textContent = "شما (تک‌نفره)";
-          el.themTeamTitle.textContent = "حریف (تک‌نفره)";
-          el.usPrimaryLabel.textContent = "دست";
-          el.themPrimaryLabel.textContent = "دست";
-          el.usSecondaryLabel.textContent = "برد دست";
-          el.themSecondaryLabel.textContent = "برد دست";
-          el.centerCaption.textContent = "حکم دونفره";
-          el.usTricks.textContent = `${state.tricksWon.us}/${TARGET_TRICKS_HOKM}`;
-          el.themTricks.textContent = `${state.tricksWon.them}/${TARGET_TRICKS_HOKM}`;
+          el.usRounds.textContent = state.ttt.turn === "X" && !state.ttt.gameOver ? "فعال" : "-";
+          el.themRounds.textContent = state.ttt.turn === "O" && !state.ttt.gameOver ? "فعال" : "-";
+          el.centerCaption.textContent = "بازی دوز";
+          el.trumpBadge.innerHTML = `<span>۳×۳</span>`;
+        } else if (isBG) {
+          el.usTeamTitle.textContent = "مهره روشن";
+          el.themTeamTitle.textContent = "مهره مشکی";
+          el.usPrimaryLabel.textContent = "خارج‌شده";
+          el.themPrimaryLabel.textContent = "خارج‌شده";
+          el.usSecondaryLabel.textContent = "برد دور";
+          el.themSecondaryLabel.textContent = "برد دور";
+          el.usTricks.textContent = `${state.bg.offLight}/15`;
+          el.themTricks.textContent = `${state.bg.offBlack}/15`;
           el.usRounds.textContent = String(state.roundsWon.us);
           el.themRounds.textContent = String(state.roundsWon.them);
-        } else if (state.gameMode === "shelem") {
-          el.usTeamTitle.textContent = "تیم ما (شما و سهراب)";
-          el.themTeamTitle.textContent = "تیم حریف (نیما و آرش)";
+          el.centerCaption.textContent = "نوبت حرکت";
+          el.trumpBadge.innerHTML = state.bg.turn === "light"
+            ? `<span style="color:#fde68a">روشن</span>`
+            : `<span style="color:#93c5fd">مشکی</span>`;
+        } else if (isShelem) {
+          el.usTeamTitle.textContent = "تیم ما";
+          el.themTeamTitle.textContent = "حریف";
           el.usPrimaryLabel.textContent = "امتیاز دست";
           el.themPrimaryLabel.textContent = "امتیاز دست";
           el.usSecondaryLabel.textContent = "مجموع";
           el.themSecondaryLabel.textContent = "مجموع";
-          el.centerCaption.textContent = state.bidding.active ? `خوندن (${state.bidding.currentBid})` : "خال حکم شلم";
           el.usTricks.textContent = String(state.handPoints.us);
           el.themTricks.textContent = String(state.handPoints.them);
           el.usRounds.textContent = `${state.totalScores.us}/${TARGET_SCORE_SHELEM}`;
           el.themRounds.textContent = `${state.totalScores.them}/${TARGET_SCORE_SHELEM}`;
+          el.centerCaption.textContent = state.bidding.active ? `بید: ${state.bidding.currentBid}` : "حکم شلم";
         } else {
-          el.usTeamTitle.textContent = "تیم ما (شما و سهراب)";
-          el.themTeamTitle.textContent = "تیم حریف (نیما و آرش)";
+          el.usTeamTitle.textContent = "تیم ما";
+          el.themTeamTitle.textContent = "حریف";
           el.usPrimaryLabel.textContent = "دست";
           el.themPrimaryLabel.textContent = "دست";
-          el.usSecondaryLabel.textContent = "برد دست";
-          el.themSecondaryLabel.textContent = "برد دست";
-          el.centerCaption.textContent = "خال حکم";
+          el.usSecondaryLabel.textContent = "راند";
+          el.themSecondaryLabel.textContent = "راند";
           el.usTricks.textContent = `${state.tricksWon.us}/${TARGET_TRICKS_HOKM}`;
           el.themTricks.textContent = `${state.tricksWon.them}/${TARGET_TRICKS_HOKM}`;
           el.usRounds.textContent = String(state.roundsWon.us);
           el.themRounds.textContent = String(state.roundsWon.them);
+          el.centerCaption.textContent = "خال حکم";
         }
 
-        if (state.trumpSuit) {
-          const m = SUIT_META[state.trumpSuit];
-          el.trumpBadge.innerHTML = `${renderSuitIconSVG(state.trumpSuit)}<span>${m.fa}</span>`;
-          el.trumpBadge.style.color = m.color === "red" ? "#ff6b81" : "#f8fafc";
-        } else {
-          el.trumpBadge.innerHTML = `<span>انتخاب...</span>`;
-          el.trumpBadge.style.color = "var(--accent)";
+        if (!isBG && !isTTT) {
+          if (state.trumpSuit && SUIT_META[state.trumpSuit]) {
+            const m = SUIT_META[state.trumpSuit];
+            el.trumpBadge.innerHTML = `${buildSuitSVG(m.icon)}<span>${m.fa}</span>`;
+            el.trumpBadge.style.color = m.color === "red" ? "#ff6b7b" : "#e2e8f0";
+          } else {
+            el.trumpBadge.innerHTML = `<span>انتخاب...</span>`;
+            el.trumpBadge.style.color = "var(--text-main)";
+          }
         }
 
-        const activeSeats = getActiveSeatOrder();
-        const hakemSeat = activeSeats[state.hakemIndex % activeSeats.length];
-        const turnSeat = activeSeats[state.turnIndex % activeSeats.length];
+        const hakemSeat = getSeatByIndex(state.hakemIndex);
+        const activeSeat = getSeatByIndex(state.turnIndex);
 
-        activeSeats.forEach(s => {
-          el.spots[s].classList.toggle("is-hakem", s === hakemSeat);
-          el.spots[s].classList.toggle("active-turn", !state.bidding.active && s === turnSeat && !state.gameOver);
-          el.counts[s].textContent = String(state.hands[s].length);
+        SEATS.forEach(s => {
+          el.spots[s].classList.toggle("is-hakem", !isBG && !isTTT && s === hakemSeat);
+          el.spots[s].classList.toggle("active-turn", !isBG && !isTTT && !state.locked && s === activeSeat);
+          if (el.counts[s]) el.counts[s].textContent = String(state.hands[s].length);
         });
       }
 
+      function renderPlayerHand(animateNewCards = false) {
+        const hand = state.hands.bottom;
+        el.fanHand.innerHTML = "";
+        if (!hand.length) return;
+
+        const count = hand.length;
+        const containerW = el.fanHand.clientWidth || Math.min(window.innerWidth - 24, 680);
+        const cardW = (el.fanHand.querySelector(".playing-card")?.offsetWidth) || (72 * state.cardScale);
+        const maxSpread = Math.min(containerW - cardW - 16, count * (44 * state.cardScale));
+        const step = count > 1 ? maxSpread / (count - 1) : 0;
+        const maxAngle = Math.min(18, count * 1.4);
+
+        const canDiscardNow = state.gameMode === "shelem" && state.discardNeededCount > 0 && state.turnIndex === 0 && !state.locked;
+        const canPlayNormalNow = !state.locked && !state.bidding.active && !state.awaitingHumanTrumpInHand && state.discardNeededCount === 0 && state.turnIndex === 0;
+
+        hand.forEach((card, idx) => {
+          const norm = count > 1 ? (idx / (count - 1)) * 2 - 1 : 0;
+          const x = norm * (maxSpread / 2);
+          const rot = norm * maxAngle;
+          const yLift = Math.abs(norm) * (8 * state.cardScale);
+          const isPlayable = canDiscardNow || (canPlayNormalNow && isCardPlayable(card, hand, state.leadSuit));
+
+          const wrap = document.createElement("div");
+          wrap.className = `fan-card-wrap ${isPlayable ? "playable" : "disabled"} ${canDiscardNow ? "highlight-action" : ""}`;
+          wrap.style.zIndex = String(10 + idx);
+          const baseTransform = `translate(${x.toFixed(1)}px, ${(-yLift).toFixed(1)}px) rotate(${rot.toFixed(1)}deg)`;
+          wrap.style.setProperty("--base-x", `${x.toFixed(1)}px`);
+          wrap.style.transform = baseTransform;
+
+          if (animateNewCards) {
+            wrap.style.setProperty("--from-x", "0px");
+            wrap.style.setProperty("--from-y", "95px");
+            wrap.style.setProperty("--from-rot", `${(rot * 1.6).toFixed(1)}deg`);
+            wrap.style.setProperty("--to-transform", baseTransform);
+            wrap.classList.add("animate-fly-in");
+            wrap.style.animationDelay = `${Math.min(idx * 25, 260)}ms`;
+          }
+
+          wrap.innerHTML = renderCardHTML(card);
+          wrap.addEventListener("click", () => {
+            if (canDiscardNow) handleShelemDiscardCard(card.id);
+            else if (canPlayNormalNow) handleHumanPlayCard(card.id);
+          });
+          el.fanHand.appendChild(wrap);
+        });
+
+        void step;
+      }
+
+      function isCardPlayable(card, hand, leadSuit) {
+        if (!leadSuit) return true;
+        if (card.suit === "joker") return true;
+        const hasLeadSuit = hand.some(c => c.suit === leadSuit);
+        if (!hasLeadSuit) return true;
+        return card.suit === leadSuit;
+      }
+
       function startNewRound() {
-        if (!state.started) return;
         clearPendingGameTimers();
         state.trumpSuit = null;
         state.awaitingHumanTrumpInHand = false;
         state.discardNeededCount = 0;
         state.remainingDeckAfter5 = [];
-        state.hokm2Phase = "none";
-        state.hokm2TwoCards = [];
-        state.hokm2RemovedCards = [];
-        state.hokm2TableDeck = [];
-        state.hokm2PendingPair = [];
-        state.hokm2RevealedCard = null;
-        state.hokm2ForcedCard = null;
+        state.bidding = { active: false, currentBid: 80, highestBidderIndex: null, passedIndices: [], soldToOpponent: false, turnCursor: 0 };
         state.leadSuit = null;
         state.trick = [];
         state.tricksWon = { us: 0, them: 0 };
         state.handPoints = { us: 0, them: 0 };
+        state.centerKitty = [];
+        state.playedHistory = [];
         state.gameOver = false;
         state.locked = false;
-        state.bidding = { active: false, currentBid: 80, highestBidderIndex: null, passedIndices: [], soldToOpponent: false, turnCursor: 0 };
         el.trickZone.innerHTML = "";
-        el.hokm2DraftPanel.classList.add("hidden");
-
-        const isShelem = state.gameMode === "shelem";
-        const deck = shuffle(createDeck(isShelem));
-        const activeSeats = getActiveSeatOrder();
-
-        if (isShelem) {
-          state.hands = { bottom: [], right: [], top: [], left: [] };
-          for (const s of activeSeats) state.hands[s] = sortHand(deck.splice(0, 12));
-          state.centerKitty = deck.splice(0, 6);
-          state.bidding.active = true;
-          state.bidding.currentBid = 80;
-          state.bidding.highestBidderIndex = null;
-          state.bidding.passedIndices = [];
-          state.bidding.soldToOpponent = false;
-          state.bidding.turnCursor = state.hakemIndex;
-          updateHUD();
-          renderPlayerHand();
-          stepShelemBidding();
-          return;
-        }
-
-        state.hands = { bottom: [], right: [], top: [], left: [] };
-        for (const s of activeSeats) state.hands[s] = sortHand(deck.splice(0, 5));
-        state.remainingDeckAfter5 = deck;
-
-        updateHUD();
-        renderPlayerHand();
-
-        const hakemSeat = activeSeats[state.hakemIndex % activeSeats.length];
-        if (hakemSeat === "bottom") {
-          state.awaitingHumanTrumpInHand = true;
-          el.statusBanner.textContent = "شما حاکم هستید! با ۵ برگ اول خال حکم را انتخاب کنید";
-          openTrumpModal("شما حاکم هستید — خال حکم را انتخاب کنید");
-        } else {
-          const aiTrump = chooseBestTrumpForSeat(hakemSeat);
-          state.trumpSuit = aiTrump;
-          finishDealingRemainingCards();
-          el.statusBanner.textContent = `حاکم (${el.spots[hakemSeat].querySelector(".player-name").textContent}) حکم را «${SUIT_META[aiTrump].fa}» انتخاب کرد`;
-          updateHUD();
-          promptTurn();
-        }
-      }
-
-      function finishDealingRemainingCards() {
-        const activeSeats = getActiveSeatOrder();
-        const deck = [...state.remainingDeckAfter5];
-        for (const s of activeSeats) state.hands[s] = sortHand([...state.hands[s], ...deck.splice(0, 4)]);
-        for (const s of activeSeats) state.hands[s] = sortHand([...state.hands[s], ...deck.splice(0, 4)]);
-        state.remainingDeckAfter5 = [];
-        state.turnIndex = state.hakemIndex;
-        renderPlayerHand(true);
-      }
-
-      function chooseBestTrumpForSeat(seat) {
-        const hand = state.hands[seat] || [];
-        let bestSuit = "spades";
-        let bestScore = -1;
-        for (const s of SUITS) {
-          const cardsOfSuit = hand.filter(c => c.suit === s);
-          const score = cardsOfSuit.length * 10 + cardsOfSuit.reduce((acc, c) => acc + c.rank, 0);
-          if (score > bestScore) { bestScore = score; bestSuit = s; }
-        }
-        return bestSuit;
-      }
-
-      function openTrumpModal(subText) {
-        state.locked = true;
-        el.shelemSuitSub.textContent = subText;
-        el.shelemSuitModal.classList.add("show");
-      }
-
-      function closeTrumpModal() {
+        el.shelemBidModal.classList.remove("show");
         el.shelemSuitModal.classList.remove("show");
+        el.roundModal.classList.remove("show");
+
+        if (state.gameMode === "shelem") setupShelemRound();
+        else setupHokmRound();
+      }
+
+      function setupHokmRound() {
+        const deck = shuffleDeck(createDeck());
+        state.hands = { bottom: [], right: [], top: [], left: [] };
+        SEATS.forEach((seat, idx) => { state.hands[seat] = sortCards(deck.slice(idx * 5, (idx + 1) * 5)); });
+        state.remainingDeckAfter5 = deck.slice(20);
+        state.turnIndex = state.hakemIndex;
+        updateHUD();
+        triggerDeckDropAnimation();
+        renderPlayerHand(true);
+
+        const hakemSeat = getSeatByIndex(state.hakemIndex);
+        if (hakemSeat === "bottom") {
+          state.locked = false;
+          el.statusBanner.textContent = "شما حاکم هستید! خال حکم را انتخاب کنید";
+          openSuitModal("۵ کارت اول به شما داده شد. خال حکم این دست را مشخص کنید.");
+        } else {
+          state.locked = true;
+          const aiSeat = hakemSeat;
+          el.statusBanner.textContent = "حاکم در حال بررسی ۵ کارت اول و انتخاب حکم است...";
+          aiTimerId = setTimeout(() => {
+            if (!state.started || state.gameMode !== "hokm") return;
+            const chosenSuit = chooseBestSuitForHand(state.hands[aiSeat]);
+            finishHokmTrumpSelection(chosenSuit);
+          }, 800);
+        }
+      }
+
+      function finishHokmTrumpSelection(suit) {
+        state.trumpSuit = suit;
+        el.shelemSuitModal.classList.remove("show");
+        const rest = state.remainingDeckAfter5.slice();
+        state.remainingDeckAfter5 = [];
+        let cursor = 0;
+        for (let round = 0; round < 2; round++) {
+          SEATS.forEach(seat => {
+            state.hands[seat] = sortCards(state.hands[seat].concat(rest.slice(cursor, cursor + 4)));
+            cursor += 4;
+          });
+        }
+        state.turnIndex = state.hakemIndex;
+        state.locked = false;
+        updateHUD();
+        triggerDeckDropAnimation();
+        renderPlayerHand(true);
+        el.statusBanner.textContent = `حکم «${SUIT_META[suit].fa}» مشخص شد و همه ۱۳ کارته شدند!`;
+        if (state.online.enabled) syncOnlineGameState("hokm_trump_selected");
+        promptTurn();
+      }
+
+      function createShelemDeck() {
+        const deck = createDeck();
+        deck.push({ id: "joker-1", suit: "joker", rank: 15 });
+        deck.push({ id: "joker-2", suit: "joker", rank: 16 });
+        return deck;
+      }
+
+      function setupShelemRound() {
+        const deck = shuffleDeck(createShelemDeck());
+        state.hands = { bottom: [], right: [], top: [], left: [] };
+        SEATS.forEach((seat, idx) => { state.hands[seat] = sortCards(deck.slice(idx * 12, (idx + 1) * 12)); });
+        state.centerKitty = deck.slice(48, 54);
+        state.bidding = { active: true, currentBid: 80, highestBidderIndex: null, passedIndices: [], soldToOpponent: false, turnCursor: state.hakemIndex };
+        state.turnIndex = state.hakemIndex;
+        state.locked = true;
+        updateHUD();
+        triggerDeckDropAnimation();
+        renderPlayerHand(true);
+        el.statusBanner.textContent = "پخش ۱۲ کارت شلم و ۶ کارت وسط انجام شد؛ مرحله خوندن امتیاز آغاز شد";
+        stepShelemBidding();
+      }
+
+      function getNextActiveBidderIndex(fromIdx) {
+        for (let step = 1; step <= 4; step++) {
+          const cand = (fromIdx + step) % 4;
+          if (!state.bidding.passedIndices.includes(cand)) return cand;
+        }
+        return null;
       }
 
       function stepShelemBidding() {
-        if (!state.bidding.active || state.gameOver) return;
-        const activeSeats = getActiveSeatOrder();
-        const total = activeSeats.length;
+        const b = state.bidding;
+        if (!b.active) return;
 
-        if (state.bidding.highestBidderIndex !== null && state.bidding.passedIndices.length >= total - 1) {
-          finishShelemBidding();
+        if (b.passedIndices.length >= 3 && b.highestBidderIndex !== null) {
+          finalizeShelemAuction(b.highestBidderIndex, false);
           return;
         }
-        if (state.bidding.highestBidderIndex === null && state.bidding.passedIndices.length >= total) {
-          state.bidding.highestBidderIndex = state.hakemIndex;
-          state.bidding.currentBid = 85;
-          finishShelemBidding();
+        if (b.passedIndices.length >= 4) {
+          b.soldToOpponent = true;
+          b.currentBid = 85;
+          const oppHakem = (state.hakemIndex + 1) % 4;
+          finalizeShelemAuction(oppHakem, true);
           return;
         }
 
-        let guard = 0;
-        while (state.bidding.passedIndices.includes(state.bidding.turnCursor) && guard < 8) {
-          state.bidding.turnCursor = (state.bidding.turnCursor + 1) % total;
-          guard++;
+        let candidate = b.turnCursor;
+        if (b.passedIndices.includes(candidate)) {
+          const nxt = getNextActiveBidderIndex(candidate);
+          if (nxt === null) {
+            b.soldToOpponent = true;
+            b.currentBid = Math.max(85, b.currentBid);
+            finalizeShelemAuction((state.hakemIndex + 1) % 4, true);
+            return;
+          }
+          candidate = nxt;
+          b.turnCursor = candidate;
         }
 
-        const currentIdx = state.bidding.turnCursor;
-        const currentSeat = activeSeats[currentIdx];
         updateHUD();
-
-        if (currentIdx === 0) {
-          openHumanShelemBidModal();
+        const seat = getSeatByIndex(candidate);
+        if (seat === "bottom") {
+          el.statusBanner.textContent = `نوبت شماست! کمترین امتیاز فعلی: ${b.currentBid}`;
+          openShelemBidModal();
         } else {
-          el.statusBanner.textContent = `نوبت خوندن امتیاز ${el.spots[currentSeat].querySelector(".player-name").textContent} است...`;
+          el.statusBanner.textContent = `در حال بررسی امتیاز توسط ${getSeatPersianName(seat)}...`;
           aiTimerId = setTimeout(() => {
-            if (!state.started || !state.bidding.active) return;
-            const cfg = getDiffCfg();
-            const hand = state.hands[currentSeat] || [];
-            const strongCount = hand.filter(c => c.isJoker || c.rank >= 12).length;
-            const rawTarget = 80 + Math.round(strongCount * 7.5 * cfg.aiBidFactor);
-            const desiredBid = Math.min(165, Math.max(85, Math.round(rawTarget / 5) * 5));
-            const nextMin = state.bidding.currentBid + 5;
-
-            if (nextMin <= 165 && desiredBid >= nextMin && Math.random() > 0.25) {
-              const jumpStep = (desiredBid >= nextMin + 10 && nextMin + 10 <= 165 && Math.random() < 0.35) ? 15 : 5;
-              const chosenBid = Math.min(165, state.bidding.currentBid + jumpStep);
-              state.bidding.currentBid = chosenBid;
-              state.bidding.highestBidderIndex = currentIdx;
-              el.statusBanner.textContent = `${el.spots[currentSeat].querySelector(".player-name").textContent} امتیاز ${chosenBid} خواند!`;
-              updateHUD();
-              setTimeout(() => {
-                if (!state.started || !state.bidding.active) return;
-                state.bidding.turnCursor = (currentIdx + 1) % total;
-                stepShelemBidding();
-              }, BID_DISPLAY_MS);
+            if (!state.started || state.gameMode !== "shelem" || !state.bidding.active) return;
+            const aiDesired = estimateShelemHandBid(state.hands[seat]);
+            const minStep = b.currentBid + 5;
+            if (minStep <= 165 && aiDesired >= minStep) {
+              const stepOptions = [5, 10, 15].filter(st => b.currentBid + st <= 165 && b.currentBid + st <= aiDesired);
+              const chosenStep = stepOptions.length ? stepOptions[stepOptions.length - 1] : 5;
+              const nextVal = b.currentBid + chosenStep;
+              b.currentBid = nextVal;
+              b.highestBidderIndex = candidate;
+              el.statusBanner.textContent = `${getSeatPersianName(seat)} امتیاز ${nextVal} خواند`;
+              b.turnCursor = getNextActiveBidderIndex(candidate) ?? candidate;
+              setTimeout(() => stepShelemBidding(), BID_DISPLAY_MS);
             } else {
-              state.bidding.passedIndices.push(currentIdx);
-              el.statusBanner.textContent = `${el.spots[currentSeat].querySelector(".player-name").textContent} پاس داد.`;
-              setTimeout(() => {
-                if (!state.started || !state.bidding.active) return;
-                state.bidding.turnCursor = (currentIdx + 1) % total;
-                stepShelemBidding();
-              }, BID_DISPLAY_MS);
+              b.passedIndices.push(candidate);
+              el.statusBanner.textContent = `${getSeatPersianName(seat)} پاس داد`;
+              b.turnCursor = getNextActiveBidderIndex(candidate) ?? candidate;
+              setTimeout(() => stepShelemBidding(), BID_DISPLAY_MS);
             }
-          }, 650);
+          }, 550);
         }
       }
 
-      function openHumanShelemBidModal() {
-        state.locked = true;
-        const base = state.bidding.currentBid;
-        const hasAnyBid = state.bidding.highestBidderIndex !== null;
-        el.bidModalInfo.textContent = hasAnyBid
-          ? `بالاترین امتیاز خوانده‌شده تا الان: ${base} — می‌توانید +۵، +۱۰ یا +۱۵ ببرید یا پاس دهید`
-          : `شروع خوندن امتیاز از ۸۰ (حداقل ۸۵ تا ۱۶۵) — امتیاز خود را اعلام کنید یا پاس دهید`;
-
-        const btns = el.shelemBidModal.querySelectorAll("#shelemRaiseOptionsRow .shelem-bid-btn");
+      function openShelemBidModal() {
+        const b = state.bidding;
+        el.shelemBidModal.classList.add("show");
+        el.bidModalInfo.textContent = `بالاترین امتیاز خوانده‌شده: ${b.currentBid} (سقف ۱۶۵). اگر امتیاز نمی‌خوانید، دکمه پاس را بزنید.`;
+        const btns = el.shelemRaiseOptionsRow.querySelectorAll(".shelem-bid-btn");
         btns.forEach(btn => {
           const step = Number(btn.dataset.step);
-          const val = base + step;
-          const span = btn.querySelector(".bid-opt-val");
-          if (span) span.textContent = String(val);
+          const val = b.currentBid + step;
+          const valSpan = btn.querySelector(".bid-opt-val");
+          if (valSpan) valSpan.textContent = String(val);
           btn.disabled = val > 165;
         });
-
-        el.passOrSellBidBtn.textContent = (hasAnyBid && state.bidding.highestBidderIndex !== 0)
-          ? `فروش به حریف با امتیاز ${base}`
-          : "پاس (عدم خوندن امتیاز)";
-
-        el.shelemBidModal.classList.add("show");
       }
 
-      function closeHumanShelemBidModal() { el.shelemBidModal.classList.remove("show"); }
-
-      function handleHumanRaiseBid(step) {
-        const nextVal = state.bidding.currentBid + step;
+      function handleHumanShelemBidRaise(step) {
+        const b = state.bidding;
+        const nextVal = b.currentBid + step;
         if (nextVal > 165) return;
-        closeHumanShelemBidModal();
-        state.bidding.currentBid = nextVal;
-        state.bidding.highestBidderIndex = 0;
-        el.statusBanner.textContent = `شما امتیاز ${nextVal} خواندید!`;
-        updateHUD();
-        setTimeout(() => {
-          if (!state.started || !state.bidding.active) return;
-          state.bidding.turnCursor = (0 + 1) % getActiveSeatOrder().length;
-          stepShelemBidding();
-        }, BID_DISPLAY_MS);
+        el.shelemBidModal.classList.remove("show");
+        b.currentBid = nextVal;
+        b.highestBidderIndex = 0;
+        el.statusBanner.textContent = `شما امتیاز ${nextVal} خواندید`;
+        b.turnCursor = getNextActiveBidderIndex(0) ?? 0;
+        setTimeout(() => stepShelemBidding(), BID_DISPLAY_MS);
       }
 
-      function handleHumanPassOrSellBid() {
-        closeHumanShelemBidModal();
-        const activeSeats = getActiveSeatOrder();
-        const hasAnyBid = state.bidding.highestBidderIndex !== null;
-        if (hasAnyBid && state.bidding.highestBidderIndex !== 0) {
-          state.bidding.soldToOpponent = true;
-          state.bidding.passedIndices = activeSeats.map((_, idx) => idx).filter(idx => idx !== state.bidding.highestBidderIndex);
-          el.statusBanner.textContent = `امتیاز ${state.bidding.currentBid} به حریف فروخته شد!`;
-          setTimeout(() => {
-            if (state.started) finishShelemBidding();
-          }, BID_DISPLAY_MS);
-          return;
-        }
-        state.bidding.passedIndices.push(0);
-        el.statusBanner.textContent = "شما پاس دادید.";
-        setTimeout(() => {
-          if (!state.started || !state.bidding.active) return;
-          state.bidding.turnCursor = (0 + 1) % activeSeats.length;
-          stepShelemBidding();
-        }, BID_DISPLAY_MS);
+      function handleHumanShelemPass() {
+        const b = state.bidding;
+        el.shelemBidModal.classList.remove("show");
+        if (!b.passedIndices.includes(0)) b.passedIndices.push(0);
+        el.statusBanner.textContent = "شما پاس دادید";
+        b.turnCursor = getNextActiveBidderIndex(0) ?? 0;
+        setTimeout(() => stepShelemBidding(), BID_DISPLAY_MS);
       }
 
-      function finishShelemBidding() {
-        state.bidding.active = false;
-        const activeSeats = getActiveSeatOrder();
-        const winnerIdx = state.bidding.highestBidderIndex !== null ? state.bidding.highestBidderIndex : state.hakemIndex;
+      function finalizeShelemAuction(winnerIdx, soldToOpp) {
+        const b = state.bidding;
+        b.active = false;
+        b.soldToOpponent = soldToOpp;
+        if (b.currentBid < 85) b.currentBid = 85;
         state.hakemIndex = winnerIdx;
-        const hakemSeat = activeSeats[winnerIdx];
+        state.turnIndex = winnerIdx;
 
-        state.hands[hakemSeat] = sortHand([...state.hands[hakemSeat], ...state.centerKitty]);
+        const winnerSeat = getSeatByIndex(winnerIdx);
+        state.hands[winnerSeat] = sortCards(state.hands[winnerSeat].concat(state.centerKitty));
         state.centerKitty = [];
         updateHUD();
-        renderPlayerHand(true);
 
-        if (hakemSeat === "bottom") {
+        if (winnerSeat === "bottom") {
           state.discardNeededCount = 6;
+          state.awaitingHumanTrumpInHand = true;
           state.locked = false;
-          el.statusBanner.textContent = `شما برنده امتیاز ${state.bidding.currentBid} شدید! ۶ کارت اضافی را برای زمین‌گذاشتن انتخاب کنید (${state.hands.bottom.length} کارت در دست)`;
-          renderPlayerHand();
+          renderPlayerHand(true);
+          el.statusBanner.textContent = `برنده امتیاز (${b.currentBid}) شدید! ۶ کارت اضافی به دستتان اضافه شد؛ ابتدا ۶ کارت را کنار بگذارید`;
+          openSuitModal(`امتیاز نهایی: ${b.currentBid}. خال حکم را انتخاب کنید و ۶ کارت را از دستتان کنار بگذارید.`);
         } else {
-          const hand = state.hands[hakemSeat];
-          const bestTrump = chooseBestTrumpForSeat(hakemSeat);
-          state.trumpSuit = bestTrump;
-          const sortedForDiscard = [...hand].sort((a, b) => {
-            const aKeep = (a.suit === bestTrump ? 50 : 0) + (a.isJoker ? 80 : a.rank);
-            const bKeep = (b.suit === bestTrump ? 50 : 0) + (b.isJoker ? 80 : b.rank);
-            return aKeep - bKeep;
-          });
-          state.hands[hakemSeat] = sortHand(sortedForDiscard.slice(6));
-          state.turnIndex = winnerIdx;
+          state.discardNeededCount = 0;
+          state.awaitingHumanTrumpInHand = false;
+          const aiHand = state.hands[winnerSeat];
+          const chosenSuit = chooseBestSuitForHand(aiHand);
+          state.trumpSuit = chosenSuit;
+          const toDiscard = chooseShelemDiscardsAI(aiHand, chosenSuit, 6);
+          const discardIds = new Set(toDiscard.map(c => c.id));
+          state.hands[winnerSeat] = sortCards(aiHand.filter(c => !discardIds.has(c.id)));
           state.locked = false;
-          el.statusBanner.textContent = `${el.spots[hakemSeat].querySelector(".player-name").textContent} با امتیاز ${state.bidding.currentBid} حکم را «${SUIT_META[bestTrump].fa}» کرد`;
           updateHUD();
           renderPlayerHand();
+          el.statusBanner.textContent = `${getSeatPersianName(winnerSeat)} امتیاز ${b.currentBid} را برد و حکم «${SUIT_META[chosenSuit].fa}» را انتخاب کرد`;
           promptTurn();
         }
       }
 
-      function getLegalCardsForSeat(seat) {
-        const hand = state.hands[seat] || [];
-        if (state.gameMode === "hokm2" && state.hokm2Phase === "playing" && state.hokm2ForcedCard) {
-          const match = hand.filter(c => c.id === state.hokm2ForcedCard.id);
-          if (match.length > 0) return match;
-        }
-        if (!state.leadSuit || state.trick.length === 0) return hand;
-        const sameSuit = hand.filter(c => !c.isJoker && c.suit === state.leadSuit);
-        return sameSuit.length > 0 ? sameSuit : hand;
-      }
-
-      function renderPlayerHand(animateDeal = false) {
-        el.fanHand.innerHTML = "";
-        const hand = state.hands.bottom || [];
-        const total = hand.length;
-        if (!total) { el.counts.bottom.textContent = "0"; return; }
-        el.counts.bottom.textContent = String(total);
-
-        const isDiscardMode = state.gameMode === "shelem" && state.discardNeededCount > 0;
-        const legalIds = new Set(getLegalCardsForSeat("bottom").map(c => c.id));
-        const activeSeats = getActiveSeatOrder();
-        const isMyTurn = !state.bidding.active && !state.awaitingHumanTrumpInHand && !isDiscardMode && !state.locked && !state.gameOver && activeSeats[state.turnIndex % activeSeats.length] === "bottom";
-
-        const containerW = Math.min(window.innerWidth - 24, 680);
-        const cardW = el.fanHand.querySelector(".playing-card")?.getBoundingClientRect().width || (72 * state.cardScale);
-        const maxSpread = Math.max(24, containerW - cardW - 16);
-        const stepX = total > 1 ? Math.min(44 * Math.sqrt(state.cardScale), maxSpread / (total - 1)) : 0;
-        const fanAngleMax = Math.min(18, total * 1.45);
-
-        hand.forEach((card, idx) => {
-          const norm = total > 1 ? (idx / (total - 1)) * 2 - 1 : 0;
-          const offsetX = norm * ((total - 1) * stepX) * 0.5;
-          const arcY = Math.abs(norm) * (6 * state.cardScale);
-          const rotDeg = norm * fanAngleMax;
-
-          const wrap = document.createElement("div");
-          const canPlay = isDiscardMode ? true : (isMyTurn && legalIds.has(card.id));
-          wrap.className = `fan-card-wrap ${canPlay ? "playable" : "disabled"} ${isDiscardMode ? "highlight-action" : ""}`;
-          wrap.style.zIndex = String(10 + idx);
-          wrap.style.setProperty("--base-x", `${offsetX.toFixed(1)}px`);
-
-          const finalTransform = `translate(${offsetX.toFixed(1)}px, ${arcY.toFixed(1)}px) rotate(${rotDeg.toFixed(1)}deg)`;
-          wrap.style.transform = finalTransform;
-          wrap.style.setProperty("--to-transform", finalTransform);
-
-          if (animateDeal) {
-            wrap.style.setProperty("--from-x", "0px");
-            wrap.style.setProperty("--from-y", "-110px");
-            wrap.style.setProperty("--from-rot", `${(Math.random() * 24 - 12).toFixed(1)}deg`);
-            wrap.classList.add("animate-fly-in");
-            wrap.style.animationDelay = `${idx * 35}ms`;
-          }
-
-          wrap.innerHTML = renderCardHTML(card, false);
-          wrap.addEventListener("click", () => {
-            if (isDiscardMode) handleShelemDiscardCard(card.id);
-            else if (canPlay) handleHumanPlayCard(card.id);
-          });
-          el.fanHand.appendChild(wrap);
-        });
-      }
-
       function handleShelemDiscardCard(cardId) {
-        if (state.discardNeededCount <= 0) return;
+        if (state.discardNeededCount <= 0 || state.turnIndex !== 0) return;
         const idx = state.hands.bottom.findIndex(c => c.id === cardId);
         if (idx === -1) return;
         SoundFX.dropCard();
         state.hands.bottom.splice(idx, 1);
         state.discardNeededCount -= 1;
         renderPlayerHand();
-        updateHUD();
-
         if (state.discardNeededCount > 0) {
-          el.statusBanner.textContent = `${state.discardNeededCount} کارت دیگر برای زمین‌گذاشتن انتخاب کنید`;
+          el.statusBanner.textContent = `لطفاً ${state.discardNeededCount} کارت دیگر را کنار بگذارید`;
         } else {
-          openTrumpModal("۶ کارت زمین گذاشته شد — اکنون خال حکم شلم را انتخاب کنید");
+          state.awaitingHumanTrumpInHand = false;
+          el.statusBanner.textContent = state.trumpSuit
+            ? `۶ کارت کنار گذاشته شد؛ حکم «${SUIT_META[state.trumpSuit].fa}» است. بازی را شروع کنید!`
+            : "۶ کارت کنار گذاشته شد؛ خال حکم را انتخاب کنید";
+          if (!state.trumpSuit) openSuitModal("خال حکم را انتخاب کنید");
+          else promptTurn();
         }
       }
 
-      function playCardForSeat(seat, cardId) {
-        const hand = state.hands[seat];
-        const idx = hand.findIndex(c => c.id === cardId);
-        if (idx === -1) return;
-        const [card] = hand.splice(idx, 1);
-        SoundFX.dropCard();
+      function estimateShelemHandBid(hand) {
+        let score = 80;
+        const bySuit = { spades: [], hearts: [], clubs: [], diamonds: [] };
+        for (const c of hand) {
+          if (c.suit === "joker") score += 14;
+          else if (bySuit[c.suit]) bySuit[c.suit].push(c);
+        }
+        let bestLen = 0;
+        for (const s of SUITS) {
+          const arr = bySuit[s];
+          if (arr.length > bestLen) bestLen = arr.length;
+          for (const c of arr) {
+            if (c.rank === 14) score += 9;
+            else if (c.rank === 13) score += 6;
+            else if (c.rank === 12) score += 3;
+            else if (c.rank === 10 || c.rank === 5) score += 2;
+          }
+        }
+        score += Math.max(0, bestLen - 3) * 5;
+        return Math.min(165, Math.max(80, Math.round((score * getDiffCfg().aiBidFactor) / 5) * 5));
+      }
 
-        if (state.trick.length === 0) state.leadSuit = card.isJoker ? null : card.suit;
-        else if (!state.leadSuit && !card.isJoker) state.leadSuit = card.suit;
+      function chooseShelemDiscardsAI(hand, trumpSuit, count) {
+        const scored = hand.map(c => {
+          let keepValue = c.rank;
+          if (c.suit === "joker") keepValue += 120;
+          else if (c.suit === trumpSuit) keepValue += 70;
+          if (c.rank === 14) keepValue += 25;
+          if (c.rank === 10 || c.rank === 5) keepValue += 12;
+          return { card: c, keepValue };
+        });
+        scored.sort((a, b) => a.keepValue - b.keepValue);
+        return scored.slice(0, count).map(x => x.card);
+      }
 
-        const activeSeats = getActiveSeatOrder();
-        const globalSeatIdx = activeSeats.indexOf(seat);
-        state.trick.push({ seat, globalSeat: globalSeatIdx >= 0 ? globalSeatIdx : 0, card });
+      function getSeatPersianName(seat) {
+        if (seat === "bottom") return "شما";
+        if (seat === "top") return "یار (سهراب)";
+        if (seat === "right") return "نیما";
+        return "آرش";
+      }
 
-        const slot = document.createElement("div");
-        slot.className = `played-card-slot pos-${seat}`;
-        slot.innerHTML = renderCardHTML(card, false);
-        el.trickZone.appendChild(slot);
+      function openSuitModal(subtitleText) {
+        el.shelemSuitSub.textContent = subtitleText || "یکی از ۴ خال را به عنوان حکم انتخاب کنید";
+        el.shelemSuitModal.classList.add("show");
+      }
 
-        if (seat === "bottom") renderPlayerHand();
+      function chooseBestSuitForHand(hand) {
+        const scores = { spades: 0, hearts: 0, clubs: 0, diamonds: 0 };
+        for (const s of SUITS) {
+          const cardsOfSuit = hand.filter(c => c.suit === s);
+          scores[s] += cardsOfSuit.length * 3;
+          for (const c of cardsOfSuit) {
+            if (c.rank === 14) scores[s] += 8;
+            else if (c.rank === 13) scores[s] += 5;
+            else if (c.rank === 12) scores[s] += 3;
+            else scores[s] += c.rank * 0.25;
+          }
+        }
+        let bestSuit = SUITS[0];
+        for (const s of SUITS) if (scores[s] > scores[bestSuit]) bestSuit = s;
+        return bestSuit;
+      }
+
+      function promptTurn() {
+        if (state.gameOver || state.bidding.active || state.discardNeededCount > 0) return;
+        const activeSeat = getSeatByIndex(state.turnIndex);
         updateHUD();
 
-        if (state.trick.length === activeSeats.length) {
-          state.locked = true;
-          if (state.online.enabled) syncOnlineGameState("card_played_full_trick");
-          trickTimerId = setTimeout(() => {
-            if (state.started) resolveTrick();
-          }, 950);
+        if (activeSeat === "bottom") {
+          state.locked = false;
+          renderPlayerHand();
+          if (state.gameMode === "shelem") {
+            el.statusBanner.textContent = state.leadSuit
+              ? `نوبت شماست! خال زمین «${SUIT_META[state.leadSuit].fa}» است`
+              : "نوبت شماست! یک کارت روی زمین بیندازید";
+          } else {
+            el.statusBanner.textContent = state.leadSuit
+              ? `نوبت شماست! خال زمین «${SUIT_META[state.leadSuit].fa}» است`
+              : "نوبت شماست! یک کارت بازی کنید";
+          }
         } else {
-          state.turnIndex = (state.turnIndex + 1) % activeSeats.length;
-          updateHUD();
-          if (state.online.enabled) syncOnlineGameState("card_played");
-          promptTurn();
+          state.locked = true;
+          renderPlayerHand();
+          el.statusBanner.textContent = `نوبت ${getSeatPersianName(activeSeat)} است...`;
+          if (!state.online.enabled) {
+            aiTimerId = setTimeout(() => {
+              if (!state.started || state.gameOver || state.bidding.active || state.discardNeededCount > 0) return;
+              playAICard(activeSeat);
+            }, 650);
+          }
         }
       }
 
       function handleHumanPlayCard(cardId) {
-        const activeSeats = getActiveSeatOrder();
-        if (state.locked || state.gameOver || state.bidding.active || state.awaitingHumanTrumpInHand) return;
-        if (activeSeats[state.turnIndex % activeSeats.length] !== "bottom") return;
-        const legal = getLegalCardsForSeat("bottom");
-        if (!legal.some(c => c.id === cardId)) return;
+        if (state.locked || state.gameOver || state.bidding.active || state.discardNeededCount > 0 || state.turnIndex !== 0) return;
+        const hand = state.hands.bottom;
+        const idx = hand.findIndex(c => c.id === cardId);
+        if (idx === -1) return;
+        const card = hand[idx];
+        if (!isCardPlayable(card, hand, state.leadSuit)) {
+          el.statusBanner.textContent = `باید از خال «${SUIT_META[state.leadSuit].fa}» بازی کنید!`;
+          return;
+        }
+        hand.splice(idx, 1);
         state.locked = true;
         renderPlayerHand();
-        playCardForSeat("bottom", cardId);
+        placeCardOnTable("bottom", card);
       }
 
-      function chooseAICard(seat) {
-        const legal = getLegalCardsForSeat(seat);
-        if (!legal.length) return null;
+      function playAICard(seat) {
+        const hand = state.hands[seat];
+        if (!hand || !hand.length) return;
+        const playable = hand.filter(c => isCardPlayable(c, hand, state.leadSuit));
+        const pool = playable.length ? playable : hand;
+        const chosen = chooseSmartCardAI(pool, seat);
+        const idx = hand.findIndex(c => c.id === chosen.id);
+        if (idx !== -1) hand.splice(idx, 1);
+        placeCardOnTable(seat, chosen);
+      }
+
+      function chooseSmartCardAI(pool, seat) {
+        const trump = state.trumpSuit;
+        const lead = state.leadSuit;
+        const myTeam = getTeamOfSeat(seat);
+
+        let currentBest = null;
+        if (state.trick.length > 0) {
+          currentBest = determineTrickWinner(state.trick, lead, trump);
+        }
+        const partnerWinning = currentBest && getTeamOfSeat(currentBest.seat) === myTeam;
+
+        const scored = pool.map(card => {
+          let s = 0;
+          const isTrump = trump && card.suit === trump;
+          const isLead = lead && card.suit === lead;
+
+          if (!lead) {
+            if (isTrump) s -= 15;
+            s += card.rank * 1.4;
+            if (state.gameMode === "shelem" && (card.rank === 10 || card.rank === 5)) s -= 12;
+          } else {
+            if (partnerWinning) {
+              if (state.gameMode === "shelem") {
+                if (card.rank === 10 || card.rank === 5) s += 35;
+                if (card.rank === 14) s += 28;
+                s -= card.rank * 0.6;
+              } else {
+                s += (15 - card.rank) * 1.5;
+                if (isTrump) s -= 25;
+              }
+            } else {
+              if (isLead) s += card.rank * 2.1;
+              else if (isTrump) s += 45 + card.rank;
+              else s -= (15 - card.rank) * 1.2;
+            }
+          }
+
+          s += (Math.random() - 0.5) * getDiffCfg().noise;
+          return { card, s };
+        });
+
+        scored.sort((a, b) => b.s - a.s);
         const cfg = getDiffCfg();
-        if (Math.random() < cfg.blunderRate * 0.25) return legal[Math.floor(Math.random() * legal.length)];
-
-        if (state.trick.length === 0) {
-          const nonTrump = legal.filter(c => !c.isJoker && c.suit !== state.trumpSuit);
-          const pool = nonTrump.length ? nonTrump : legal;
-          return [...pool].sort((a, b) => b.rank - a.rank)[0];
+        if (scored.length > 1 && Math.random() < cfg.blunderRate * 0.14) {
+          return scored[Math.min(scored.length - 1, 1 + Math.floor(Math.random() * Math.min(2, scored.length - 1)))].card;
         }
-
-        let bestIdx = 0;
-        for (let i = 1; i < state.trick.length; i++) {
-          if (compareCards(state.trick[i].card, state.trick[bestIdx].card, state.leadSuit, state.trumpSuit) > 0) bestIdx = i;
-        }
-        const currentWinnerSeat = state.trick[bestIdx].seat;
-        const partnerWinning = state.gameMode !== "hokm2" && getTeamOfSeat(currentWinnerSeat) === getTeamOfSeat(seat);
-
-        const winningCards = legal.filter(c => compareCards(c, state.trick[bestIdx].card, state.leadSuit, state.trumpSuit) > 0);
-        if (partnerWinning) return [...legal].sort((a, b) => a.rank - b.rank)[0];
-        if (winningCards.length > 0) return [...winningCards].sort((a, b) => a.rank - b.rank)[0];
-        return [...legal].sort((a, b) => a.rank - b.rank)[0];
+        return scored[0].card;
       }
 
-      function promptTurn() {
-        if (state.gameOver || state.bidding.active || state.awaitingHumanTrumpInHand) return;
-        if (state.gameMode === "hokm2" && (state.hokm2Phase === "pick_two_remove" || state.hokm2Phase === "table_draft")) return;
-        const activeSeats = getActiveSeatOrder();
-        const currentSeat = activeSeats[state.turnIndex % activeSeats.length];
-
-        if (currentSeat === "bottom") {
-          state.locked = false;
-          renderPlayerHand();
-          el.statusBanner.textContent = "نوبت شماست! یک کارت بازی کنید";
-          return;
+      function placeCardOnTable(seat, card) {
+        SoundFX.dropCard();
+        if (!state.leadSuit) {
+          state.leadSuit = card.suit === "joker" ? (state.trumpSuit || "spades") : card.suit;
         }
+        state.trick.push({ seat, card });
+        state.playedHistory.push({ seat, card });
+        updateHUD();
 
-        if (state.online.enabled) {
+        const slot = document.createElement("div");
+        slot.className = `played-card-slot pos-${seat}`;
+        slot.innerHTML = renderCardHTML(card);
+        el.trickZone.appendChild(slot);
+
+        const neededCards = 4;
+        if (state.trick.length < neededCards) {
+          state.turnIndex = (state.turnIndex + 1) % 4;
+          if (state.online.enabled) syncOnlineGameState("card_played");
+          promptTurn();
+        } else {
           state.locked = true;
-          renderPlayerHand();
-          el.statusBanner.textContent = `نوبت ${el.spots[currentSeat].querySelector(".player-name").textContent} است...`;
-          return;
+          if (state.online.enabled) syncOnlineGameState("trick_complete");
+          trickTimerId = setTimeout(() => {
+            if (!state.started) return;
+            resolveTrick();
+          }, 800);
         }
+      }
 
-        state.locked = true;
-        renderPlayerHand();
-        el.statusBanner.textContent = `نوبت ${el.spots[currentSeat].querySelector(".player-name").textContent} است...`;
+      function determineTrickWinner(trickCards, leadSuit, trumpSuit) {
+        let winner = trickCards[0];
+        for (let i = 1; i < trickCards.length; i++) {
+          const challenger = trickCards[i];
+          if (isCardBetter(challenger.card, winner.card, leadSuit, trumpSuit)) winner = challenger;
+        }
+        return winner;
+      }
 
-        aiTimerId = setTimeout(() => {
-          if (!state.started || state.gameOver) return;
-          const chosen = chooseAICard(currentSeat);
-          if (chosen) playCardForSeat(currentSeat, chosen.id);
-        }, 620);
+      function isCardBetter(a, b, leadSuit, trumpSuit) {
+        if (a.suit === "joker" && b.suit === "joker") return a.rank > b.rank;
+        if (a.suit === "joker") return true;
+        if (b.suit === "joker") return false;
+
+        const aTrump = trumpSuit && a.suit === trumpSuit;
+        const bTrump = trumpSuit && b.suit === trumpSuit;
+        if (aTrump && !bTrump) return true;
+        if (!aTrump && bTrump) return false;
+        if (aTrump && bTrump) return a.rank > b.rank;
+
+        const aLead = leadSuit && a.suit === leadSuit;
+        const bLead = leadSuit && b.suit === leadSuit;
+        if (aLead && !bLead) return true;
+        if (!aLead && bLead) return false;
+        if (aLead && bLead) return a.rank > b.rank;
+
+        return false;
       }
 
       function resolveTrick() {
-        let winIdx = 0;
-        for (let i = 1; i < state.trick.length; i++) {
-          if (compareCards(state.trick[i].card, state.trick[winIdx].card, state.leadSuit, state.trumpSuit) > 0) winIdx = i;
-        }
-        const winnerSeat = state.trick[winIdx].seat;
-        const winnerTeam = getTeamOfSeat(winnerSeat);
-        const trickCards = state.trick.map(t => t.card);
-        state.gatheredPile.push(...trickCards);
+        const winner = determineTrickWinner(state.trick, state.leadSuit, state.trumpSuit);
+        const winSeat = winner.seat;
+        const winTeam = getTeamOfSeat(winSeat);
+        const winIdx = SEATS.indexOf(winSeat);
 
         SoundFX.collectTrick();
+        for (const item of state.trick) state.gatheredPile.push(item.card);
+
+        if (state.gameMode === "shelem") {
+          let pts = 0;
+          for (const item of state.trick) pts += getTrickCardPoints(item.card);
+          state.handPoints[winTeam] += pts;
+        } else {
+          state.tricksWon[winTeam] += 1;
+        }
+
         el.trickZone.innerHTML = "";
         state.trick = [];
         state.leadSuit = null;
-
-        if (state.gameMode === "shelem") {
-          const pts = trickCards.reduce((sum, c) => sum + getCardPointValue(c), 0);
-          state.handPoints[winnerTeam] += pts;
-        } else {
-          state.tricksWon[winnerTeam] += 1;
-        }
-
-        const activeSeats = getActiveSeatOrder();
-        const winnerGlobalIdx = activeSeats.indexOf(winnerSeat);
-        state.turnIndex = winnerGlobalIdx >= 0 ? winnerGlobalIdx : 0;
+        state.turnIndex = winIdx;
         updateHUD();
 
-        if (state.gameMode !== "shelem") {
+        if (state.gameMode === "hokm") {
           if (state.tricksWon.us >= TARGET_TRICKS_HOKM || state.tricksWon.them >= TARGET_TRICKS_HOKM) {
-            const matchWinner = state.tricksWon.us >= TARGET_TRICKS_HOKM ? "us" : "them";
-            state.roundsWon[matchWinner] += 1;
-            state.totalScores[matchWinner] += 1;
-            state.gameOver = true;
-            if (state.online.enabled) syncOnlineGameState("round_end");
-            showRoundEndModal(matchWinner, `کسب ${TARGET_TRICKS_HOKM} دست از ۱۳ دست`);
+            const roundWinnerTeam = state.tricksWon.us >= TARGET_TRICKS_HOKM ? "us" : "them";
+            state.roundsWon[roundWinnerTeam] += 1;
+            if (roundWinnerTeam === "them") state.hakemIndex = (state.hakemIndex + 1) % 4;
+            updateHUD();
+            if (state.online.enabled) syncOnlineGameState("hokm_round_end");
+            showRoundEndModal(roundWinnerTeam, "کسب ۷ دست در بازی حکم");
             return;
           }
         } else {
-          const remainingCards = activeSeats.reduce((acc, s) => acc + state.hands[s].length, 0);
-          if (remainingCards === 0) {
-            evaluateShelemRound();
+          const allHandsEmpty = SEATS.every(s => state.hands[s].length === 0);
+          if (allHandsEmpty) {
+            const bidTeam = getTeamOfSeat(getSeatByIndex(state.hakemIndex));
+            const targetBid = Math.max(85, state.bidding.currentBid || 85);
+            const bidTeamPts = state.handPoints[bidTeam];
+            const oppTeam = bidTeam === "us" ? "them" : "us";
+            const roundWinnerTeam = bidTeamPts >= targetBid ? bidTeam : oppTeam;
+            const delta = Math.max(1, Math.round(targetBid / 25));
+            state.totalScores[roundWinnerTeam] += delta;
+            state.roundsWon[roundWinnerTeam] += 1;
+            updateHUD();
+            if (state.online.enabled) syncOnlineGameState("shelem_round_end");
+            showRoundEndModal(roundWinnerTeam, `امتیاز خوانده‌شده ${targetBid} | امتیاز تیم حاکم: ${bidTeamPts}`);
             return;
           }
         }
@@ -6337,76 +5913,122 @@
         promptTurn();
       }
 
-      function evaluateShelemRound() {
-        const bid = state.bidding.currentBid;
-        const hakemTeam = getTeamOfSeat(getActiveSeatOrder()[state.hakemIndex % getActiveSeatOrder().length]);
-        const defenderTeam = hakemTeam === "us" ? "them" : "us";
-        const hakemPts = state.handPoints[hakemTeam];
-        const defPts = state.handPoints[defenderTeam];
-
-        let desc = "";
-        if (hakemPts >= bid) {
-          const gained = hakemPts === 165 ? Math.ceil((bid * 2) / 25) : Math.max(1, Math.round(hakemPts / 25));
-          state.totalScores[hakemTeam] += gained;
-          state.roundsWon[hakemTeam] += 1;
-          desc = `تیم حاکم با ${hakemPts} امتیاز از پس تعهد ${bid} برآمد (+${gained} امتیاز شلم)`;
-        } else {
-          const penalty = Math.max(1, Math.round(bid / 25));
-          state.totalScores[defenderTeam] += penalty;
-          state.roundsWon[defenderTeam] += 1;
-          desc = `تیم حاکم فقط ${hakemPts} امتیاز گرفت (کمتر از ${bid})! +${penalty} امتیاز به تیم مدافع`;
-        }
-
-        state.gameOver = true;
-        updateHUD();
-        if (state.online.enabled) syncOnlineGameState("shelem_round_end");
-
-        if (state.totalScores.us >= TARGET_SCORE_SHELEM || state.totalScores.them >= TARGET_SCORE_SHELEM) {
-          const champ = state.totalScores.us >= TARGET_SCORE_SHELEM ? "us" : "them";
-          showRoundEndModal(champ, `${desc} — قهرمان نهایی شلم مشخص شد!`);
-        } else {
-          showRoundEndModal(hakemPts >= bid ? hakemTeam : defenderTeam, desc);
-        }
-      }
-
       function showRoundEndModal(winnerTeam, reasonText) {
-        const isChamp = state.gameMode === "shelem" && (state.totalScores.us >= TARGET_SCORE_SHELEM || state.totalScores.them >= TARGET_SCORE_SHELEM);
-        el.roundModalTitle.textContent = isChamp
-          ? (winnerTeam === "us" ? "قهرمانی تیم ما در شلم!" : "پیروزی تیم حریف در شلم!")
-          : (winnerTeam === "us" ? "برد این دست برای ما!" : "برد این دست برای حریف!");
-        el.roundModalDesc.textContent = reasonText;
-        el.nextRoundBtn.textContent = isChamp ? "شروع بازی جدید" : "شروع دست بعدی";
+        state.locked = true;
+        const isMatchOver = state.gameMode === "shelem" && (state.totalScores.us >= TARGET_SCORE_SHELEM || state.totalScores.them >= TARGET_SCORE_SHELEM);
+
+        if (isMatchOver) {
+          state.gameOver = true;
+          const matchWinner = state.totalScores.us >= TARGET_SCORE_SHELEM ? "us" : "them";
+          el.roundModalTitle.textContent = matchWinner === "us" ? "تبریک! تیم شما قهرمان شلم شد" : "تیم حریف برنده نهایی شلم شد";
+          el.roundModalDesc.textContent = `${reasonText} — امتیاز نهایی: ما ${state.totalScores.us} | حریف ${state.totalScores.them}`;
+          el.nextRoundBtn.textContent = "شروع مسابقه جدید";
+        } else {
+          el.roundModalTitle.textContent = winnerTeam === "us" ? "تبریک! شما برنده این دست شدید" : "حریف برنده این دست شد";
+          el.roundModalDesc.textContent = `${reasonText} — راندها: ما ${state.roundsWon.us} | حریف ${state.roundsWon.them}`;
+          el.nextRoundBtn.textContent = "شروع دست بعدی";
+        }
         el.roundModal.classList.add("show");
       }
 
       function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
-      function returnToMainMenu() {
+      function setModeStageVisibility(mode) {
+        const isBG = mode === "backgammon";
+        const isTTT = mode === "tictactoe";
+        el.cardArena.classList.toggle("hidden", isBG || isTTT);
+        el.cardDock.classList.toggle("hidden", isBG || isTTT);
+        el.backgammonStage.classList.toggle("hidden", !isBG);
+        el.tttStage.classList.toggle("hidden", !isTTT);
+      }
+
+      async function launchGameMode(mode, isOnline = false) {
         clearPendingGameTimers();
-        stopOnlinePolling();
-        if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
-        state.started = false;
+        if (!isOnline) {
+          stopOnlinePolling();
+          state.online.enabled = false;
+          state.online.roomId = null;
+          state.online.isOwner = false;
+          el.btnHudDeleteRoom.classList.add("hidden");
+        }
+        state.gameMode = mode;
+        state.started = true;
         state.gameOver = false;
-        state.locked = false;
-        state.bidding.active = false;
-        state.awaitingHumanTrumpInHand = false;
-        state.discardNeededCount = 0;
-        state.hokm2Phase = "none";
-        state.online.enabled = false;
-        state.online.roomId = null;
-        state.online.isOwner = false;
-        state.online.lastNeonTurn = null;
-        el.btnHudDeleteRoom.classList.add("hidden");
-        el.diceStage.classList.remove("active");
+        state.roundsWon = { us: 0, them: 0 };
+        state.totalScores = { us: 0, them: 0 };
+        state.gatheredPile = [];
+
+        el.startMenu.classList.add("hidden");
+        el.cardGamesScreen.classList.add("hidden");
+        el.matchModeScreen.classList.add("hidden");
+        el.friendsLobbyScreen.classList.add("hidden");
+        el.roomManagerScreen.classList.add("hidden");
+        el.randomMatchScreen.classList.add("hidden");
         el.shelemBidModal.classList.remove("show");
         el.shelemSuitModal.classList.remove("show");
         el.roundModal.classList.remove("show");
-        el.hokm2DraftPanel.classList.add("hidden");
-        el.startMenu.classList.remove("hidden");
+
+        setModeStageVisibility(mode);
+
+        if (mode === "tictactoe") {
+          initTicTacToe();
+          return;
+        }
+
+        if (mode === "backgammon") {
+          initBackgammonBoard();
+          await runOpeningSingleDieRoll();
+          return;
+        }
+
+        state.hakemIndex = 0;
+        startNewRound();
+      }
+
+      function openMatchModeScreen(mode) {
+        pendingMode = mode;
+        el.cardGamesScreen.classList.add("hidden");
+        el.matchModeScreen.classList.remove("hidden");
+        if (mode === "shelem") {
+          el.matchModeTitle.textContent = "حالت بازی شلم";
+          el.matchModeSubtitle.textContent = "بازی با ربات هوشمند یا بازی آنلاین با دوستان";
+        } else if (mode === "backgammon") {
+          el.matchModeTitle.textContent = "حالت بازی تخته سنتی";
+          el.matchModeSubtitle.textContent = "بازی با ربات هوشمند یا بازی آنلاین با دوستان";
+        } else if (mode === "tictactoe") {
+          el.matchModeTitle.textContent = "حالت بازی دوز";
+          el.matchModeSubtitle.textContent = "بازی با ربات هوشمند یا بازی آنلاین با دوستان";
+        } else {
+          el.matchModeTitle.textContent = "حالت بازی حکم (۴ نفره)";
+          el.matchModeSubtitle.textContent = "بازی با ربات هوشمند یا بازی آنلاین با دوستان";
+        }
+      }
+
+      function openFriendsLobbyScreen() {
+        el.matchModeScreen.classList.add("hidden");
+        el.friendsLobbyScreen.classList.remove("hidden");
+        const isTwoPlayer = pendingMode === "backgammon" || pendingMode === "tictactoe";
+        el.friendsLobbyTitle.textContent = "بازی با دوستات";
+        el.friendsLobbySub.textContent = isTwoPlayer
+          ? "ساخت یا ورود به اتاق دونفره یا هم‌رسانی رندوم آنلاین"
+          : "ساخت یا ورود به اتاق چهارنفره یا هم‌رسانی رندوم آنلاین";
+        el.btnChoiceRandomLabel.textContent = isTwoPlayer
+          ? "رندوم (هم‌رسانی ۲ نفره - حداکثر ۱ دقیقه)"
+          : "رندوم (هم‌رسانی ۴ نفره - حداکثر ۱ دقیقه)";
+      }
+
+      function openRoomManagerScreen() {
+        el.friendsLobbyScreen.classList.add("hidden");
+        el.roomManagerScreen.classList.remove("hidden");
+        el.roomCreateJoinControls.style.display = "flex";
+        el.seatLobbyStage.classList.add("hidden");
+        el.ownerDeleteRoomBtn.classList.add("hidden");
+        el.roomScreenTitle.textContent = "اتاق آنلاین";
+        el.roomScreenSub.textContent = "آیدی یکتا وارد کنید تا اتاق بسازید یا وارد اتاق شوید";
       }
 
       el.openProfileScreenBtn.addEventListener("click", () => {
-        el.authFeedbackText.textContent = "";
+        updateProfileToolbarUI();
         el.startMenu.classList.add("hidden");
         el.profileAuthScreen.classList.remove("hidden");
       });
@@ -6421,67 +6043,59 @@
         el.startMenu.classList.remove("hidden");
       });
 
-      el.btnCardGamesMenu.addEventListener("click", () => { el.startMenu.classList.add("hidden"); el.cardGamesScreen.classList.remove("hidden"); });
-      el.backFromCardGamesBtn.addEventListener("click", () => { el.cardGamesScreen.classList.add("hidden"); el.startMenu.classList.remove("hidden"); });
-
-      function openMatchModeScreen(mode, titleFa) {
-        pendingMode = mode;
-        state.gameMode = mode;
-        el.matchModeTitle.textContent = titleFa;
-        el.matchModeSubtitle.textContent = "بازی با ربات هوشمند یا بازی آنلاین با دوستان؟";
-        el.cardGamesScreen.classList.add("hidden");
+      el.btnCardGamesMenu.addEventListener("click", () => {
         el.startMenu.classList.add("hidden");
-        el.matchModeScreen.classList.remove("hidden");
-      }
+        el.cardGamesScreen.classList.remove("hidden");
+      });
 
-      el.chooseHokmGameBtn.addEventListener("click", () => openMatchModeScreen("hokm", "بازی هوشمند حکم (۴ نفره)"));
-      el.chooseHokm2GameBtn.addEventListener("click", () => openMatchModeScreen("hokm2", "بازی حکم دونفره (۱ در برابر ۱)"));
-      el.chooseShelemGameBtn.addEventListener("click", () => openMatchModeScreen("shelem", "بازی شلم"));
-      el.btnBackgammonMenu.addEventListener("click", () => openMatchModeScreen("backgammon", "تخته سنتی"));
-      el.btnTicTacToeMenu.addEventListener("click", () => openMatchModeScreen("tictactoe", "بازی دوز"));
+      el.backFromCardGamesBtn.addEventListener("click", () => {
+        el.cardGamesScreen.classList.add("hidden");
+        el.startMenu.classList.remove("hidden");
+      });
+
+      el.chooseHokmGameBtn.addEventListener("click", () => openMatchModeScreen("hokm"));
+      el.chooseShelemGameBtn.addEventListener("click", () => openMatchModeScreen("shelem"));
+      el.btnBackgammonMenu.addEventListener("click", () => openMatchModeScreen("backgammon"));
+      el.btnTicTacToeMenu.addEventListener("click", () => openMatchModeScreen("tictactoe"));
 
       el.backFromMatchModeBtn.addEventListener("click", () => {
         el.matchModeScreen.classList.add("hidden");
-        if (pendingMode === "hokm" || pendingMode === "hokm2" || pendingMode === "shelem") el.cardGamesScreen.classList.remove("hidden");
-        else el.startMenu.classList.remove("hidden");
+        if (pendingMode === "backgammon" || pendingMode === "tictactoe") el.startMenu.classList.remove("hidden");
+        else el.cardGamesScreen.classList.remove("hidden");
       });
 
-      el.btnModeAI.addEventListener("click", () => startSinglePlayerMode(pendingMode));
-      el.btnModeFriends.addEventListener("click", () => openFriendsLobbyForMode(pendingMode));
+      el.btnModeAI.addEventListener("click", () => launchGameMode(pendingMode, false));
+      el.btnModeFriends.addEventListener("click", openFriendsLobbyScreen);
 
-      el.backFromFriendsLobbyBtn.addEventListener("click", async () => {
-        await cleanupMyQueueAndRoom(false);
+      el.backFromFriendsLobbyBtn.addEventListener("click", () => {
         el.friendsLobbyScreen.classList.add("hidden");
         el.matchModeScreen.classList.remove("hidden");
       });
 
-      el.btnChoiceRoom.addEventListener("click", () => {
-        el.friendsLobbyScreen.classList.add("hidden");
-        el.seatLobbyStage.classList.add("hidden");
-        el.ownerDeleteRoomBtn.classList.add("hidden");
-        el.roomCreateJoinControls.style.display = "flex";
-        el.roomManagerScreen.classList.remove("hidden");
+      el.btnChoiceRoom.addEventListener("click", openRoomManagerScreen);
+      el.btnChoiceRandomMatch.addEventListener("click", startRandomOnlineMatchmaking);
+
+      el.backFromRoomScreenBtn.addEventListener("click", async () => {
+        await cleanupMyQueueAndRoom(false);
+        state.online.roomId = null;
+        state.online.isOwner = false;
+        el.roomManagerScreen.classList.add("hidden");
+        el.friendsLobbyScreen.classList.remove("hidden");
       });
 
-      el.btnChoiceRandomMatch.addEventListener("click", () => startRandomOnlineMatchmaking());
       el.createRoomBtn.addEventListener("click", createOnlineRoom);
       el.joinRoomBtn.addEventListener("click", joinOnlineRoom);
-      el.ownerDeleteRoomBtn.addEventListener("click", handleOwnerDeleteRoom);
-      el.btnHudDeleteRoom.addEventListener("click", handleOwnerDeleteRoom);
 
       el.toggleSeatReadyBtn.addEventListener("click", async () => {
         if (!state.online.roomId) return;
+        const mySeat = findMySeatIndexInSeatsMap(state.online.seatsMap);
+        if (mySeat < 0) return;
+        const curr = state.online.seatsMap[String(mySeat)] || {};
+        const nextReady = !Boolean(curr.ready);
         try {
-          const seats = (await fbGet(`rooms/${state.online.roomId}/seats`)) || {};
-          const mySeat = findMySeatIndexInSeatsMap(seats);
-          if (mySeat < 0) return;
-          const curr = seats[String(mySeat)];
-          const nextReady = !Boolean(curr && curr.ready);
           await fbPatch(`rooms/${state.online.roomId}/seats/${mySeat}`, { ready: nextReady, updatedAt: Date.now() });
           refreshRoomSeatsUI();
-        } catch (err) {
-          el.activeRoomInfo.textContent = `خطا: ${formatFirebaseError(err)}`;
-        }
+        } catch (_) {}
       });
 
       el.ownerStartRoomGameBtn.addEventListener("click", async () => {
@@ -6493,16 +6107,9 @@
             .filter(([, v]) => Boolean(v))
             .sort((a, b) => Number(a[0]) - Number(b[0]))
             .map(([idx, v]) => ({ ...v, seatIndex: Number(idx) }));
-
-          if (seatedArr.length < 2 || !seatedArr.every(p => Boolean(p.ready))) {
-            el.activeRoomInfo.textContent = "ابتدا همه نفرات نشسته باید تیک آمادگی بزنند!";
-            return;
-          }
-
-          const playersMap = {};
-          seatedArr.forEach((p, i) => { playersMap[p.id] = { ...p, seatIndex: i }; });
-
-          await fbPatch(`rooms/${state.online.roomId}`, { gameLaunched: true, players: playersMap, startedAt: Date.now() });
+          const allReady = seatedArr.length >= 2 && seatedArr.every(p => Boolean(p.ready));
+          if (!allReady) return;
+          await fbPatch(`rooms/${state.online.roomId}`, { gameLaunched: true, launchedAt: Date.now() });
           stopOnlinePolling();
           startOnlineMatchWithPlayers(state.online.roomId, seatedArr, true, null);
         } catch (err) {
@@ -6510,13 +6117,8 @@
         }
       });
 
-      el.backFromRoomScreenBtn.addEventListener("click", async () => {
-        await cleanupMyQueueAndRoom(false);
-        state.online.roomId = null;
-        state.online.isOwner = false;
-        el.roomManagerScreen.classList.add("hidden");
-        el.friendsLobbyScreen.classList.remove("hidden");
-      });
+      el.ownerDeleteRoomBtn.addEventListener("click", handleOwnerDeleteRoom);
+      el.btnHudDeleteRoom.addEventListener("click", handleOwnerDeleteRoom);
 
       el.cancelRandomMatchBtn.addEventListener("click", async () => {
         await cleanupMyQueueAndRoom(false);
@@ -6524,90 +6126,89 @@
         el.friendsLobbyScreen.classList.remove("hidden");
       });
 
-      el.shelemBidModal.querySelectorAll("#shelemRaiseOptionsRow .shelem-bid-btn").forEach(btn => {
-        btn.addEventListener("click", () => handleHumanRaiseBid(Number(btn.dataset.step)));
+      el.shelemRaiseOptionsRow.querySelectorAll(".shelem-bid-btn").forEach(btn => {
+        btn.addEventListener("click", () => handleHumanShelemBidRaise(Number(btn.dataset.step)));
       });
-      el.passOrSellBidBtn.addEventListener("click", handleHumanPassOrSellBid);
+      el.passOrSellBidBtn.addEventListener("click", handleHumanShelemPass);
 
-      el.shelemSuitModal.querySelectorAll(".suit-btn").forEach(btn => {
+      document.querySelectorAll("#shelemSuitModal .suit-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          const chosenSuit = btn.dataset.suit;
-          closeTrumpModal();
-          state.trumpSuit = chosenSuit;
-          updateHUD();
-
-          if (state.gameMode === "hokm2" && state.hokm2Phase === "await_trump_before_46") {
-            finishHokm2TrumpAndStart46Draft();
-            return;
-          }
-
-          if (state.gameMode === "shelem") {
-            state.turnIndex = state.hakemIndex;
-            state.locked = false;
-            el.statusBanner.textContent = `شما خال حکم شلم را «${SUIT_META[chosenSuit].fa}» انتخاب کردید!`;
-            renderPlayerHand();
-            promptTurn();
-          } else {
-            finishDealingRemainingCards();
-            el.statusBanner.textContent = `خال حکم «${SUIT_META[chosenSuit].fa}» انتخاب شد و باقی کارت‌ها پخش شدند`;
-            promptTurn();
+          const suit = btn.dataset.suit;
+          el.shelemSuitModal.classList.remove("show");
+          if (state.gameMode === "hokm" && !state.trumpSuit) {
+            finishHokmTrumpSelection(suit);
+          } else if (state.gameMode === "shelem") {
+            state.trumpSuit = suit;
+            updateHUD();
+            if (state.discardNeededCount > 0) {
+              el.statusBanner.textContent = `حکم «${SUIT_META[suit].fa}» انتخاب شد؛ اکنون ${state.discardNeededCount} کارت را کنار بگذارید`;
+              renderPlayerHand();
+            } else {
+              promptTurn();
+            }
           }
         });
       });
 
       el.bgRollBtn.addEventListener("click", handleBgRollClick);
       el.bgBearOffBtn.addEventListener("click", handleBgBearOffClick);
-      el.tttRestartBtn.addEventListener("click", () => {
+      el.tttRestartBtn.addEventListener("click", async () => {
         initTicTacToe();
-        if (state.online.enabled) syncOnlineGameState("ttt_restart");
+        if (state.online.enabled) await syncOnlineGameState("ttt_restart");
       });
 
       el.btnOpenSettingsFromMenu.addEventListener("click", () => el.settingsModal.classList.add("show"));
       el.btnOpenSettingsHud.addEventListener("click", () => el.settingsModal.classList.add("show"));
       el.closeSettingsBtn.addEventListener("click", () => el.settingsModal.classList.remove("show"));
-      el.cardSizeSlider.addEventListener("input", (e) => applyCardScale(e.target.value));
-      el.btnBackToMenu.addEventListener("click", returnToMainMenu);
 
-      el.nextRoundBtn.addEventListener("click", () => {
+      el.btnBackToMenu.addEventListener("click", async () => {
+        clearPendingGameTimers();
+        await cleanupMyQueueAndRoom(false);
+        state.online.enabled = false;
+        state.online.roomId = null;
+        state.online.isOwner = false;
+        state.started = false;
+        el.btnHudDeleteRoom.classList.add("hidden");
         el.roundModal.classList.remove("show");
-        if (el.nextRoundBtn.textContent === "بازگشت به منوی اصلی") {
-          el.nextRoundBtn.textContent = "شروع راند بعدی";
-          returnToMainMenu();
+        el.shelemBidModal.classList.remove("show");
+        el.shelemSuitModal.classList.remove("show");
+        el.startMenu.classList.remove("hidden");
+      });
+
+      el.cardSizeSlider.addEventListener("input", e => applyCardScale(e.target.value));
+
+      el.nextRoundBtn.addEventListener("click", async () => {
+        el.roundModal.classList.remove("show");
+        if (state.online.enabled && !state.online.roomId) {
+          el.startMenu.classList.remove("hidden");
           return;
         }
         if (state.gameMode === "backgammon") {
-          if (state.bg.gameOver) {
-            initBackgammonBoard();
-            runOpeningSingleDieRoll();
-          }
-        } else if (state.gameMode === "tictactoe") {
+          initBackgammonBoard();
+          if (!state.online.enabled || state.online.mySeatIndex === 0) await runOpeningSingleDieRoll();
+          return;
+        }
+        if (state.gameMode === "tictactoe") {
           initTicTacToe();
-        } else if (state.gameMode === "shelem" && (state.totalScores.us >= TARGET_SCORE_SHELEM || state.totalScores.them >= TARGET_SCORE_SHELEM)) {
+          if (state.online.enabled) await syncOnlineGameState("ttt_next");
+          return;
+        }
+        if (state.gameMode === "shelem" && (state.totalScores.us >= TARGET_SCORE_SHELEM || state.totalScores.them >= TARGET_SCORE_SHELEM)) {
           state.roundsWon = { us: 0, them: 0 };
           state.totalScores = { us: 0, them: 0 };
+          state.gatheredPile = [];
           state.hakemIndex = 0;
-          startNewRound();
-        } else if (state.gameMode === "hokm2") {
-          state.hakemIndex = (state.hakemIndex + 1) % 2;
-          startHokm2TwoCardRemoval();
-        } else {
-          state.hakemIndex = (state.hakemIndex + 1) % 4;
-          startNewRound();
         }
+        startNewRound();
+        if (state.online.enabled) await syncOnlineGameState("next_round");
       });
 
-      window.addEventListener("resize", () => {
-        if (state.started && (state.gameMode === "hokm" || state.gameMode === "hokm2" || state.gameMode === "shelem")) {
-          renderPlayerHand();
-        }
-      });
-
+      restoreSessionLocally();
       initThemesUI();
       applyTheme(state.theme);
       applyBgBoard(state.bgBoard);
       applyCardScale(state.cardScale);
-      restoreSessionLocally();
-      updateProfileToolbarUI();
+      updateHUD();
       syncSoundIcons();
       probeFirebaseConnectionOnBoot();
     })();
