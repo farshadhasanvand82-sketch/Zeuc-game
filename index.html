@@ -305,6 +305,28 @@
             50% { transform: translateY(-5px) scale(1.05); filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.8)); }
         }
 
+        .haft-char-wrap { animation: haftFloat 2.5s ease-in-out infinite; transform-origin: center; }
+        .haft-card-a { transform-origin: 36px 54px; animation: haftTiltA 2.8s ease-in-out infinite; }
+        .haft-card-b { transform-origin: 46px 54px; animation: haftTiltB 2.8s ease-in-out infinite; }
+        .haft-club-spark { animation: haftSpark 1.6s ease-in-out infinite; transform-origin: 58px 20px; }
+
+        @keyframes haftFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        @keyframes haftTiltA {
+            0%, 100% { transform: rotate(-11deg); }
+            50% { transform: rotate(-17deg) translateY(-2px); }
+        }
+        @keyframes haftTiltB {
+            0%, 100% { transform: rotate(10deg); }
+            50% { transform: rotate(16deg) translateY(-3px); }
+        }
+        @keyframes haftSpark {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px #f472b6); }
+            50% { transform: scale(1.22); filter: drop-shadow(0 0 12px #c084fc); }
+        }
+
         .duo-p1 { animation: duoMoveA 2.2s ease-in-out infinite; transform-origin: center; }
         .duo-p2 { animation: duoMoveB 2.2s ease-in-out infinite; transform-origin: center; }
         @keyframes duoMoveA { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(4px); } }
@@ -528,6 +550,42 @@
         .slot-left { left: 2px; top: 50%; transform: translateY(-50%); }
         .slot-right { right: 2px; top: 50%; transform: translateY(-50%); }
 
+        /* هفت و چهار: نمایش کارت‌های روی زمین به صورت شبکه جمع‌وجور وسط میز */
+        .haft-floor-grid {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-content: center;
+            gap: 6px;
+            padding: 8px;
+            z-index: 12;
+        }
+
+        .floor-mini-card {
+            width: 48px;
+            height: 72px;
+            border-radius: 7px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .floor-mini-card.selectable-match {
+            border: 2px solid #4ade80;
+            box-shadow: 0 0 12px rgba(74, 222, 128, 0.65);
+            transform: translateY(-3px);
+        }
+
+        .floor-mini-card.selected-match {
+            border: 2.5px solid #facc15;
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.95);
+            transform: translateY(-7px) scale(1.06);
+        }
+
         .game-status-banner {
             background: rgba(15, 10, 30, 0.92);
             border: 1px solid rgba(244, 114, 182, 0.5);
@@ -585,6 +643,13 @@
             transform: translateY(-16px) scale(1.08);
             z-index: 30;
             box-shadow: 0 10px 24px rgba(244, 114, 182, 0.8);
+        }
+
+        .hand-cards .playing-card.haft-selected {
+            transform: translateY(-20px) scale(1.08);
+            border: 2.5px solid #facc15;
+            box-shadow: 0 10px 24px rgba(250, 204, 21, 0.85);
+            z-index: 32;
         }
 
         .hand-cards .playing-card.discard-selected {
@@ -674,6 +739,23 @@
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
 
+        .admin-stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .admin-stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(244, 114, 182, 0.24);
+            border-radius: 12px;
+            padding: 7px 6px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #fbcfe8;
+        }
+
         .form-input {
             width: 100%;
             margin-top: 8px;
@@ -745,7 +827,7 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            max-height: 260px;
+            max-height: 240px;
             overflow-y: auto;
             text-align: right;
         }
@@ -830,12 +912,13 @@
             transform: translateX(-50%);
             z-index: 45;
             display: flex;
-            gap: 10px;
+            gap: 8px;
             background: rgba(15, 10, 32, 0.95);
             border: 1.5px solid #f472b6;
-            padding: 8px 14px;
+            padding: 8px 12px;
             border-radius: 18px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8);
+            white-space: nowrap;
         }
 
         .floating-action-bar.hidden { display: none; }
@@ -877,7 +960,7 @@
         </div>
     </div>
 
-    <!-- ==================== 2. MAIN MENU (WITHOUT ONLINE BUTTON) ==================== -->
+    <!-- ==================== 2. MAIN MENU ==================== -->
     <div id="main-menu" class="screen hidden-screen">
         <div class="vpn-top-toolbar">
             <span>🛡️</span>
@@ -978,6 +1061,33 @@
                 </svg>
             </div>
 
+            <!-- آیتم جدید: هفت و چهار با آیکون اختصاصی SVG متحرک -->
+            <div class="glass-card-btn" onclick="playSfx('menuClick'); openHaftCharModeModal()">
+                <div class="card-btn-info">
+                    <h3>هفت و چهار</h3>
+                </div>
+                <svg width="76" height="76" viewBox="0 0 80 80" class="haft-char-wrap">
+                    <circle cx="40" cy="40" r="32" fill="rgba(168,85,247,0.14)" stroke="rgba(244,114,182,0.35)" stroke-width="1.5" stroke-dasharray="5 4"/>
+                    <g class="haft-card-a">
+                        <rect x="15" y="18" width="34" height="48" rx="6" fill="#ffffff" stroke="#c084fc" stroke-width="2"/>
+                        <text x="21" y="31" font-size="11" font-weight="900" fill="#111827" font-family="sans-serif">7</text>
+                        <circle cx="32" cy="45" r="5" fill="#111827"/>
+                    </g>
+                    <g class="haft-card-b">
+                        <rect x="33" y="16" width="34" height="48" rx="6" fill="#1c1133" stroke="#f472b6" stroke-width="2"/>
+                        <text x="39" y="29" font-size="11" font-weight="900" fill="#fbcfe8" font-family="sans-serif">4</text>
+                        <polygon points="50,37 56,45 50,53 44,45" fill="#f472b6"/>
+                    </g>
+                    <g class="haft-club-spark">
+                        <circle cx="62" cy="18" r="9" fill="#180e30" stroke="#facc15" stroke-width="1.5"/>
+                        <circle cx="62" cy="15.5" r="2.2" fill="#fbcfe8"/>
+                        <circle cx="59.8" cy="19" r="2.2" fill="#fbcfe8"/>
+                        <circle cx="64.2" cy="19" r="2.2" fill="#fbcfe8"/>
+                        <path d="M62,18.5 L60.2,23 L63.8,23 Z" fill="#facc15"/>
+                    </g>
+                </svg>
+            </div>
+
             <div class="glass-card-btn" onclick="playSfx('menuClick'); openOnlineMenuModal()">
                 <div class="card-btn-info">
                     <h3>بازی آنلاین</h3>
@@ -1057,21 +1167,21 @@
 
         <div class="toolbar-wrapper">
             <div class="game-hud">
-                <div class="trick-count-box" title="دست‌های گرفته شده حریف در این راند">
-                    <span class="trick-count-title">حریف</span>
+                <div class="trick-count-box" id="hud-left-box" title="دست‌های گرفته شده حریف در این راند">
+                    <span class="trick-count-title" id="hud-left-label">حریف</span>
                     <span class="trick-count-val" id="hud-opp-tricks" style="color:#c084fc;">۰</span>
                 </div>
 
                 <div class="match-score-center">
-                    <span style="color:#cbd5e1;">حریف</span>
+                    <span style="color:#cbd5e1;" id="hud-center-opp">حریف</span>
                     <span id="hud-opp-match" style="color:#facc15; font-size:13px;">۰</span>
                     <span style="color:#f472b6;">-</span>
                     <span id="hud-you-match" style="color:#facc15; font-size:13px;">۰</span>
-                    <span style="color:#fbcfe8;">شما</span>
+                    <span style="color:#fbcfe8;" id="hud-center-you">شما</span>
                 </div>
 
-                <div class="trick-count-box" title="دست‌های گرفته شده شما در این راند">
-                    <span class="trick-count-title">شما</span>
+                <div class="trick-count-box" id="hud-right-box" title="دست‌های گرفته شده شما در این راند">
+                    <span class="trick-count-title" id="hud-right-label">شما</span>
                     <span class="trick-count-val" id="hud-you-tricks" style="color:#f472b6;">۰</span>
                 </div>
 
@@ -1085,7 +1195,7 @@
             </div>
 
             <div class="attached-hokm-pill" id="attached-hokm-badge">
-                <span style="color:#cbd5e1; font-size:10px;">حکم:</span>
+                <span style="color:#cbd5e1; font-size:10px;" id="hud-mode-badge-title">حکم:</span>
                 <span id="hud-hokm-svg-wrap" style="display:flex; align-items:center; gap:4px;">؟</span>
             </div>
         </div>
@@ -1143,11 +1253,12 @@
                     </div>
                 </div>
 
-                <div class="trick-zone">
+                <div class="trick-zone" id="trick-zone">
                     <div class="played-slot slot-top" id="slot-top"></div>
                     <div class="played-slot slot-bottom" id="slot-bottom"></div>
                     <div class="played-slot slot-left" id="slot-left"></div>
                     <div class="played-slot slot-right" id="slot-right"></div>
+                    <div class="haft-floor-grid" id="haft-floor-grid" style="display:none;"></div>
                 </div>
 
                 <div class="side-player" id="wrap-right">
@@ -1172,11 +1283,28 @@
             <button class="icon-btn" id="confirm-discard-btn" style="background:linear-gradient(90deg,#ec4899,#8b5cf6); border:none; opacity:0.45;" disabled onclick="confirmPlayerDiscard2()">حذف ۲ کارت</button>
         </div>
 
+        <div id="haft-action-bar" class="floating-action-bar hidden">
+            <button class="icon-btn" id="haft-confirm-capture-btn" style="background:linear-gradient(90deg,#16a34a,#059669); border:none;" onclick="haftConfirmCapture()">برداشت کارت‌ها</button>
+            <button class="icon-btn" id="haft-drop-btn" style="background:rgba(244,114,182,0.22); border-color:#f472b6;" onclick="haftDropSelectedCard()">گذاشتن روی زمین</button>
+        </div>
+
         <div class="player-hand-wrap">
             <div class="hand-cards" id="player-hand"></div>
         </div>
 
         <div id="anim-layer"></div>
+    </div>
+
+    <!-- ==================== HAFT-CHAR (7 & 4) MODE MODAL ==================== -->
+    <div id="haft-char-mode-modal" class="overlay-modal hidden">
+        <div class="modal-box">
+            <h3 style="font-size:18px; font-weight:900; color:#fbcfe8;">بازی هفت و چهار ♣️</h3>
+            <p style="font-size:11.5px; color:#cbd5e1; margin-top:4px;">پاسور یازده‌تایی دونفره • هدف ۶۲ امتیاز</p>
+
+            <button class="primary-action-btn" onclick="chooseHaftCharOffline()">🤖 بازی با کامپیوتر (آفلاین)</button>
+            <button class="secondary-action-btn" style="background:rgba(168,85,247,0.22); border-color:#f472b6; color:#fff;" onclick="chooseHaftCharOnline()">🌐 بازی آنلاین</button>
+            <button class="secondary-action-btn" onclick="closeHaftCharModeModal()">بستن</button>
+        </div>
     </div>
 
     <!-- ==================== OFFLINE / ONLINE SUBMODE MODAL FOR HOKM ==================== -->
@@ -1191,7 +1319,7 @@
         </div>
     </div>
 
-    <!-- ==================== PROFILE MODAL (REGISTER / LOGIN / EDIT) ==================== -->
+    <!-- ==================== PROFILE MODAL ==================== -->
     <div id="profile-modal" class="overlay-modal hidden">
         <div class="modal-box">
             <h3 style="font-size:18px; font-weight:900; color:#fbcfe8;">پروفایل کاربری 👤</h3>
@@ -1235,9 +1363,10 @@
             <p style="font-size:11.5px; color:#facc15; margin-top:4px; font-weight:700;">برای بازی های انلاین نیاز به فیلترشکن دارید</p>
 
             <div style="text-align:right; margin-top:12px; font-size:12px; font-weight:800; color:#fbcfe8;">نوع بازی آنلاین:</div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
-                <button class="admin-tab-btn active" id="online-mode-2" onclick="selectOnlineMode(2)">حکم دو نفره</button>
-                <button class="admin-tab-btn" id="online-mode-4" onclick="selectOnlineMode(4)">حکم چهار نفره</button>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:8px;">
+                <button class="admin-tab-btn active" id="online-mode-2" onclick="selectOnlineMode(2)">حکم ۲ نفره</button>
+                <button class="admin-tab-btn" id="online-mode-4" onclick="selectOnlineMode(4)">حکم ۴ نفره</button>
+                <button class="admin-tab-btn" id="online-mode-haft" onclick="selectOnlineMode('haft')">هفت و چهار</button>
             </div>
 
             <button class="primary-action-btn" onclick="openCreateJoinRoomModal()">🏠 ساخت اتاق (ساخت و ورود با رمز)</button>
@@ -1308,13 +1437,17 @@
                     <button class="icon-btn" onclick="closeOwnerPanel()">بستن ✕</button>
                 </div>
 
-                <!-- دکمه‌های تفکیک‌شده اصلی: اعضا و اعلان -->
+                <div class="admin-stats-strip">
+                    <div class="admin-stat-box" id="stat-total-members">کل اعضا: ۰</div>
+                    <div class="admin-stat-box" id="stat-online-members" style="color:#4ade80;">آنلاین: ۰</div>
+                    <div class="admin-stat-box" id="stat-ingame-members" style="color:#f472b6;">در بازی: ۰</div>
+                </div>
+
                 <div class="admin-nav-grid">
                     <button class="admin-nav-btn active" id="main-admin-btn-members" onclick="switchAdminSection('members')">👥 بخش اعضا</button>
                     <button class="admin-nav-btn" id="main-admin-btn-alerts" onclick="switchAdminSection('alerts')">📣 بخش اعلان</button>
                 </div>
 
-                <!-- بخش اعضا (کاملاً واقعی از دیتابیس) -->
                 <div id="admin-section-members">
                     <div class="admin-tabs">
                         <button class="admin-tab-btn active" id="tab-btn-all" onclick="switchMembersTab('all')">همه اعضا</button>
@@ -1324,7 +1457,6 @@
                     <div class="member-list" id="owner-members-list"></div>
                 </div>
 
-                <!-- بخش اعلان (تفکیک همگانی و تکی + تایمر) -->
                 <div id="admin-section-alerts" style="display:none;">
                     <div class="admin-tabs" style="grid-template-columns:1fr 1fr;">
                         <button class="admin-tab-btn active" id="alert-mode-btn-global" onclick="switchAlertTargetMode('global')">🌐 اعلان همگانی</button>
@@ -1391,7 +1523,7 @@
                 </button>
                 <button class="suit-choice-btn" onclick="chooseHokmSuit('clubs')">
                     <span id="choice-svg-clubs"></span>
-                    گشنیز
+                    گشنیز (خاج)
                 </button>
                 <button class="suit-choice-btn" onclick="chooseHokmSuit('diamonds')">
                     <span id="choice-svg-diamonds"></span>
@@ -1426,6 +1558,9 @@
 
     let activeProfile = JSON.parse(localStorage.getItem('zeuc_active_profile') || 'null');
     let pendingSubmodeMode = 2;
+    let currentRoomId = null;
+    let roomStateListener = null;
+    let isApplyingRemoteRoomState = false;
 
     function getCurrentDisplayName() {
         if (activeProfile && activeProfile.name) {
@@ -1580,6 +1715,29 @@
         msgEl.textContent = 'پروفایل شما با موفقیت ویرایش شد!';
     }
 
+    /* ==================== HAFT-CHAR (7 & 4) MODE MODAL ==================== */
+    function openHaftCharModeModal() {
+        document.getElementById('haft-char-mode-modal').classList.remove('hidden');
+    }
+
+    function closeHaftCharModeModal() {
+        playSfx('back');
+        document.getElementById('haft-char-mode-modal').classList.add('hidden');
+    }
+
+    function chooseHaftCharOffline() {
+        playSfx('startGame');
+        document.getElementById('haft-char-mode-modal').classList.add('hidden');
+        startHaftCharGame(false);
+    }
+
+    function chooseHaftCharOnline() {
+        playSfx('menuClick');
+        document.getElementById('haft-char-mode-modal').classList.add('hidden');
+        selectOnlineMode('haft');
+        openOnlineMenuModal();
+    }
+
     /* ==================== GAME SUBMODE (OFFLINE COMPUTER vs ONLINE) ==================== */
     function openGameSubmodeModal(mode) {
         pendingSubmodeMode = mode;
@@ -1601,13 +1759,12 @@
     function chooseOnlineFromGameSubmode() {
         playSfx('menuClick');
         selectedOnlineMode = pendingSubmodeMode;
-        document.getElementById('online-mode-2').classList.toggle('active', selectedOnlineMode === 2);
-        document.getElementById('online-mode-4').classList.toggle('active', selectedOnlineMode === 4);
+        syncOnlineModeButtons();
         document.getElementById('game-submode-modal').classList.add('hidden');
         openOnlineMenuModal();
     }
 
-    /* ==================== 0B. REAL ADMIN PANEL (NO FAKE USERS, GLOBAL + SINGLE TIMED ALERTS) ==================== */
+    /* ==================== 0B. REAL ADMIN PANEL ==================== */
     const OWNER_PASS_CODE = 'negfer8679';
     let currentMembersTab = 'all';
     let currentAlertTargetMode = 'global';
@@ -1642,7 +1799,6 @@
     function listenFirebaseRealtimeData() {
         if (!db) return;
 
-        // واقعی: فقط کاربران واقعی ثبت‌شده در presence
         db.ref('presence').on('value', snap => {
             const val = snap.val() || {};
             realMembersData = Object.values(val).map(u => ({
@@ -1651,19 +1807,18 @@
                 state: u.state || 'online',
                 lastSeen: u.lastSeen || 'آنلاین'
             }));
+            updateAdminStatsStrip();
             populateSingleAlertUserDropdown();
             if (!document.getElementById('owner-panel-modal').classList.contains('hidden')) {
                 renderMembersList();
             }
         });
 
-        // اعلان همگانی تایمردار
         db.ref('alerts/global').on('value', snap => {
             latestGlobalAlert = snap.val();
             refreshActiveAlertBanner();
         });
 
-        // اعلان تکی تایمردار برای کاربر فعلی
         db.ref(`alerts/single/${sessionUid}`).on('value', snap => {
             latestSingleAlertForMe = snap.val();
             refreshActiveAlertBanner();
@@ -1672,6 +1827,20 @@
         if (!alertTickerInterval) {
             alertTickerInterval = setInterval(refreshActiveAlertBanner, 1000);
         }
+    }
+
+    function updateAdminStatsStrip() {
+        const totalEl = document.getElementById('stat-total-members');
+        const onlineEl = document.getElementById('stat-online-members');
+        const ingameEl = document.getElementById('stat-ingame-members');
+        if (!totalEl) return;
+
+        const onlineCount = realMembersData.filter(m => m.state === 'online' || m.state === 'ingame').length;
+        const ingameCount = realMembersData.filter(m => m.state === 'ingame').length;
+
+        totalEl.textContent = `کل اعضا: ${realMembersData.length}`;
+        onlineEl.textContent = `آنلاین: ${onlineCount}`;
+        ingameEl.textContent = `در بازی: ${ingameCount}`;
     }
 
     function getValidAlertObj(alertObj) {
@@ -1685,12 +1854,10 @@
         const singleValid = getValidAlertObj(latestSingleAlertForMe);
         const globalValid = getValidAlertObj(latestGlobalAlert);
 
-        // اگر اعلان تکی منقضی شده باشد از دیتابیس پاک شود
         if (latestSingleAlertForMe && !singleValid && db) {
             db.ref(`alerts/single/${sessionUid}`).remove().catch(() => {});
             latestSingleAlertForMe = null;
         }
-        // اگر اعلان همگانی منقضی شده باشد از دیتابیس پاک شود
         if (latestGlobalAlert && !globalValid && db) {
             db.ref('alerts/global').remove().catch(() => {});
             latestGlobalAlert = null;
@@ -1739,6 +1906,7 @@
     }
 
     function openOwnerPanel() {
+        updateAdminStatsStrip();
         switchAdminSection('members');
         switchMembersTab(currentMembersTab);
         switchAlertTargetMode(currentAlertTargetMode);
@@ -1856,8 +2024,30 @@
         }).join('');
     }
 
-    /* ==================== 0C. ONLINE LOBBY: CREATE ROOM & RANDOM MATCHMAKING (60s TIMEOUT) ==================== */
+    /* ==================== 0C. ONLINE LOBBY & LIVE FIREBASE ROOM SYNC ==================== */
+    function getModeLabelFa(mode) {
+        if (mode === 'haft') return 'هفت و چهار (۲ نفره)';
+        if (mode === 4) return 'حکم چهار نفره';
+        return 'حکم دو نفره';
+    }
+
+    function getMatchmakingPoolKey(mode) {
+        return mode === 'haft' ? 'haft' : `${mode}p`;
+    }
+
+    function getNeededPlayersCount(mode) {
+        return mode === 4 ? 4 : 2;
+    }
+
+    function syncOnlineModeButtons() {
+        document.getElementById('online-mode-2').classList.toggle('active', selectedOnlineMode === 2);
+        document.getElementById('online-mode-4').classList.toggle('active', selectedOnlineMode === 4);
+        document.getElementById('online-mode-haft').classList.toggle('active', selectedOnlineMode === 'haft');
+        document.getElementById('room-mode-hint').textContent = `حالت انتخاب‌شده: ${getModeLabelFa(selectedOnlineMode)}`;
+    }
+
     function openOnlineMenuModal() {
+        syncOnlineModeButtons();
         document.getElementById('online-menu-modal').classList.remove('hidden');
     }
 
@@ -1870,9 +2060,7 @@
     function selectOnlineMode(mode) {
         playSfx('menuClick');
         selectedOnlineMode = mode;
-        document.getElementById('online-mode-2').classList.toggle('active', mode === 2);
-        document.getElementById('online-mode-4').classList.toggle('active', mode === 4);
-        document.getElementById('room-mode-hint').textContent = `حالت انتخاب‌شده: حکم ${mode === 2 ? 'دو نفره' : 'چهار نفره'}`;
+        syncOnlineModeButtons();
     }
 
     function openCreateJoinRoomModal() {
@@ -1880,7 +2068,7 @@
         document.getElementById('room-code-input').value = '';
         document.getElementById('room-pass-input').value = '';
         document.getElementById('room-auth-status').textContent = '';
-        document.getElementById('room-mode-hint').textContent = `حالت انتخاب‌شده: حکم ${selectedOnlineMode === 2 ? 'دو نفره' : 'چهار نفره'}`;
+        syncOnlineModeButtons();
         document.getElementById('online-menu-modal').classList.add('hidden');
         document.getElementById('room-auth-modal').classList.remove('hidden');
     }
@@ -1889,6 +2077,13 @@
         playSfx('back');
         document.getElementById('room-auth-modal').classList.add('hidden');
         document.getElementById('online-menu-modal').classList.remove('hidden');
+    }
+
+    function detachRoomListener() {
+        if (activeRoomRef && roomStateListener) {
+            activeRoomRef.off('value', roomStateListener);
+            roomStateListener = null;
+        }
     }
 
     async function createOrJoinPrivateRoom() {
@@ -1908,9 +2103,10 @@
         statusEl.style.color = '#fbcfe8';
         statusEl.textContent = 'در حال بررسی و اتصال به اتاق در فایربیس...';
 
-        const roomPath = `rooms/${selectedOnlineMode}p_${roomCode}`;
-        const roomRef = db.ref(roomPath);
+        const roomId = `${selectedOnlineMode}_${roomCode}`;
+        const roomRef = db.ref(`rooms/${roomId}`);
         activeRoomRef = roomRef;
+        currentRoomId = roomId;
 
         const snap = await roomRef.get();
         const existing = snap.val();
@@ -1923,16 +2119,18 @@
 
         const players = existing && existing.players ? existing.players : {};
         players[sessionUid] = { name: getCurrentDisplayName(), joinedAt: Date.now() };
+        const hostUid = (existing && existing.hostUid) ? existing.hostUid : sessionUid;
 
-        await roomRef.set({
+        await roomRef.update({
             mode: selectedOnlineMode,
             password: roomPass,
+            hostUid,
             players,
             updatedAt: Date.now()
         });
 
         document.getElementById('room-auth-modal').classList.add('hidden');
-        launchOnlineGameScreen(selectedOnlineMode, `اتاق اختصاصی #${roomCode}`);
+        launchOnlineGameScreen(selectedOnlineMode, roomId, `اتاق اختصاصی #${roomCode}`);
     }
 
     function cleanupRandomMatchmaking() {
@@ -1966,14 +2164,16 @@
         playSfx('startGame');
         cleanupRandomMatchmaking();
 
-        const neededCount = selectedOnlineMode;
-        const queuePath = `matchmaking/${neededCount}p`;
+        const modeVal = selectedOnlineMode;
+        const neededCount = getNeededPlayersCount(modeVal);
+        const poolKey = getMatchmakingPoolKey(modeVal);
+        const queuePath = `matchmaking/${poolKey}`;
         const myQueueRef = db.ref(`${queuePath}/${sessionUid}`);
         activeMatchmakingRef = myQueueRef;
 
         document.getElementById('online-menu-modal').classList.add('hidden');
         document.getElementById('random-search-modal').classList.remove('hidden');
-        document.getElementById('random-search-mode-label').textContent = `حالت: حکم ${neededCount === 2 ? 'دو نفره' : 'چهار نفره'} (نیاز به ${neededCount} بازیکن)`;
+        document.getElementById('random-search-mode-label').textContent = `حالت: ${getModeLabelFa(modeVal)} (نیاز به ${neededCount} بازیکن)`;
         document.getElementById('random-search-status').textContent = 'در حال جستجوی کاربران آنلاین...';
 
         let remainingSec = 60;
@@ -1983,11 +2183,11 @@
         await myQueueRef.set({
             uid: sessionUid,
             name: getCurrentDisplayName(),
-            mode: neededCount,
+            mode: modeVal,
             joinedAt: Date.now()
         });
 
-        const myAssignedRoomRef = db.ref(`random_matches/${neededCount}p/${sessionUid}`);
+        const myAssignedRoomRef = db.ref(`random_matches/${poolKey}/${sessionUid}`);
         const roomCb = snap => {
             const matchInfo = snap.val();
             if (matchInfo && matchInfo.roomId) {
@@ -1995,8 +2195,9 @@
                 myAssignedRoomRef.remove().catch(() => {});
                 document.getElementById('random-search-modal').classList.add('hidden');
                 activeRoomRef = db.ref(`rooms/${matchInfo.roomId}`);
+                currentRoomId = matchInfo.roomId;
                 playSfx('hokmSelect');
-                launchOnlineGameScreen(neededCount, `اتاق رندوم #${matchInfo.roomId}`);
+                launchOnlineGameScreen(modeVal, matchInfo.roomId, `اتاق رندوم #${matchInfo.roomId}`);
             }
         };
         myAssignedRoomRef.on('value', roomCb);
@@ -2012,19 +2213,20 @@
                 const group = list.slice(0, neededCount);
                 if (group[0].uid === sessionUid) {
                     db.ref(queuePath).off();
-                    const roomId = `rnd_${neededCount}p_${Date.now()}`;
+                    const roomId = `rnd_${poolKey}_${Date.now()}`;
                     const playersMap = {};
                     group.forEach(u => { playersMap[u.uid] = { name: u.name, joinedAt: u.joinedAt }; });
 
                     await db.ref(`rooms/${roomId}`).set({
-                        mode: neededCount,
+                        mode: modeVal,
                         isRandom: true,
+                        hostUid: sessionUid,
                         players: playersMap,
                         createdAt: Date.now()
                     });
 
                     for (const u of group) {
-                        await db.ref(`random_matches/${neededCount}p/${u.uid}`).set({ roomId });
+                        await db.ref(`random_matches/${poolKey}/${u.uid}`).set({ roomId });
                         await db.ref(`${queuePath}/${u.uid}`).remove().catch(() => {});
                     }
                 }
@@ -2045,9 +2247,106 @@
         }, 60000);
     }
 
-    function launchOnlineGameScreen(mode, titleLabel) {
-        startHokmGame(mode, true);
-        setStatus(`${titleLabel} برقرار شد • متصل به فایربیس`);
+    function launchOnlineGameScreen(mode, roomId, titleLabel) {
+        if (mode === 'haft') {
+            startHaftCharGame(true);
+        } else {
+            startHokmGame(mode, true);
+        }
+        subscribeToOnlineRoom(roomId, titleLabel);
+    }
+
+    function subscribeToOnlineRoom(roomId, titleLabel) {
+        if (!db) return;
+        detachRoomListener();
+        const ref = db.ref(`rooms/${roomId}`);
+        activeRoomRef = ref;
+
+        roomStateListener = snap => {
+            const room = snap.val();
+            if (!room) return;
+
+            const playersArr = Object.entries(room.players || {}).map(([uid, info]) => ({ uid, ...info }));
+            const opponents = playersArr.filter(p => p.uid !== sessionUid);
+
+            if (gameState.gameType === 'haft' || gameState.mode === 2) {
+                document.getElementById('name-top').textContent = opponents[0] ? opponents[0].name : 'در انتظار حریف...';
+            } else {
+                document.getElementById('name-top').textContent = opponents[1] ? opponents[1].name : 'هم‌تیمی';
+                document.getElementById('name-right').textContent = opponents[0] ? opponents[0].name : 'حریف راست';
+                document.getElementById('name-left').textContent = opponents[2] ? opponents[2].name : 'حریف چپ';
+            }
+
+            if (room.forfeitedBy && !room.forfeitedBy[sessionUid]) {
+                const whoLeft = Object.keys(room.forfeitedBy)[0];
+                if (whoLeft !== sessionUid) {
+                    setStatus('حریف بازی را ترک کرد! شما برنده اتاق شدید 🏆');
+                }
+            }
+
+            if (room.sync && room.sync.updatedAt) {
+                isApplyingRemoteRoomState = true;
+                if (room.sync.gameType === 'haft') {
+                    if (Array.isArray(haftState.floor)) haftState.floor = room.sync.floor || [];
+                    if (room.sync.turn) haftState.turn = room.sync.turn;
+                    if (room.sync.scores) haftState.scores = room.sync.scores;
+                    renderHaftFloor();
+                    updateHaftHUD();
+                } else {
+                    if (room.sync.hokm) gameState.hokm = room.sync.hokm;
+                    if (room.sync.leadSuit !== undefined) gameState.leadSuit = room.sync.leadSuit;
+                    if (room.sync.turn) gameState.turn = room.sync.turn;
+                    if (room.sync.tricksWon) gameState.tricksWon = room.sync.tricksWon;
+                    if (room.sync.matchScore) gameState.matchScore = room.sync.matchScore;
+
+                    clearTableSlots();
+                    (room.sync.trick || []).forEach(item => {
+                        const slot = document.getElementById(`slot-${item.player}`);
+                        if (slot && item.card) {
+                            slot.innerHTML = createCardSVG(item.card);
+                        }
+                    });
+
+                    updateHUD();
+                    highlightActivePlayer(gameState.turn);
+                }
+                setStatus(`${titleLabel} • ${room.sync.statusText || 'در حال بازی آنلاین'}`);
+                isApplyingRemoteRoomState = false;
+            } else {
+                setStatus(`${titleLabel} • بازیکنان حاضر: ${playersArr.length}/${getNeededPlayersCount(room.mode || 2)}`);
+            }
+        };
+
+        ref.on('value', roomStateListener);
+    }
+
+    function pushOnlineRoomSync(extraStatus = '') {
+        if (!activeRoomRef || isApplyingRemoteRoomState) return;
+        if (gameState.gameType === 'haft') {
+            if (!haftState.isOnline) return;
+            activeRoomRef.child('sync').set({
+                gameType: 'haft',
+                floor: haftState.floor,
+                turn: haftState.turn,
+                scores: haftState.scores,
+                statusText: extraStatus,
+                updatedAt: Date.now()
+            }).catch(() => {});
+            return;
+        }
+
+        if (!gameState.isOnline) return;
+        activeRoomRef.child('sync').set({
+            gameType: 'hokm',
+            hokm: gameState.hokm,
+            leadSuit: gameState.leadSuit,
+            turn: gameState.turn,
+            trick: gameState.trick,
+            tricksWon: gameState.tricksWon,
+            matchScore: gameState.matchScore,
+            statusText: extraStatus,
+            updatedAt: Date.now()
+        }).catch(() => {});
     }
 
     /* ==================== 1. DEDICATED SOUND EFFECTS ENGINE ==================== */
@@ -2449,6 +2748,7 @@
 
     /* ==================== 5. HOKM ENGINE ==================== */
     let gameState = {
+        gameType: 'hokm',
         mode: 4,
         isOnline: false,
         deck: [],
@@ -2495,12 +2795,34 @@
         return hand.sort((a, b) => suitOrder[a.suit] !== suitOrder[b.suit] ? suitOrder[a.suit] - suitOrder[b.suit] : b.rank - a.rank);
     }
 
+    function setTableModeVisuals(isHaft) {
+        ['slot-top', 'slot-bottom', 'slot-left', 'slot-right'].forEach(id => {
+            document.getElementById(id).style.display = isHaft ? 'none' : 'block';
+        });
+        document.getElementById('haft-floor-grid').style.display = isHaft ? 'flex' : 'none';
+        document.getElementById('haft-action-bar').classList.add('hidden');
+        document.getElementById('crown-top').textContent = '';
+        document.getElementById('crown-bottom').textContent = '';
+        document.getElementById('crown-left').textContent = '';
+        document.getElementById('crown-right').textContent = '';
+    }
+
     function startHokmGame(mode, isOnline = false) {
         syncUserPresence(true);
         updateProfileTopBadge();
+        if (!isOnline) detachRoomListener();
+
+        gameState.gameType = 'hokm';
         gameState.mode = mode;
         gameState.isOnline = isOnline;
         gameState.matchScore = { teamA: 0, teamB: 0 };
+
+        setTableModeVisuals(false);
+        document.getElementById('hud-left-label').textContent = 'حریف';
+        document.getElementById('hud-right-label').textContent = 'شما';
+        document.getElementById('hud-center-opp').textContent = 'حریف';
+        document.getElementById('hud-center-you').textContent = 'شما';
+        document.getElementById('hud-mode-badge-title').textContent = 'حکم:';
 
         if (mode === 4) {
             document.getElementById('wrap-left').style.visibility = 'visible';
@@ -2520,25 +2842,33 @@
         syncUserPresence(false);
         if (activeRoomRef) {
             activeRoomRef.child(`forfeitedBy/${sessionUid}`).set(true).catch(() => {});
+            detachRoomListener();
             activeRoomRef = null;
         }
         playSfx('roundLose');
         gameState.isBusy = true;
         gameState.isDiscarding2 = false;
+        haftState.isBusy = true;
         document.getElementById('discard-confirm-bar').classList.add('hidden');
+        document.getElementById('haft-action-bar').classList.add('hidden');
         document.getElementById('hokm-select-modal').classList.add('hidden');
         document.getElementById('stock-draw-modal').classList.add('hidden');
         document.getElementById('removed-twos-modal').classList.add('hidden');
 
-        gameState.matchScore.teamB = 7;
-        updateHUD();
+        if (gameState.gameType === 'haft') {
+            haftState.scores.top = 62;
+            updateHaftHUD();
+        } else {
+            gameState.matchScore.teamB = 7;
+            updateHUD();
+        }
 
         const titleEl = document.getElementById('result-title');
         const descEl = document.getElementById('result-desc');
         const btnEl = document.getElementById('result-next-btn');
 
         titleEl.textContent = 'بازی واگذار شد! 🏳️';
-        descEl.textContent = 'شما با زدن دکمه خروج از اتاق، بازی را به حریف واگذار کردید.\nنتیجه: حریف ۷ - ۰ شما';
+        descEl.textContent = 'شما با زدن دکمه خروج از اتاق، بازی را به حریف واگذار کردید.';
         btnEl.textContent = 'بازگشت به منوی اصلی';
         btnEl.onclick = () => {
             playSfx('back');
@@ -2752,6 +3082,7 @@
     async function finalizeHokmAndContinue(suit) {
         gameState.hokm = suit;
         updateHUD();
+        pushOnlineRoomSync(`حکم «${SUIT_META[suit].name}» انتخاب شد`);
 
         if (gameState.mode === 4) {
             setStatus(`حکم «${SUIT_META[suit].name}» شد • مرحله دوم پخش: ۴ کارت...`);
@@ -2913,13 +3244,17 @@
         if (gameState.turn === 'bottom') {
             gameState.isBusy = false;
             renderPlayerHand(true);
-            setStatus(gameState.leadSuit
+            const st = gameState.leadSuit
                 ? `نوبت شماست • خال شروع: ${SUIT_META[gameState.leadSuit].name}`
-                : 'نوبت شماست • دست را شروع کنید');
+                : 'نوبت شماست • دست را شروع کنید';
+            setStatus(st);
+            pushOnlineRoomSync(st);
         } else {
             gameState.isBusy = true;
             renderPlayerHand(false);
-            setStatus(`نوبت ${getPlayerLabel(gameState.turn)}...`);
+            const st = `نوبت ${getPlayerLabel(gameState.turn)}...`;
+            setStatus(st);
+            pushOnlineRoomSync(st);
             setTimeout(() => {
                 const chosen = chooseAICard(gameState.turn);
                 playCard(gameState.turn, chosen);
@@ -2958,6 +3293,7 @@
             processTurn();
         } else {
             gameState.isBusy = true;
+            pushOnlineRoomSync('بررسی برنده دست...');
             setTimeout(evaluateTrickWinner, 760);
         }
     }
@@ -2986,11 +3322,13 @@
             playSfx('back');
         }
 
-        setStatus(`برنده این دست: ${getPlayerLabel(winner)}`);
+        const winStatus = `برنده این دست: ${getPlayerLabel(winner)}`;
+        setStatus(winStatus);
         updateHUD();
         clearTableSlots();
         gameState.trick = [];
         gameState.leadSuit = null;
+        pushOnlineRoomSync(winStatus);
 
         if (gameState.tricksWon.teamA >= 7 || gameState.tricksWon.teamB >= 7) {
             finishRound();
@@ -3077,6 +3415,7 @@
         }
 
         updateHUD();
+        pushOnlineRoomSync('پایان راند');
 
         const matchOver = gameState.matchScore.teamA >= 7 || gameState.matchScore.teamB >= 7;
         const titleEl = document.getElementById('result-title');
@@ -3190,6 +3529,508 @@
         if (p === 'top') return gameState.mode === 4 ? 'هم‌تیمی (روبه‌رو)' : 'حریف';
         if (p === 'right') return 'حریف راست';
         return 'حریف چپ';
+    }
+
+    /* ==================== 8. HAFT-CHAR (7 & 4 / PASOR 11) ENGINE ==================== */
+    const HAFT_TARGET_SCORE = 62;
+    let haftState = {
+        isOnline: false,
+        deck: [],
+        hands: { bottom: [], top: [] },
+        floor: [],
+        captured: { bottom: [], top: [] },
+        surCount: { bottom: 0, top: 0 },
+        scores: { bottom: 0, top: 0 },
+        lastCapturer: null,
+        turn: 'bottom',
+        isBusy: true,
+        selectedHandCardId: null,
+        selectedFloorIds: new Set()
+    };
+
+    function getHaftNumericValue(card) {
+        if (card.rank === 14) return 1;
+        if (card.rank >= 2 && card.rank <= 10) return card.rank;
+        return null; // J(11), Q(12), K(13)
+    }
+
+    function isValidHaftCapture(handCard, floorCardsSelected) {
+        if (!handCard || !floorCardsSelected || floorCardsSelected.length === 0) return false;
+        if (floorCardsSelected.length > 3) return false;
+
+        // سرباز (J = rank 11) همه کارت‌های روی زمین را یکجا برمی‌دارد
+        if (handCard.rank === 11) {
+            return floorCardsSelected.length === haftState.floor.length;
+        }
+
+        // بی‌بی (Q = rank 12) و شاه (K = rank 13) فقط هم‌ارزش خود را برمی‌دارند
+        if (handCard.rank === 12 || handCard.rank === 13) {
+            return floorCardsSelected.every(fc => fc.rank === handCard.rank);
+        }
+
+        // کارت‌های ۱ تا ۱۰: مجموع اعداد روی زمین باید دقیقاً ۱۱ شود
+        const handVal = getHaftNumericValue(handCard);
+        if (!handVal) return false;
+        const floorSum = floorCardsSelected.reduce((acc, fc) => {
+            const v = getHaftNumericValue(fc);
+            return v ? acc + v : NaN;
+        }, 0);
+        return !isNaN(floorSum) && (handVal + floorSum === 11);
+    }
+
+    function findBestHaftCaptureForHandCard(handCard, floorCards) {
+        if (!floorCards || floorCards.length === 0) return null;
+
+        if (handCard.rank === 11) {
+            return [...floorCards];
+        }
+
+        if (handCard.rank === 12 || handCard.rank === 13) {
+            const matches = floorCards.filter(fc => fc.rank === handCard.rank && getHaftNumericValue(fc) === null).slice(0, 3);
+            return matches.length > 0 ? matches : null;
+        }
+
+        const handVal = getHaftNumericValue(handCard);
+        if (!handVal || handVal >= 11) return null;
+        const needed = 11 - handVal;
+
+        const numericFloor = floorCards
+            .map(fc => ({ card: fc, val: getHaftNumericValue(fc) }))
+            .filter(item => item.val !== null && item.val <= needed);
+
+        const maxLen = Math.min(3, numericFloor.length);
+        let foundCombo = null;
+
+        function backtrack(startIdx, currentSum, chosen) {
+            if (foundCombo) return;
+            if (currentSum === needed && chosen.length >= 1 && chosen.length <= 3) {
+                foundCombo = [...chosen];
+                return;
+            }
+            if (chosen.length >= maxLen || currentSum > needed) return;
+
+            for (let i = startIdx; i < numericFloor.length; i++) {
+                chosen.push(numericFloor[i].card);
+                backtrack(i + 1, currentSum + numericFloor[i].val, chosen);
+                chosen.pop();
+            }
+        }
+
+        backtrack(0, 0, []);
+        return foundCombo;
+    }
+
+    function startHaftCharGame(isOnline = false) {
+        syncUserPresence(true);
+        updateProfileTopBadge();
+        if (!isOnline) detachRoomListener();
+
+        gameState.gameType = 'haft';
+        gameState.mode = 2;
+        gameState.isOnline = isOnline;
+        haftState.isOnline = isOnline;
+        haftState.scores = { bottom: 0, top: 0 };
+
+        setTableModeVisuals(true);
+        document.getElementById('wrap-left').style.visibility = 'hidden';
+        document.getElementById('wrap-right').style.visibility = 'hidden';
+        document.getElementById('name-top').textContent = 'حریف';
+
+        document.getElementById('hud-left-label').textContent = 'سور حریف';
+        document.getElementById('hud-right-label').textContent = 'سور شما';
+        document.getElementById('hud-center-opp').textContent = 'حریف';
+        document.getElementById('hud-center-you').textContent = 'شما';
+        document.getElementById('hud-mode-badge-title').textContent = 'هفت و چهار:';
+
+        navigateTo('game-screen');
+        startHaftNewRound();
+    }
+
+    async function startHaftNewRound() {
+        haftState.deck = createShuffled52Deck();
+        haftState.hands = { bottom: [], top: [] };
+        haftState.floor = [];
+        haftState.captured = { bottom: [], top: [] };
+        haftState.surCount = { bottom: 0, top: 0 };
+        haftState.lastCapturer = null;
+        haftState.turn = 'bottom';
+        haftState.isBusy = true;
+        haftState.selectedHandCardId = null;
+        haftState.selectedFloorIds.clear();
+
+        // ۴ کارت رو به روی زمین (اگر سرباز افتاد، در دسته برگردد و کارت دیگری جایگزین شود)
+        while (haftState.floor.length < 4 && haftState.deck.length > 0) {
+            const candidate = haftState.deck.shift();
+            if (candidate.rank === 11) {
+                haftState.deck.push(candidate);
+            } else {
+                haftState.floor.push(candidate);
+            }
+        }
+
+        await dealHaftFourCardsEach();
+        renderHaftFloor();
+        updateHaftHUD();
+        pushOnlineRoomSync('شروع دست جدید هفت و چهار');
+        runHaftTurn();
+    }
+
+    async function dealHaftFourCardsEach() {
+        const centerPos = getElementCenter(document.querySelector('.trick-zone'));
+        for (let i = 0; i < 4; i++) {
+            for (const p of ['bottom', 'top']) {
+                if (haftState.deck.length === 0) break;
+                const card = haftState.deck.shift();
+                haftState.hands[p].push(card);
+                playSfx('cardDeal');
+                const targetEl = p === 'bottom' ? document.getElementById('player-hand') : document.getElementById('tag-top');
+                await flyCardAnimation(centerPos, getElementCenter(targetEl), card, p !== 'bottom', 85);
+            }
+        }
+        sortHand(haftState.hands.bottom);
+    }
+
+    function updateHaftHUD() {
+        const hWrap = document.getElementById('hud-hokm-svg-wrap');
+        hWrap.innerHTML = `${createSuitBadgeSVG('clubs', 17)}<span style="color:#fbcfe8;">هدف ۶۲ • باقیمانده: ${haftState.deck.length}</span>`;
+
+        document.getElementById('hud-opp-tricks').textContent = haftState.surCount.top;
+        document.getElementById('hud-you-tricks').textContent = haftState.surCount.bottom;
+        document.getElementById('hud-opp-match').textContent = haftState.scores.top;
+        document.getElementById('hud-you-match').textContent = haftState.scores.bottom;
+    }
+
+    function renderHaftFloor() {
+        const grid = document.getElementById('haft-floor-grid');
+        grid.innerHTML = '';
+
+        const selectedHandCard = haftState.hands.bottom.find(c => c.id === haftState.selectedHandCardId) || null;
+        const suggestedFloorIds = new Set();
+
+        if (selectedHandCard && haftState.turn === 'bottom' && !haftState.isBusy) {
+            const combo = findBestHaftCaptureForHandCard(selectedHandCard, haftState.floor);
+            if (combo) combo.forEach(c => suggestedFloorIds.add(c.id));
+        }
+
+        haftState.floor.forEach(fc => {
+            const div = document.createElement('div');
+            div.className = 'floor-mini-card';
+            div.innerHTML = createCardSVG(fc);
+
+            if (haftState.selectedFloorIds.has(fc.id)) {
+                div.classList.add('selected-match');
+            } else if (suggestedFloorIds.has(fc.id)) {
+                div.classList.add('selectable-match');
+            }
+
+            div.onclick = () => {
+                if (haftState.isBusy || haftState.turn !== 'bottom') return;
+                playSfx('menuClick');
+                if (haftState.selectedFloorIds.has(fc.id)) {
+                    haftState.selectedFloorIds.delete(fc.id);
+                } else {
+                    if (haftState.selectedFloorIds.size >= 3) return;
+                    haftState.selectedFloorIds.add(fc.id);
+                }
+                renderHaftFloor();
+                updateHaftActionBar();
+            };
+
+            grid.appendChild(div);
+        });
+    }
+
+    function renderHaftPlayerHand(interactive) {
+        const container = document.getElementById('player-hand');
+        container.innerHTML = '';
+
+        haftState.hands.bottom.forEach(card => {
+            const el = document.createElement('div');
+            el.className = 'playing-card';
+            el.innerHTML = createCardSVG(card);
+
+            if (interactive) {
+                el.classList.add('playable');
+                if (card.id === haftState.selectedHandCardId) {
+                    el.classList.add('haft-selected');
+                }
+                el.onclick = () => {
+                    if (haftState.isBusy || haftState.turn !== 'bottom') return;
+                    playSfx('menuClick');
+                    if (haftState.selectedHandCardId === card.id) {
+                        haftState.selectedHandCardId = null;
+                        haftState.selectedFloorIds.clear();
+                    } else {
+                        haftState.selectedHandCardId = card.id;
+                        haftState.selectedFloorIds.clear();
+                        const autoCombo = findBestHaftCaptureForHandCard(card, haftState.floor);
+                        if (autoCombo) {
+                            autoCombo.forEach(fc => haftState.selectedFloorIds.add(fc.id));
+                        }
+                    }
+                    renderHaftPlayerHand(true);
+                    renderHaftFloor();
+                    updateHaftActionBar();
+                };
+            } else {
+                el.classList.add('disabled-card');
+            }
+
+            container.appendChild(el);
+        });
+    }
+
+    function updateHaftActionBar() {
+        const bar = document.getElementById('haft-action-bar');
+        const btnCap = document.getElementById('haft-confirm-capture-btn');
+        const btnDrop = document.getElementById('haft-drop-btn');
+
+        if (haftState.turn !== 'bottom' || haftState.isBusy || !haftState.selectedHandCardId) {
+            bar.classList.add('hidden');
+            return;
+        }
+
+        const handCard = haftState.hands.bottom.find(c => c.id === haftState.selectedHandCardId);
+        const selectedFloor = haftState.floor.filter(fc => haftState.selectedFloorIds.has(fc.id));
+        const canCapture = isValidHaftCapture(handCard, selectedFloor);
+
+        bar.classList.remove('hidden');
+        btnCap.disabled = !canCapture;
+        btnCap.style.opacity = canCapture ? '1' : '0.42';
+        btnDrop.style.display = selectedFloor.length === 0 ? 'inline-flex' : 'none';
+    }
+
+    async function haftConfirmCapture() {
+        const handCard = haftState.hands.bottom.find(c => c.id === haftState.selectedHandCardId);
+        const selectedFloor = haftState.floor.filter(fc => haftState.selectedFloorIds.has(fc.id));
+        if (!handCard || !isValidHaftCapture(handCard, selectedFloor)) return;
+
+        haftState.isBusy = true;
+        document.getElementById('haft-action-bar').classList.add('hidden');
+        await applyHaftCapture('bottom', handCard, selectedFloor);
+        await advanceHaftTurnOrDeal();
+    }
+
+    async function haftDropSelectedCard() {
+        const handCard = haftState.hands.bottom.find(c => c.id === haftState.selectedHandCardId);
+        if (!handCard) return;
+
+        haftState.isBusy = true;
+        document.getElementById('haft-action-bar').classList.add('hidden');
+        await applyHaftDrop('bottom', handCard);
+        await advanceHaftTurnOrDeal();
+    }
+
+    async function applyHaftCapture(player, handCard, floorCards) {
+        haftState.hands[player] = haftState.hands[player].filter(c => c.id !== handCard.id);
+        const capturedIds = new Set(floorCards.map(c => c.id));
+        haftState.floor = haftState.floor.filter(c => !capturedIds.has(c.id));
+
+        haftState.captured[player].push(handCard, ...floorCards);
+        haftState.lastCapturer = player;
+
+        playSfx('trickWin');
+        const centerPos = getElementCenter(document.getElementById('haft-floor-grid'));
+        const targetEl = player === 'bottom' ? document.getElementById('player-hand') : document.getElementById('tag-top');
+        await flyCardAnimation(centerPos, getElementCenter(targetEl), handCard, false, 180);
+
+        // سور: خالی شدن کامل زمین بدون انداختن سرباز
+        if (haftState.floor.length === 0 && handCard.rank !== 11) {
+            haftState.surCount[player]++;
+            playSfx('hokmSelect');
+            setStatus(`${getPlayerLabel(player)} سور زد! (+۵ امتیاز سور) 🌟`);
+            await sleep(750);
+        } else {
+            setStatus(`${getPlayerLabel(player)} کارت‌ها را برداشت!`);
+        }
+
+        haftState.selectedHandCardId = null;
+        haftState.selectedFloorIds.clear();
+        renderHaftFloor();
+        renderHaftPlayerHand(false);
+        updateHaftHUD();
+    }
+
+    async function applyHaftDrop(player, handCard) {
+        haftState.hands[player] = haftState.hands[player].filter(c => c.id !== handCard.id);
+        haftState.floor.push(handCard);
+
+        playSfx('cardPlay');
+        const fromEl = player === 'bottom' ? document.getElementById('player-hand') : document.getElementById('tag-top');
+        const toPos = getElementCenter(document.getElementById('haft-floor-grid'));
+        await flyCardAnimation(getElementCenter(fromEl), toPos, handCard, false, 180);
+
+        setStatus(`${getPlayerLabel(player)} یک کارت روی زمین گذاشت.`);
+        haftState.selectedHandCardId = null;
+        haftState.selectedFloorIds.clear();
+        renderHaftFloor();
+        renderHaftPlayerHand(false);
+        updateHaftHUD();
+    }
+
+    function chooseHaftAICard() {
+        const aiHand = haftState.hands.top;
+        for (const c of aiHand) {
+            const combo = findBestHaftCaptureForHandCard(c, haftState.floor);
+            if (combo) {
+                return { type: 'capture', card: c, floorCards: combo };
+            }
+        }
+        const sorted = [...aiHand].sort((a, b) => (getHaftNumericValue(a) || 99) - (getHaftNumericValue(b) || 99));
+        return { type: 'drop', card: sorted[0], floorCards: [] };
+    }
+
+    async function advanceHaftTurnOrDeal() {
+        if (haftState.hands.bottom.length === 0 && haftState.hands.top.length === 0) {
+            if (haftState.deck.length > 0) {
+                setStatus('پخش مجدد ۴ کارت برای هر بازیکن...');
+                await dealHaftFourCardsEach();
+                updateHaftHUD();
+            } else {
+                // آخرین برداشت: هر کس آخرین بار کارت برداشته، کارت‌های باقی‌مانده روی زمین را برمی‌دارد
+                if (haftState.floor.length > 0 && haftState.lastCapturer) {
+                    haftState.captured[haftState.lastCapturer].push(...haftState.floor);
+                    haftState.floor = [];
+                    renderHaftFloor();
+                    setStatus(`آخرین برداشت توسط ${getPlayerLabel(haftState.lastCapturer)}!`);
+                    await sleep(650);
+                }
+                finishHaftRound();
+                return;
+            }
+        }
+
+        haftState.turn = haftState.turn === 'bottom' ? 'top' : 'bottom';
+        pushOnlineRoomSync('چرخش نوبت هفت و چهار');
+        runHaftTurn();
+    }
+
+    function runHaftTurn() {
+        highlightActivePlayer(haftState.turn);
+        if (haftState.turn === 'bottom') {
+            haftState.isBusy = false;
+            renderHaftPlayerHand(true);
+            renderHaftFloor();
+            updateHaftActionBar();
+            const st = 'نوبت شماست • کارتی را برای جمع ۱۱، سرباز یا هم‌ارزش انتخاب کنید';
+            setStatus(st);
+            pushOnlineRoomSync(st);
+        } else {
+            haftState.isBusy = true;
+            document.getElementById('haft-action-bar').classList.add('hidden');
+            renderHaftPlayerHand(false);
+            renderHaftFloor();
+            const st = 'نوبت حریف...';
+            setStatus(st);
+            pushOnlineRoomSync(st);
+
+            setTimeout(async () => {
+                const move = chooseHaftAICard();
+                if (move.type === 'capture') {
+                    await applyHaftCapture('top', move.card, move.floorCards);
+                } else {
+                    await applyHaftDrop('top', move.card);
+                }
+                await advanceHaftTurnOrDeal();
+            }, 550);
+        }
+    }
+
+    function calculateHaftHandPoints(player) {
+        const opp = player === 'bottom' ? 'top' : 'bottom';
+        const myCards = haftState.captured[player];
+        const oppCards = haftState.captured[opp];
+
+        let pts = 0;
+        const details = [];
+
+        // بیشتر بودن تعداد کارت: ۷ امتیاز
+        if (myCards.length > oppCards.length) {
+            pts += 7;
+            details.push(`بیشتر بودن کارت (${myCards.length} به ${oppCards.length}): +۷`);
+        }
+
+        // خاج (گشنیز): ۷ خاج = ۳ امتیاز، ۲ خاج = ۲ امتیاز
+        const has7Clubs = myCards.some(c => c.suit === 'clubs' && c.rank === 7);
+        const has2Clubs = myCards.some(c => c.suit === 'clubs' && c.rank === 2);
+        if (has7Clubs) {
+            pts += 3;
+            details.push('۷ گشنیز (خاج): +۳');
+        }
+        if (has2Clubs) {
+            pts += 2;
+            details.push('۲ گشنیز (خاج): +۲');
+        }
+
+        // ۱۰ خشت: ۳ امتیاز
+        if (myCards.some(c => c.suit === 'diamonds' && c.rank === 10)) {
+            pts += 3;
+            details.push('۱۰ خشت: +۳');
+        }
+
+        // هر آس و هر سرباز: ۱ امتیاز
+        const acesAndJacks = myCards.filter(c => c.rank === 14 || c.rank === 11).length;
+        if (acesAndJacks > 0) {
+            pts += acesAndJacks;
+            details.push(`آس و سرباز (${acesAndJacks} کارت): +${acesAndJacks}`);
+        }
+
+        // هر سور: ۵ امتیاز
+        if (haftState.surCount[player] > 0) {
+            const surPts = haftState.surCount[player] * 5;
+            pts += surPts;
+            details.push(`سور (${haftState.surCount[player]} بار): +${surPts}`);
+        }
+
+        return { pts, details };
+    }
+
+    function finishHaftRound() {
+        const youCalc = calculateHaftHandPoints('bottom');
+        const oppCalc = calculateHaftHandPoints('top');
+
+        haftState.scores.bottom += youCalc.pts;
+        haftState.scores.top += oppCalc.pts;
+        updateHaftHUD();
+        pushOnlineRoomSync('پایان دست هفت و چهار');
+
+        const gameOver = haftState.scores.bottom >= HAFT_TARGET_SCORE || haftState.scores.top >= HAFT_TARGET_SCORE;
+        if (gameOver) syncUserPresence(false);
+
+        const youWonRound = youCalc.pts >= oppCalc.pts;
+        playSfx(gameOver ? (haftState.scores.bottom >= HAFT_TARGET_SCORE ? 'roundWin' : 'roundLose') : (youWonRound ? 'roundWin' : 'roundLose'));
+
+        const titleEl = document.getElementById('result-title');
+        const descEl = document.getElementById('result-desc');
+        const btnEl = document.getElementById('result-next-btn');
+
+        titleEl.textContent = gameOver
+            ? (haftState.scores.bottom >= HAFT_TARGET_SCORE ? 'پیروزی در بازی هفت و چهار! 🏆' : 'پایان بازی هفت و چهار')
+            : 'شمارش امتیاز پایان دست';
+
+        descEl.textContent =
+            `امتیاز این دست شما: ${youCalc.pts}\n` +
+            (youCalc.details.length ? `• ${youCalc.details.join(' | ')}\n` : '') +
+            `امتیاز این دست حریف: ${oppCalc.pts}\n` +
+            `امتیاز کل (هدف ${HAFT_TARGET_SCORE}): حریف ${haftState.scores.top} - ${haftState.scores.bottom} شما`;
+
+        if (gameOver) {
+            btnEl.textContent = 'شروع بازی جدید';
+            btnEl.onclick = () => {
+                playSfx('startGame');
+                document.getElementById('result-modal').classList.add('hidden');
+                startHaftCharGame(haftState.isOnline);
+            };
+        } else {
+            btnEl.textContent = 'دست بعدی';
+            btnEl.onclick = () => {
+                playSfx('menuClick');
+                document.getElementById('result-modal').classList.add('hidden');
+                startHaftNewRound();
+            };
+        }
+
+        document.getElementById('result-modal').classList.remove('hidden');
     }
 </script>
 </body>
