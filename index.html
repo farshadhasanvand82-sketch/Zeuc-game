@@ -601,7 +601,7 @@
         .middle-row {
             width: 100%;
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
             flex: 1;
             min-height: 0;
@@ -614,17 +614,19 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            width: 72px;
+            width: 64px;
+            flex-shrink: 0;
         }
 
         .trick-zone {
             position: relative;
             flex: 1;
             height: 100%;
-            max-height: 265px;
+            max-height: 280px;
             display: flex;
             justify-content: center;
             align-items: center;
+            perspective: 900px;
         }
 
         .played-slot {
@@ -642,6 +644,7 @@
         .slot-left { left: 2px; top: 50%; transform: translateY(-50%); }
         .slot-right { right: 2px; top: 50%; transform: translateY(-50%); }
 
+        /* 3D Haft Floor Cards: Yellow unselected, Green selected */
         .haft-floor-grid {
             position: relative;
             width: 100%;
@@ -650,41 +653,57 @@
             flex-wrap: wrap;
             justify-content: center;
             align-content: center;
-            gap: 6px;
-            padding: 8px;
+            gap: 8px;
+            padding: 10px;
             z-index: 12;
+            perspective: 800px;
         }
 
         .floor-mini-card {
-            width: 48px;
-            height: 72px;
-            border-radius: 7px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
+            width: 50px;
+            height: 74px;
+            border-radius: 8px;
+            border: 2px solid #facc15;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.72), 0 0 10px rgba(250, 204, 21, 0.45);
+            transform: rotateX(10deg) rotateY(-4deg) translateZ(0);
+            transform-style: preserve-3d;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.2s ease;
             cursor: pointer;
             position: relative;
+            will-change: transform;
         }
 
         .floor-mini-card.selectable-match {
-            border: 2px solid #4ade80;
-            box-shadow: 0 0 12px rgba(74, 222, 128, 0.65);
-            transform: translateY(-3px);
+            border-color: #facc15;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.75), 0 0 12px rgba(250, 204, 21, 0.55);
         }
 
         .floor-mini-card.selected-match {
-            border: 2.5px solid #facc15;
-            box-shadow: 0 0 16px rgba(250, 204, 21, 0.95);
-            transform: translateY(-7px) scale(1.06);
+            border: 2.5px solid #4ade80;
+            background: rgba(74, 222, 128, 0.14);
+            box-shadow: 0 14px 24px rgba(0, 0, 0, 0.82), 0 0 18px rgba(74, 222, 128, 0.9);
+            transform: rotateX(4deg) rotateY(0deg) translateY(-9px) scale(1.08);
         }
 
+        @keyframes floorCardPopIn {
+            0% { transform: scale(0.55) rotateY(35deg) translateY(-18px); opacity: 0.2; }
+            100% { transform: scale(1) rotateX(10deg) rotateY(-4deg) translateY(0); opacity: 1; }
+        }
+
+        .floor-mini-card.newly-landed {
+            animation: floorCardPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Standard Centered 3x3 Dooz Board */
         .ttt-board-grid {
             display: grid;
             grid-template-columns: repeat(3, 84px);
             grid-template-rows: repeat(3, 84px);
             gap: 10px;
+            margin: 0 auto;
             z-index: 14;
             padding: 14px;
-            background: linear-gradient(145deg, rgba(35, 24, 66, 0.85), rgba(16, 11, 30, 0.92));
+            background: linear-gradient(145deg, rgba(35, 24, 66, 0.88), rgba(16, 11, 30, 0.94));
             border: 1.8px solid rgba(244, 114, 182, 0.55);
             border-radius: 24px;
             box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8), inset 0 0 22px rgba(168, 85, 247, 0.16);
@@ -735,6 +754,7 @@
             position: relative;
             z-index: 20;
             flex-shrink: 0;
+            perspective: 750px;
         }
 
         .hand-cards {
@@ -750,9 +770,11 @@
             height: 96px;
             border-radius: 9px;
             background: #ffffff;
-            box-shadow: -3px 4px 12px rgba(0, 0, 0, 0.72);
+            box-shadow: -3px 8px 16px rgba(0, 0, 0, 0.78);
+            transform: rotateX(8deg);
+            transform-style: preserve-3d;
             cursor: pointer;
-            transition: transform 0.16s ease, box-shadow 0.16s ease, border 0.15s ease;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border 0.15s ease;
             flex-shrink: 1;
             min-width: 28px;
             max-width: 66px;
@@ -765,20 +787,20 @@
 
         .hand-cards .playing-card.playable:hover,
         .hand-cards .playing-card.playable:active {
-            transform: translateY(-16px) scale(1.08);
+            transform: rotateX(0deg) translateY(-16px) scale(1.08);
             z-index: 30;
-            box-shadow: 0 10px 24px rgba(244, 114, 182, 0.8);
+            box-shadow: 0 14px 26px rgba(244, 114, 182, 0.8);
         }
 
         .hand-cards .playing-card.haft-selected {
-            transform: translateY(-20px) scale(1.08);
-            border: 2.5px solid #facc15;
-            box-shadow: 0 10px 24px rgba(250, 204, 21, 0.85);
+            transform: rotateX(0deg) translateY(-20px) scale(1.08);
+            border: 2.5px solid #4ade80;
+            box-shadow: 0 14px 26px rgba(74, 222, 128, 0.85);
             z-index: 32;
         }
 
         .hand-cards .playing-card.discard-selected {
-            transform: translateY(-18px) scale(1.06);
+            transform: rotateX(0deg) translateY(-18px) scale(1.06);
             border: 2.5px solid #ef4444;
             box-shadow: 0 0 18px rgba(239, 68, 68, 0.85);
             z-index: 28;
@@ -795,6 +817,7 @@
             pointer-events: none;
             z-index: 35;
             overflow: hidden;
+            perspective: 900px;
         }
 
         .flying-card {
@@ -802,7 +825,8 @@
             width: 64px;
             height: 96px;
             border-radius: 9px;
-            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.82);
+            transform-style: preserve-3d;
             will-change: transform;
         }
 
@@ -1815,6 +1839,7 @@
     let lastShownTwosRoundKey = null;
     let lastHandledOnlineStockKey = null;
     let lastHandledOnlineDiscardKey = null;
+    let lastRenderedHaftMoveTs = 0;
 
     const TURN_TIMEOUT_SECONDS = 20;
     let turnTimerInterval = null;
@@ -2654,6 +2679,7 @@
         lastShownTwosRoundKey = null;
         lastHandledOnlineStockKey = null;
         lastHandledOnlineDiscardKey = null;
+        lastRenderedHaftMoveTs = 0;
         document.getElementById('hud-exit-btn-label').textContent = 'خروج';
         if (mode === 'haft') {
             startHaftCharGame(true);
@@ -2830,6 +2856,7 @@
                 surCount: { [p0]: 0, [p1]: 0 },
                 scores: { [p0]: 0, [p1]: 0 },
                 lastCapturerUid: '',
+                lastMove: null,
                 turnUid: p0,
                 turnDeadline: Date.now() + TURN_TIMEOUT_SECONDS * 1000,
                 holdUntil: 0,
@@ -3001,8 +3028,21 @@
                 haftState.scores.top = (ms.scores && oppUid && ms.scores[oppUid]) || 0;
                 haftState.turn = ms.turnUid === sessionUid ? 'bottom' : 'top';
 
+                let newlyLandedId = null;
+                if (ms.lastMove && ms.lastMove.ts && ms.lastMove.ts !== lastRenderedHaftMoveTs) {
+                    lastRenderedHaftMoveTs = ms.lastMove.ts;
+                    const fromUid = ms.lastMove.uid;
+                    const cardObj = ms.lastMove.card;
+                    if (cardObj && fromUid !== sessionUid) {
+                        newlyLandedId = cardObj.id;
+                        const fromPos = getElementCenter(document.getElementById('tag-top'));
+                        const toPos = getElementCenter(document.getElementById('haft-floor-grid'));
+                        flyCardAnimation(fromPos, toPos, cardObj, false, 240);
+                    }
+                }
+
                 updateHaftHUD();
-                renderHaftFloor();
+                renderHaftFloor(newlyLandedId);
                 const isMyTurn = ms.turnUid === sessionUid;
                 highlightActivePlayer(isMyTurn ? 'bottom' : 'top');
                 setStatus(isMyTurn ? 'نوبت شماست' : `نوبت ${oppName}`);
@@ -3074,7 +3114,6 @@
                     }
                 });
 
-                // نمایش یک‌باره ۲ دولوی حذف‌شده در حکم دو نفره آنلاین
                 if (gameState.mode === 2 && ms.removedTwos && ms.removedTwos.length === 2) {
                     const twosKey = `${roomId}_${ms.roundNum}_twos`;
                     if (lastShownTwosRoundKey !== twosKey && !isSpectatorMode) {
@@ -3097,7 +3136,6 @@
                     }
                 }
 
-                // اگر راند تمام شده باشد، مودال نتیجه راند یا پایان مسابقه را نشان بده
                 if (ms.phase === 'round_over' && ms.roundResult && !isSpectatorMode) {
                     stopTurnTimer();
                     gameState.isBusy = true;
@@ -3164,7 +3202,6 @@
                     return;
                 }
 
-                // مرحله ۱: انتخاب حکم توسط حاکم از ۵ کارت اول
                 if (ms.phase === 'choose_hokm') {
                     stopTurnTimer();
                     renderPlayerHand(false);
@@ -3184,7 +3221,6 @@
                     return;
                 }
 
-                // مرحله ۲ در حکم دو نفره: دور انداختن ۲ کارت از ۵ کارت اول
                 if (gameState.mode === 2 && ms.phase === 'discard_2') {
                     stopTurnTimer();
                     const doneMap = ms.discardDone || {};
@@ -3204,7 +3240,6 @@
                     return;
                 }
 
-                // مرحله ۳ در حکم دو نفره: انتخاب از جفت کارت‌های دسته وسط تا ۱۳ کارت
                 if (gameState.mode === 2 && ms.phase === 'stock_draw') {
                     stopTurnTimer();
                     renderPlayerHand(false);
@@ -3230,7 +3265,6 @@
                     return;
                 }
 
-                // مرحله اصلی بازی کارت‌ها با مکث ۲ ثانیه‌ای وقتی کارت‌های دست کامل روی زمین هستند
                 const holdUntil = ms.trickHoldUntil || 0;
                 const nowTs = Date.now();
                 if (holdUntil > nowTs && (ms.trick || []).length >= needed) {
@@ -3435,6 +3469,9 @@
         const hIdx = myHand.findIndex(c => c.id === handCard.id);
         if (hIdx !== -1) myHand.splice(hIdx, 1);
 
+        const moveTs = Date.now();
+        lastRenderedHaftMoveTs = moveTs;
+
         if (isDrop || !floorCards || floorCards.length === 0) {
             floor.push(handCard);
             playSfx('cardPlay');
@@ -3466,9 +3503,10 @@
             captured,
             surCount,
             lastCapturerUid: ms.lastCapturerUid || '',
+            lastMove: { uid: sessionUid, card: handCard, isDrop: !!isDrop, ts: moveTs },
             turnUid: oppUid,
             turnDeadline: Date.now() + TURN_TIMEOUT_SECONDS * 1000,
-            updatedAt: Date.now()
+            updatedAt: moveTs
         });
     }
 
@@ -3793,7 +3831,7 @@
         }
     }
 
-    /* ==================== 3. HIGH-FPS ANIMATION HELPER ==================== */
+    /* ==================== 3. HIGH-FPS 3D ANIMATION HELPER ==================== */
     function animateRAF(durationMs, onUpdate, easingFn = t => 1 - Math.pow(1 - t, 3)) {
         return new Promise(resolve => {
             const start = performance.now();
@@ -3817,7 +3855,7 @@
         };
     }
 
-    async function flyCardAnimation(fromPos, toPos, cardObj, faceDown = false, duration = 220) {
+    async function flyCardAnimation(fromPos, toPos, cardObj, faceDown = false, duration = 240) {
         const layer = document.getElementById('anim-layer');
         const el = document.createElement('div');
         el.className = 'flying-card';
@@ -3832,10 +3870,13 @@
 
         await animateRAF(duration, (t, rawT) => {
             const curX = startX + dx * t;
-            const curY = startY + dy * t - Math.sin(rawT * Math.PI) * 18;
-            const rot = (rawT - 0.5) * 16;
-            el.style.transform = `translate3d(${curX}px, ${curY}px, 0) rotate(${rot}deg)`;
-        });
+            const curY = startY + dy * t - Math.sin(rawT * Math.PI) * 28;
+            const zLift = Math.sin(rawT * Math.PI) * 55;
+            const rotY = (1 - rawT) * 24;
+            const rotX = 16 - rawT * 10;
+            const scale = 1 + Math.sin(rawT * Math.PI) * 0.14;
+            el.style.transform = `translate3d(${curX}px, ${curY}px, ${zLift}px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`;
+        }, t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
         el.remove();
     }
@@ -4589,7 +4630,7 @@
             : getElementCenter(player === 'bottom' ? document.getElementById('player-hand') : document.getElementById(`tag-${player}`));
 
         const toPos = getElementCenter(slot);
-        await flyCardAnimation(fromPos, toPos, card, false, 220);
+        await flyCardAnimation(fromPos, toPos, card, false, 240);
         playSfx('cardPlay');
         slot.innerHTML = createCardSVG(card);
 
@@ -4748,115 +4789,7 @@
         document.getElementById('result-modal').classList.remove('hidden');
     }
 
-    function renderPlayerHand(interactive) {
-        const container = document.getElementById('player-hand');
-        container.innerHTML = '';
-        const legalIds = interactive ? new Set(getLegalCards('bottom').map(c => c.id)) : new Set();
-
-        gameState.hands.bottom.forEach(card => {
-            const el = document.createElement('div');
-            el.className = 'playing-card';
-            el.innerHTML = createCardSVG(card);
-
-            if (gameState.isDiscarding2) {
-                el.classList.add('playable');
-                if (gameState.selectedDiscardIds.has(card.id)) el.classList.add('discard-selected');
-                el.onclick = () => {
-                    playSfx('menuClick');
-                    if (gameState.selectedDiscardIds.has(card.id)) gameState.selectedDiscardIds.delete(card.id);
-                    else if (gameState.selectedDiscardIds.size < 2) gameState.selectedDiscardIds.add(card.id);
-                    const count = gameState.selectedDiscardIds.size;
-                    document.getElementById('discard-count-label').textContent = `۲ کارت برای دور انداختن انتخاب کنید (${count}/۲)`;
-                    const btn = document.getElementById('confirm-discard-btn');
-                    btn.disabled = count !== 2;
-                    btn.style.opacity = count === 2 ? '1' : '0.45';
-                    renderPlayerHand(false);
-                };
-            } else if (interactive) {
-                if (legalIds.has(card.id)) {
-                    el.classList.add('playable');
-                    el.onclick = () => {
-                        if (!gameState.isBusy && gameState.turn === 'bottom') {
-                            gameState.isBusy = true;
-                            if (gameState.isOnline) submitOnlineHokmCard(card);
-                            else playCard('bottom', card, el.getBoundingClientRect());
-                        }
-                    };
-                } else {
-                    el.classList.add('disabled-card');
-                }
-            }
-            container.appendChild(el);
-        });
-    }
-
-    function clearTableSlots() {
-        ['top', 'bottom', 'left', 'right'].forEach(p => {
-            document.getElementById(`slot-${p}`).innerHTML = '';
-        });
-    }
-
-    function updateHUD() {
-        const hWrap = document.getElementById('hud-hokm-svg-wrap');
-        if (gameState.hokm) {
-            const m = SUIT_META[gameState.hokm];
-            hWrap.innerHTML = `${createSuitBadgeSVG(gameState.hokm, 18)}<span style="color:#fff;">${m.name}</span>`;
-        } else {
-            hWrap.innerHTML = `<span style="color:#facc15;">انتظار حکم</span>`;
-        }
-
-        let youTricks = gameState.tricksWon.teamA;
-        let oppTricks = gameState.tricksWon.teamB;
-        let youMatch = gameState.matchScore.teamA;
-        let oppMatch = gameState.matchScore.teamB;
-
-        if (gameState.isOnline && activeRoomRef) {
-            // در حالت آنلاین، myTeam را بر اساس جایگاه کاربر در playersOrder پیدا می‌کنیم
-            activeRoomRef.child('matchState/playersOrder').get().then(snap => {
-                const ord = snap.val();
-                if (Array.isArray(ord) && ord.length > 0) {
-                    const myTeam = getMyTeamKey(ord);
-                    const oppTeam = myTeam === 'teamA' ? 'teamB' : 'teamA';
-                    document.getElementById('hud-you-tricks').textContent = toFaDigits(gameState.tricksWon[myTeam] || 0);
-                    document.getElementById('hud-opp-tricks').textContent = toFaDigits(gameState.tricksWon[oppTeam] || 0);
-                    document.getElementById('hud-you-match').textContent = toFaDigits(gameState.matchScore[myTeam] || 0);
-                    document.getElementById('hud-opp-match').textContent = toFaDigits(gameState.matchScore[oppTeam] || 0);
-                }
-            }).catch(() => {});
-        }
-
-        document.getElementById('hud-you-tricks').textContent = toFaDigits(youTricks);
-        document.getElementById('hud-opp-tricks').textContent = toFaDigits(oppTricks);
-        document.getElementById('hud-you-match').textContent = toFaDigits(youMatch);
-        document.getElementById('hud-opp-match').textContent = toFaDigits(oppMatch);
-    }
-
-    function updateHakemCrown() {
-        ['top', 'bottom', 'left', 'right'].forEach(p => {
-            document.getElementById(`crown-${p}`).textContent = (p === gameState.hakem) ? '👑 حاکم' : '';
-        });
-    }
-
-    function highlightActivePlayer(player) {
-        ['top', 'bottom', 'left', 'right'].forEach(p => {
-            document.getElementById(`tag-${p}`).classList.toggle('active-turn', p === player);
-        });
-    }
-
-    function setStatus(msg) { document.getElementById('status-banner').textContent = msg; }
-
-    function getPlayerLabel(p) {
-        if (p === 'bottom') return 'شما';
-        if (p === 'top') return gameState.mode === 4 ? 'هم‌تیمی (روبه‌رو)' : 'حریف';
-        if (p === 'left') return 'حریف چپ';
-        return 'حریف راست';
-    }
-
-    function toFaDigits(n) {
-        return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-    }
-
-    /* ==================== 8. HAFT O CHAHAR (7 & 4) ENGINE ==================== */
+    /* ==================== 8. HAFT-O-CHAR ENGINE (J RULES + ACE=1 SUM 10 + 3D + YELLOW/GREEN) ==================== */
     let haftState = {
         isOnline: false,
         deck: [],
@@ -4867,10 +4800,75 @@
         scores: { bottom: 0, top: 0 },
         lastCapturer: null,
         turn: 'bottom',
-        isBusy: false,
-        selectedHandCardId: null,
-        selectedFloorIds: new Set()
+        selectedHandCard: null,
+        selectedFloorIds: new Set(),
+        isBusy: true
     };
+
+    function getHaftCardValue(card) {
+        if (!card) return 0;
+        if (card.rank === 14) return 1; // تک = ۱
+        return card.rank;
+    }
+
+    function isHaftValidCaptureSelection(handCard, floorCards) {
+        if (!handCard || !floorCards || floorCards.length === 0) return false;
+
+        // سرباز (J = rank 11): فقط برگ‌های عددی (2..10) و سرباز (11) روی زمین را می‌برد؛ بی‌بی (12) و شاه (13) را برنمی‌دارد
+        if (handCard.rank === 11) {
+            return floorCards.every(fc => fc.rank <= 11);
+        }
+
+        // تک (A = rank 14): ارزش ۱ دارد و می‌تواند یک ۱۰ یا مجموعه‌ای از کارت‌ها با جمع rank برابر با ۱۰ را بردارد
+        if (handCard.rank === 14) {
+            if (floorCards.some(fc => fc.rank > 10)) return false;
+            const sumRanks = floorCards.reduce((acc, fc) => acc + fc.rank, 0);
+            return sumRanks === 10;
+        }
+
+        // سایر کارت‌ها (2..10, Q=12, K=13): مجموع rank برگ‌های انتخاب‌شده روی زمین برابر با rank کارت دست باشد
+        const targetRank = handCard.rank;
+        if (floorCards.some(fc => fc.rank > targetRank)) return false;
+        const sumRanks = floorCards.reduce((acc, fc) => acc + fc.rank, 0);
+        return sumRanks === targetRank;
+    }
+
+    function findBestHaftCaptureForHandCard(handCard, floorCards) {
+        if (!handCard || !floorCards || floorCards.length === 0) return null;
+
+        if (handCard.rank === 11) {
+            const capturable = floorCards.filter(fc => fc.rank <= 11);
+            return capturable.length > 0 ? capturable : null;
+        }
+
+        const targetSum = handCard.rank === 14 ? 10 : handCard.rank;
+        const candidates = floorCards.filter(fc => fc.rank <= targetSum);
+        if (candidates.length === 0) return null;
+
+        // اولویت با هم‌رقمی مستقیم (برای کارت‌های غیرآس)
+        if (handCard.rank !== 14) {
+            const exactSingle = candidates.find(fc => fc.rank === targetSum);
+            if (exactSingle) return [exactSingle];
+        }
+
+        let foundSubset = null;
+        function backtrack(idx, curSum, chosen) {
+            if (foundSubset) return;
+            if (curSum === targetSum && chosen.length > 0) {
+                foundSubset = [...chosen];
+                return;
+            }
+            if (curSum > targetSum || idx >= candidates.length) return;
+
+            chosen.push(candidates[idx]);
+            backtrack(idx + 1, curSum + candidates[idx].rank, chosen);
+            chosen.pop();
+
+            backtrack(idx + 1, curSum, chosen);
+        }
+        backtrack(0, 0, []);
+        return foundSubset;
+    }
 
     function startHaftCharGame(isOnline = false) {
         isSpectatorMode = false;
@@ -4888,207 +4886,107 @@
         haftState.scores = { bottom: 0, top: 0 };
         haftState.lastCapturer = null;
         haftState.turn = 'bottom';
-        haftState.isBusy = false;
-        haftState.selectedHandCardId = null;
+        haftState.selectedHandCard = null;
         haftState.selectedFloorIds.clear();
+        haftState.isBusy = true;
 
         setTableModeVisuals(false);
-        document.getElementById('wrap-left').style.visibility = 'hidden';
-        document.getElementById('wrap-right').style.visibility = 'hidden';
-        document.getElementById('name-top').textContent = 'حریف';
         ['slot-top', 'slot-bottom', 'slot-left', 'slot-right'].forEach(id => {
             document.getElementById(id).style.display = 'none';
         });
         document.getElementById('haft-floor-grid').style.display = 'flex';
-        document.getElementById('hud-left-label').textContent = 'سور حریف';
-        document.getElementById('hud-right-label').textContent = 'سور شما';
+        document.getElementById('ttt-board-grid').style.display = 'none';
+        document.getElementById('player-hand-wrap').style.display = 'flex';
+        document.getElementById('wrap-left').style.visibility = 'hidden';
+        document.getElementById('wrap-right').style.visibility = 'hidden';
+        document.getElementById('name-top').textContent = 'حریف';
+
+        document.getElementById('hud-left-label').textContent = 'برگ حریف';
+        document.getElementById('hud-right-label').textContent = 'برگ شما';
         document.getElementById('hud-center-opp').textContent = 'حریف';
         document.getElementById('hud-center-you').textContent = 'شما';
         document.getElementById('hud-mode-badge-title').textContent = 'بازی:';
-        document.getElementById('hud-hokm-svg-wrap').innerHTML = `<span style="color:#fbcfe8;">هفت و چهار</span>`;
+        document.getElementById('hud-hokm-svg-wrap').innerHTML = `<span style="color:#facc15;">هفت و چهار (تک=۱، سرباز=عددی+J)</span>`;
 
+        updateHaftHUD();
         navigateTo('game-screen');
         if (!isOnline) {
-            while (haftState.floor.length < 4 && haftState.deck.length > 0) {
-                const c = haftState.deck.shift();
-                if (c.rank === 11) haftState.deck.push(c);
-                else haftState.floor.push(c);
-            }
-            for (let i = 0; i < 4; i++) {
-                haftState.hands.bottom.push(haftState.deck.shift());
-                haftState.hands.top.push(haftState.deck.shift());
-            }
-            sortHand(haftState.hands.bottom);
-            sortHand(haftState.hands.top);
-            updateHaftHUD();
-            renderHaftFloor();
-            processHaftTurn();
+            dealHaftInitialRound();
         } else {
-            haftState.isBusy = true;
+            renderHaftFloor();
             renderHaftPlayerHand(false);
             setStatus('در انتظار حریف');
         }
     }
 
-    function getValidFloorMatchesForCard(card, floorCards) {
-        if (!card || !floorCards || floorCards.length === 0) return [];
-        if (card.rank === 11) return [...floorCards];
-        const sameRank = floorCards.filter(fc => fc.rank === card.rank);
-        if (sameRank.length > 0) return sameRank;
-        const targetSum = card.rank;
-        const valid = [];
-        const n = floorCards.length;
-        for (let mask = 1; mask < (1 << n); mask++) {
-            let sum = 0;
-            const subset = [];
-            for (let i = 0; i < n; i++) {
-                if (mask & (1 << i)) {
-                    sum += floorCards[i].rank;
-                    subset.push(floorCards[i]);
-                }
-            }
-            if (sum === targetSum) valid.push(...subset);
-        }
-        const uniqueMap = new Map();
-        valid.forEach(c => uniqueMap.set(c.id, c));
-        return Array.from(uniqueMap.values());
-    }
+    async function dealHaftInitialRound() {
+        const centerPos = getElementCenter(document.querySelector('.trick-zone'));
+        const floorPos = getElementCenter(document.getElementById('haft-floor-grid'));
 
-    function findBestHaftCaptureForHandCard(card, floorCards) {
-        if (!card || !floorCards || floorCards.length === 0) return null;
-        if (card.rank === 11) return [...floorCards];
-        const sameRank = floorCards.filter(fc => fc.rank === card.rank);
-        if (sameRank.length > 0) return [sameRank[0]];
-        const target = card.rank;
-        const n = floorCards.length;
-        for (let mask = 1; mask < (1 << n); mask++) {
-            let sum = 0;
-            const subset = [];
-            for (let i = 0; i < n; i++) {
-                if (mask & (1 << i)) {
-                    sum += floorCards[i].rank;
-                    subset.push(floorCards[i]);
-                }
-            }
-            if (sum === target) return subset;
-        }
-        return null;
-    }
-
-    function processHaftTurn() {
-        stopTurnTimer();
-        if (haftState.hands.bottom.length === 0 && haftState.hands.top.length === 0) {
-            if (haftState.deck.length >= 8) {
-                for (let i = 0; i < 4; i++) {
-                    haftState.hands.bottom.push(haftState.deck.shift());
-                    haftState.hands.top.push(haftState.deck.shift());
-                }
-                sortHand(haftState.hands.bottom);
-                sortHand(haftState.hands.top);
+        haftState.floor = [];
+        while (haftState.floor.length < 4 && haftState.deck.length > 0) {
+            const c = haftState.deck.shift();
+            if (c.rank === 11) {
+                haftState.deck.push(c);
             } else {
-                finishHaftRound();
-                return;
+                haftState.floor.push(c);
+                playSfx('cardDeal');
+                await flyCardAnimation(centerPos, floorPos, c, false, 150);
+                renderHaftFloor(c.id);
             }
         }
 
-        highlightActivePlayer(haftState.turn);
+        await dealHaftFourCardsEach();
+        haftState.turn = 'bottom';
+        haftState.isBusy = false;
+        processHaftTurn();
+    }
+
+    async function dealHaftFourCardsEach() {
+        const centerPos = getElementCenter(document.querySelector('.trick-zone'));
+        for (let i = 0; i < 4; i++) {
+            for (const p of ['bottom', 'top']) {
+                const c = haftState.deck.shift();
+                if (!c) break;
+                haftState.hands[p].push(c);
+                playSfx('cardDeal');
+                const targetEl = p === 'bottom' ? document.getElementById('player-hand') : document.getElementById('tag-top');
+                await flyCardAnimation(centerPos, getElementCenter(targetEl), c, p !== 'bottom', 95);
+            }
+        }
+        sortHand(haftState.hands.bottom);
+        sortHand(haftState.hands.top);
         updateHaftHUD();
-        renderHaftFloor();
-
-        if (haftState.turn === 'bottom') {
-            haftState.isBusy = false;
-            renderHaftPlayerHand(true);
-            updateHaftActionBar();
-            setStatus('نوبت شماست');
-
-            startTurnTimer(() => {
-                if (haftState.isBusy || haftState.turn !== 'bottom') return;
-                haftState.isBusy = true;
-                document.getElementById('haft-action-bar').classList.add('hidden');
-                const autoCard = haftState.hands.bottom[0];
-                if (autoCard) {
-                    const combo = findBestHaftCaptureForHandCard(autoCard, haftState.floor);
-                    executeHaftMove('bottom', autoCard, combo || [], !combo);
-                }
-            });
-        } else {
-            haftState.isBusy = true;
-            document.getElementById('haft-action-bar').classList.add('hidden');
-            renderHaftPlayerHand(false);
-            setStatus('نوبت حریف');
-            setTimeout(() => {
-                let bestCard = null;
-                let bestCombo = null;
-                for (const c of haftState.hands.top) {
-                    const combo = findBestHaftCaptureForHandCard(c, haftState.floor);
-                    if (combo && combo.length > 0) {
-                        bestCard = c;
-                        bestCombo = combo;
-                        break;
-                    }
-                }
-                if (bestCard && bestCombo) {
-                    executeHaftMove('top', bestCard, bestCombo, false);
-                } else {
-                    const dropCard = [...haftState.hands.top].sort((a, b) => a.rank - b.rank)[0];
-                    executeHaftMove('top', dropCard, [], true);
-                }
-            }, 520);
-        }
     }
 
-    function renderHaftPlayerHand(interactive) {
-        const container = document.getElementById('player-hand');
-        container.innerHTML = '';
-
-        haftState.hands.bottom.forEach(card => {
-            const el = document.createElement('div');
-            el.className = 'playing-card';
-            el.innerHTML = createCardSVG(card);
-
-            if (interactive) {
-                el.classList.add('playable');
-                if (haftState.selectedHandCardId === card.id) el.classList.add('haft-selected');
-                el.onclick = () => {
-                    playSfx('menuClick');
-                    if (haftState.selectedHandCardId === card.id) {
-                        haftState.selectedHandCardId = null;
-                        haftState.selectedFloorIds.clear();
-                    } else {
-                        haftState.selectedHandCardId = card.id;
-                        haftState.selectedFloorIds.clear();
-                        const autoCombo = findBestHaftCaptureForHandCard(card, haftState.floor);
-                        if (autoCombo) autoCombo.forEach(fc => haftState.selectedFloorIds.add(fc.id));
-                    }
-                    renderHaftPlayerHand(true);
-                    renderHaftFloor();
-                    updateHaftActionBar();
-                };
-            } else {
-                el.classList.add('disabled-card');
-            }
-            container.appendChild(el);
-        });
+    function updateHaftHUD() {
+        document.getElementById('hud-opp-tricks').textContent = haftState.captured.top.length;
+        document.getElementById('hud-you-tricks').textContent = haftState.captured.bottom.length;
+        document.getElementById('hud-opp-match').textContent = haftState.scores.top;
+        document.getElementById('hud-you-match').textContent = haftState.scores.bottom;
     }
 
-    function renderHaftFloor() {
+    function renderHaftFloor(newlyLandedCardId = null) {
         const grid = document.getElementById('haft-floor-grid');
         grid.innerHTML = '';
-        const selectedHandCard = haftState.hands.bottom.find(c => c.id === haftState.selectedHandCardId);
-        const validIds = selectedHandCard
-            ? new Set(getValidFloorMatchesForCard(selectedHandCard, haftState.floor).map(c => c.id))
-            : new Set();
 
+        const handCard = haftState.selectedHandCard;
         haftState.floor.forEach(fc => {
             const el = document.createElement('div');
             el.className = 'floor-mini-card';
-            el.innerHTML = createCardSVG(fc);
-            if (validIds.has(fc.id)) el.classList.add('selectable-match');
-            if (haftState.selectedFloorIds.has(fc.id)) el.classList.add('selected-match');
+            if (newlyLandedCardId && fc.id === newlyLandedCardId) {
+                el.classList.add('newly-landed');
+            }
+            const isSelected = haftState.selectedFloorIds.has(fc.id);
+            if (isSelected) {
+                el.classList.add('selected-match');
+            } else if (handCard) {
+                el.classList.add('selectable-match');
+            }
 
+            el.innerHTML = createCardSVG(fc);
             el.onclick = () => {
-                if (haftState.isBusy || haftState.turn !== 'bottom' || !selectedHandCard) return;
-                if (!validIds.has(fc.id)) return;
+                if (haftState.isBusy || haftState.turn !== 'bottom' || !haftState.selectedHandCard) return;
                 playSfx('menuClick');
                 if (haftState.selectedFloorIds.has(fc.id)) haftState.selectedFloorIds.delete(fc.id);
                 else haftState.selectedFloorIds.add(fc.id);
@@ -5101,123 +4999,284 @@
 
     function updateHaftActionBar() {
         const bar = document.getElementById('haft-action-bar');
-        const btnCap = document.getElementById('haft-confirm-capture-btn');
-        const selectedHandCard = haftState.hands.bottom.find(c => c.id === haftState.selectedHandCardId);
-        if (!selectedHandCard || haftState.isBusy || haftState.turn !== 'bottom') {
+        const capBtn = document.getElementById('haft-confirm-capture-btn');
+        const dropBtn = document.getElementById('haft-drop-btn');
+
+        if (!haftState.selectedHandCard || haftState.turn !== 'bottom' || haftState.isBusy) {
             bar.classList.add('hidden');
             return;
         }
+
         bar.classList.remove('hidden');
-        const chosenFloor = haftState.floor.filter(fc => haftState.selectedFloorIds.has(fc.id));
-        const isValidCapture = chosenFloor.length > 0 && (
-            selectedHandCard.rank === 11 ||
-            chosenFloor.every(c => c.rank === selectedHandCard.rank) ||
-            chosenFloor.reduce((s, c) => s + c.rank, 0) === selectedHandCard.rank
-        );
-        btnCap.disabled = !isValidCapture;
-        btnCap.style.opacity = isValidCapture ? '1' : '0.42';
+        const chosenFloorCards = haftState.floor.filter(fc => haftState.selectedFloorIds.has(fc.id));
+        const validCapture = isHaftValidCaptureSelection(haftState.selectedHandCard, chosenFloorCards);
+
+        capBtn.disabled = !validCapture;
+        capBtn.style.opacity = validCapture ? '1' : '0.42';
+        dropBtn.style.display = chosenFloorCards.length === 0 ? 'inline-flex' : 'none';
     }
 
-    function haftConfirmCapture() {
-        const handCard = haftState.hands.bottom.find(c => c.id === haftState.selectedHandCardId);
-        if (!handCard) return;
-        const floorCards = haftState.floor.filter(fc => haftState.selectedFloorIds.has(fc.id));
-        haftState.selectedHandCardId = null;
-        haftState.selectedFloorIds.clear();
-        document.getElementById('haft-action-bar').classList.add('hidden');
-        if (haftState.isOnline) submitOnlineHaftMove(handCard, floorCards, false);
-        else executeHaftMove('bottom', handCard, floorCards, false);
+    function renderHaftPlayerHand(enablePlay) {
+        const handEl = document.getElementById('player-hand');
+        handEl.innerHTML = '';
+
+        haftState.hands.bottom.forEach(card => {
+            const div = document.createElement('div');
+            div.className = 'playing-card';
+            const isSelected = haftState.selectedHandCard && haftState.selectedHandCard.id === card.id;
+            if (isSelected) div.classList.add('haft-selected');
+            else if (enablePlay) div.classList.add('playable');
+            else div.classList.add('disabled-card');
+
+            div.innerHTML = createCardSVG(card);
+            if (enablePlay) {
+                div.onclick = () => {
+                    playSfx('menuClick');
+                    if (haftState.selectedHandCard && haftState.selectedHandCard.id === card.id) {
+                        haftState.selectedHandCard = null;
+                        haftState.selectedFloorIds.clear();
+                    } else {
+                        haftState.selectedHandCard = card;
+                        haftState.selectedFloorIds.clear();
+                        const autoCombo = findBestHaftCaptureForHandCard(card, haftState.floor);
+                        if (autoCombo) {
+                            autoCombo.forEach(fc => haftState.selectedFloorIds.add(fc.id));
+                        }
+                    }
+                    renderHaftPlayerHand(true);
+                    renderHaftFloor();
+                    updateHaftActionBar();
+                };
+            }
+            handEl.appendChild(div);
+        });
     }
 
-    function haftDropSelectedCard() {
-        const handCard = haftState.hands.bottom.find(c => c.id === haftState.selectedHandCardId);
-        if (!handCard) return;
-        haftState.selectedHandCardId = null;
-        haftState.selectedFloorIds.clear();
-        document.getElementById('haft-action-bar').classList.add('hidden');
-        if (haftState.isOnline) submitOnlineHaftMove(handCard, [], true);
-        else executeHaftMove('bottom', handCard, [], true);
-    }
-
-    async function executeHaftMove(player, handCard, floorCards, isDrop) {
+    async function haftDropSelectedCard() {
+        const card = haftState.selectedHandCard;
+        if (!card || haftState.isBusy) return;
         stopTurnTimer();
         haftState.isBusy = true;
-        const idx = haftState.hands[player].findIndex(c => c.id === handCard.id);
-        if (idx !== -1) haftState.hands[player].splice(idx, 1);
+        document.getElementById('haft-action-bar').classList.add('hidden');
 
-        const fromPos = getElementCenter(player === 'bottom' ? document.getElementById('player-hand') : document.getElementById('tag-top'));
+        if (haftState.isOnline) {
+            haftState.selectedHandCard = null;
+            haftState.selectedFloorIds.clear();
+            await submitOnlineHaftMove(card, [], true);
+            return;
+        }
+
+        const idx = haftState.hands.bottom.findIndex(c => c.id === card.id);
+        if (idx !== -1) haftState.hands.bottom.splice(idx, 1);
+        haftState.selectedHandCard = null;
+        haftState.selectedFloorIds.clear();
+        renderHaftPlayerHand(false);
+
+        const fromPos = getElementCenter(document.getElementById('player-hand'));
         const toPos = getElementCenter(document.getElementById('haft-floor-grid'));
-        await flyCardAnimation(fromPos, toPos, handCard, false, 200);
+        await flyCardAnimation(fromPos, toPos, card, false, 240);
+        playSfx('cardPlay');
 
-        if (isDrop || !floorCards || floorCards.length === 0) {
-            haftState.floor.push(handCard);
-            playSfx('cardPlay');
+        haftState.floor.push(card);
+        renderHaftFloor(card.id);
+        await afterHaftMoveComplete();
+    }
+
+    async function haftConfirmCapture() {
+        const card = haftState.selectedHandCard;
+        if (!card || haftState.isBusy) return;
+        const chosenFloor = haftState.floor.filter(fc => haftState.selectedFloorIds.has(fc.id));
+        if (!isHaftValidCaptureSelection(card, chosenFloor)) return;
+
+        stopTurnTimer();
+        haftState.isBusy = true;
+        document.getElementById('haft-action-bar').classList.add('hidden');
+
+        if (haftState.isOnline) {
+            haftState.selectedHandCard = null;
+            haftState.selectedFloorIds.clear();
+            await submitOnlineHaftMove(card, chosenFloor, false);
+            return;
+        }
+
+        const idx = haftState.hands.bottom.findIndex(c => c.id === card.id);
+        if (idx !== -1) haftState.hands.bottom.splice(idx, 1);
+        haftState.selectedHandCard = null;
+        haftState.selectedFloorIds.clear();
+        renderHaftPlayerHand(false);
+
+        const fromPos = getElementCenter(document.getElementById('player-hand'));
+        const floorPos = getElementCenter(document.getElementById('haft-floor-grid'));
+        await flyCardAnimation(fromPos, floorPos, card, false, 230);
+        playSfx('trickWin');
+
+        const capIds = new Set(chosenFloor.map(c => c.id));
+        haftState.floor = haftState.floor.filter(c => !capIds.has(c.id));
+        haftState.captured.bottom.push(card, ...chosenFloor);
+        haftState.lastCapturer = 'bottom';
+
+        if (haftState.floor.length === 0 && card.rank !== 11) {
+            haftState.surCount.bottom++;
+        }
+
+        renderHaftFloor();
+        updateHaftHUD();
+        await afterHaftMoveComplete();
+    }
+
+    function processHaftTurn() {
+        stopTurnTimer();
+        highlightActivePlayer(haftState.turn);
+        if (haftState.turn === 'bottom') {
+            haftState.isBusy = false;
+            haftState.selectedHandCard = null;
+            haftState.selectedFloorIds.clear();
+            renderHaftPlayerHand(true);
+            renderHaftFloor();
+            updateHaftActionBar();
+            setStatus('نوبت شماست');
+
+            startTurnTimer(() => {
+                if (haftState.isBusy || haftState.turn !== 'bottom') return;
+                const autoCard = haftState.hands.bottom[0];
+                if (!autoCard) return;
+                haftState.selectedHandCard = autoCard;
+                const autoCombo = findBestHaftCaptureForHandCard(autoCard, haftState.floor);
+                if (autoCombo) {
+                    haftState.selectedFloorIds = new Set(autoCombo.map(c => c.id));
+                    haftConfirmCapture();
+                } else {
+                    haftState.selectedFloorIds.clear();
+                    haftDropSelectedCard();
+                }
+            });
         } else {
-            const capIds = new Set(floorCards.map(c => c.id));
-            haftState.floor = haftState.floor.filter(c => !capIds.has(c.id));
-            haftState.captured[player].push(handCard, ...floorCards);
-            haftState.lastCapturer = player;
-            playSfx('trickWin');
-            if (haftState.floor.length === 0 && handCard.rank !== 11) {
-                haftState.surCount[player]++;
-                setStatus(`سور (${player === 'bottom' ? 'شما' : 'حریف'})`);
-                await sleep(550);
+            haftState.isBusy = true;
+            document.getElementById('haft-action-bar').classList.add('hidden');
+            renderHaftPlayerHand(false);
+            setStatus('نوبت حریف');
+            setTimeout(runHaftAITurn, 550);
+        }
+    }
+
+    async function runHaftAITurn() {
+        const hand = haftState.hands.top;
+        if (hand.length === 0) {
+            await afterHaftMoveComplete();
+            return;
+        }
+
+        let chosenHandCard = null;
+        let chosenFloorCards = null;
+
+        for (const c of hand) {
+            const combo = findBestHaftCaptureForHandCard(c, haftState.floor);
+            if (combo) {
+                chosenHandCard = c;
+                chosenFloorCards = combo;
+                break;
             }
         }
 
-        updateHaftHUD();
-        renderHaftFloor();
-        haftState.turn = player === 'bottom' ? 'top' : 'bottom';
+        const fromPos = getElementCenter(document.getElementById('tag-top'));
+        const floorPos = getElementCenter(document.getElementById('haft-floor-grid'));
+
+        if (chosenHandCard && chosenFloorCards) {
+            const hIdx = hand.findIndex(c => c.id === chosenHandCard.id);
+            hand.splice(hIdx, 1);
+
+            await flyCardAnimation(fromPos, floorPos, chosenHandCard, false, 240);
+            playSfx('trickWin');
+
+            const capIds = new Set(chosenFloorCards.map(c => c.id));
+            haftState.floor = haftState.floor.filter(c => !capIds.has(c.id));
+            haftState.captured.top.push(chosenHandCard, ...chosenFloorCards);
+            haftState.lastCapturer = 'top';
+
+            if (haftState.floor.length === 0 && chosenHandCard.rank !== 11) {
+                haftState.surCount.top++;
+            }
+            renderHaftFloor();
+            updateHaftHUD();
+        } else {
+            const dropIdx = hand.findIndex(c => c.rank !== 11);
+            const dropCard = dropIdx !== -1 ? hand.splice(dropIdx, 1)[0] : hand.pop();
+
+            await flyCardAnimation(fromPos, floorPos, dropCard, false, 240);
+            playSfx('cardPlay');
+
+            haftState.floor.push(dropCard);
+            renderHaftFloor(dropCard.id);
+        }
+
+        await afterHaftMoveComplete();
+    }
+
+    async function afterHaftMoveComplete() {
+        if (haftState.hands.bottom.length === 0 && haftState.hands.top.length === 0) {
+            if (haftState.deck.length > 0) {
+                setStatus('پخش برگ‌های جدید');
+                await dealHaftFourCardsEach();
+                haftState.turn = haftState.turn === 'bottom' ? 'top' : 'bottom';
+                processHaftTurn();
+                return;
+            } else {
+                if (haftState.floor.length > 0 && haftState.lastCapturer) {
+                    haftState.captured[haftState.lastCapturer].push(...haftState.floor);
+                    haftState.floor = [];
+                    renderHaftFloor();
+                }
+                finishHaftRound();
+                return;
+            }
+        }
+
+        haftState.turn = haftState.turn === 'bottom' ? 'top' : 'bottom';
         processHaftTurn();
     }
 
-    function calculateHaftPlayerScore(player) {
-        const cards = haftState.captured[player];
-        let pts = haftState.surCount[player] * 5;
-        let clubCount = 0;
-        for (const c of cards) {
-            if (c.suit === 'clubs') clubCount++;
-            if (c.suit === 'clubs' && c.rank === 2) pts += 2;
-            if (c.suit === 'diamonds' && c.rank === 10) pts += 3;
-            if (c.rank === 14) pts += 1;
-        }
-        if (clubCount >= 7) pts += 7;
+    function calculateHaftCardsScore(cards) {
+        let pts = 0;
+        cards.forEach(c => {
+            if (c.suit === 'clubs' && c.rank === 2) pts += 2; // ۲ خاج = ۲ امتیاز
+            else if (c.suit === 'diamonds' && c.rank === 10) pts += 3; // ۱۰ خشت = ۳ امتیاز
+            else if (c.rank === 14 || c.rank === 11) pts += 1; // تک و سرباز = ۱ امتیاز
+        });
         return pts;
     }
 
     function finishHaftRound() {
         stopTurnTimer();
-        if (haftState.floor.length > 0 && haftState.lastCapturer) {
-            haftState.captured[haftState.lastCapturer].push(...haftState.floor);
-            haftState.floor = [];
-        }
-        const youPts = calculateHaftPlayerScore('bottom');
-        const oppPts = calculateHaftPlayerScore('top');
-        haftState.scores.bottom += youPts;
-        haftState.scores.top += oppPts;
+        const youPts = calculateHaftCardsScore(haftState.captured.bottom) + haftState.surCount.bottom * 5;
+        const oppPts = calculateHaftCardsScore(haftState.captured.top) + haftState.surCount.top * 5;
+
+        const extraYou = haftState.captured.bottom.length > haftState.captured.top.length ? 3 : 0;
+        const extraOpp = haftState.captured.top.length > haftState.captured.bottom.length ? 3 : 0;
+
+        haftState.scores.bottom += youPts + extraYou;
+        haftState.scores.top += oppPts + extraOpp;
         updateHaftHUD();
 
         const youWon = haftState.scores.bottom >= haftState.scores.top;
         playSfx(youWon ? 'roundWin' : 'roundLose');
-        syncUserPresence(false, null, null);
 
-        document.getElementById('result-title').textContent = youWon ? 'برنده هفت و چهار: شما!' : 'پایان هفت و چهار';
-        document.getElementById('result-desc').textContent = `امتیاز این دست: شما ${youPts} - ${oppPts} حریف\nامتیاز کل: شما ${haftState.scores.bottom} - ${haftState.scores.top} حریف`;
-        const btn = document.getElementById('result-next-btn');
-        btn.textContent = 'شروع دست جدید';
-        btn.onclick = () => {
+        const titleEl = document.getElementById('result-title');
+        const descEl = document.getElementById('result-desc');
+        const btnEl = document.getElementById('result-next-btn');
+
+        titleEl.textContent = youWon ? 'شما در هفت و چهار برنده شدید!' : 'حریف در هفت و چهار برنده شد!';
+        descEl.textContent =
+            `امتیاز این دست شما: ${youPts + extraYou} (سور: ${haftState.surCount.bottom} | برگ: ${haftState.captured.bottom.length})\n` +
+            `امتیاز این دست حریف: ${oppPts + extraOpp} (سور: ${haftState.surCount.top} | برگ: ${haftState.captured.top.length})\n` +
+            `مجموع امتیاز کل: شما ${haftState.scores.bottom} - ${haftState.scores.top} حریف`;
+
+        btnEl.textContent = 'شروع دست جدید هفت و چهار';
+        btnEl.onclick = () => {
             playSfx('startGame');
             document.getElementById('result-modal').classList.add('hidden');
             startHaftCharGame(haftState.isOnline);
         };
         document.getElementById('result-modal').classList.remove('hidden');
-    }
-
-    function updateHaftHUD() {
-        document.getElementById('hud-you-tricks').textContent = toFaDigits(haftState.surCount.bottom);
-        document.getElementById('hud-opp-tricks').textContent = toFaDigits(haftState.surCount.top);
-        document.getElementById('hud-you-match').textContent = toFaDigits(haftState.scores.bottom);
-        document.getElementById('hud-opp-match').textContent = toFaDigits(haftState.scores.top);
     }
 
     /* ==================== 9. DOOZ (TIC-TAC-TOE) ENGINE ==================== */
@@ -5232,25 +5291,10 @@
     };
 
     const DOOZ_WIN_LINES = [
-        [0, 1, 2], [3, 4, 5], [6, 7, 8],
-        [0, 3, 6], [1, 4, 7], [2, 5, 8],
-        [0, 4, 8], [2, 4, 6]
+        [0,1,2], [3,4,5], [6,7,8],
+        [0,3,6], [1,4,7], [2,5,8],
+        [0,4,8], [2,4,6]
     ];
-
-    function createDoozMarkSVG(mark, size = 44) {
-        if (mark === 'X') {
-            return `
-                <svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none">
-                    <path d="M11 11L37 37M37 11L11 37" stroke="#f472b6" stroke-width="6.5" stroke-linecap="round"/>
-                </svg>
-            `;
-        }
-        return `
-            <svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none">
-                <circle cx="24" cy="24" r="14" stroke="#4ade80" stroke-width="6.2"/>
-            </svg>
-        `;
-    }
 
     function startDoozGame(isOnline = false) {
         isSpectatorMode = false;
@@ -5262,33 +5306,74 @@
         doozState.isOnline = isOnline;
         doozState.mySymbol = 'X';
         doozState.board = Array(9).fill(null);
-        // شروع رندوم بین کاربر ۱ (X) و کاربر ۲ (O)
-        doozState.turn = cryptoRandomInt(0, 1) === 0 ? 'X' : 'O';
+        doozState.turn = 'X';
+        doozState.scores = { X: 0, O: 0, draws: 0 };
         doozState.winLine = [];
         doozState.isBusy = false;
 
         setTableModeVisuals(true);
+        document.getElementById('ttt-board-grid').style.display = 'grid';
         document.getElementById('wrap-left').style.visibility = 'hidden';
         document.getElementById('wrap-right').style.visibility = 'hidden';
-        document.getElementById('name-top').textContent = isOnline ? 'حریف آنلاین (O)' : 'کامپیوتر (O)';
-        document.getElementById('name-bottom').textContent = `${activeProfile ? activeProfile.name : 'شما'} (X)`;
+        document.getElementById('name-top').textContent = 'حریف (O)';
+        document.getElementById('name-bottom').textContent = 'شما (X)';
+
         document.getElementById('hud-left-label').textContent = 'تساوی';
-        document.getElementById('hud-right-label').textContent = 'برد X';
+        document.getElementById('hud-right-label').textContent = 'نوبت';
         document.getElementById('hud-center-opp').textContent = 'O';
         document.getElementById('hud-center-you').textContent = 'X';
-        document.getElementById('hud-mode-badge-title').textContent = 'دوز:';
-        document.getElementById('hud-hokm-svg-wrap').innerHTML = `<span style="color:#fbcfe8;">۳ تایی ردیف</span>`;
-        document.getElementById('ttt-board-grid').style.display = 'grid';
+        document.getElementById('hud-mode-badge-title').textContent = 'بازی:';
+        document.getElementById('hud-hokm-svg-wrap').innerHTML = `<span style="color:#4ade80;">دوز (X / O)</span>`;
 
-        navigateTo('game-screen');
         updateDoozHUD();
         renderDoozBoard();
-
+        navigateTo('game-screen');
         if (!isOnline) {
             processDoozTurn();
         } else {
             doozState.isBusy = true;
             setStatus('در انتظار حریف');
+        }
+    }
+
+    function updateDoozHUD() {
+        document.getElementById('hud-opp-tricks').textContent = doozState.scores.draws;
+        document.getElementById('hud-you-tricks').textContent = doozState.turn;
+        document.getElementById('hud-opp-match').textContent = doozState.scores.O;
+        document.getElementById('hud-you-match').textContent = doozState.scores.X;
+    }
+
+    function createDoozMarkSVG(mark) {
+        if (mark === 'X') {
+            return `
+                <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                    <path d="M11 11L37 37M37 11L11 37" stroke="#f472b6" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+            `;
+        }
+        return `
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="14" stroke="#4ade80" stroke-width="6"/>
+            </svg>
+        `;
+    }
+
+    function renderDoozBoard() {
+        const grid = document.getElementById('ttt-board-grid');
+        grid.innerHTML = '';
+
+        for (let i = 0; i < 9; i++) {
+            const btn = document.createElement('button');
+            btn.className = 'ttt-cell-btn';
+            if (doozState.winLine.includes(i)) {
+                btn.classList.add('win-cell');
+            }
+            const val = doozState.board[i];
+            if (val) {
+                btn.innerHTML = createDoozMarkSVG(val);
+            }
+            btn.onclick = () => onDoozCellClick(i);
+            grid.appendChild(btn);
         }
     }
 
@@ -5307,49 +5392,111 @@
 
     function processDoozTurn() {
         stopTurnTimer();
-        const outcome = checkDoozWinner(doozState.board);
-        if (outcome) {
-            handleDoozRoundEnd(outcome);
-            return;
-        }
+        updateDoozHUD();
+        const isHumanTurn = doozState.turn === doozState.mySymbol;
+        highlightActivePlayer(isHumanTurn ? 'bottom' : 'top');
 
-        const isMyTurn = doozState.turn === doozState.mySymbol;
-        highlightActivePlayer(isMyTurn ? 'bottom' : 'top');
-        setStatus(isMyTurn ? `نوبت شماست (${doozState.mySymbol})` : `نوبت حریف (${doozState.turn})`);
-
-        if (isMyTurn) {
+        if (isHumanTurn) {
             doozState.isBusy = false;
+            setStatus(`نوبت شماست (${doozState.mySymbol})`);
             startTurnTimer(() => {
                 if (doozState.isBusy || doozState.turn !== doozState.mySymbol) return;
                 const emptyIdx = doozState.board.findIndex(c => c === null);
-                if (emptyIdx !== -1) placeDoozMark(emptyIdx, doozState.mySymbol);
+                if (emptyIdx !== -1) onDoozCellClick(emptyIdx);
             });
         } else {
             doozState.isBusy = true;
-            if (!doozState.isOnline) {
-                setTimeout(() => {
-                    const emptyCells = doozState.board
-                        .map((v, idx) => (v === null ? idx : -1))
-                        .filter(idx => idx !== -1);
-                    if (emptyCells.length > 0) {
-                        const pick = emptyCells[cryptoRandomInt(0, emptyCells.length - 1)];
-                        placeDoozMark(pick, 'O');
-                    }
-                }, 480);
-            }
+            setStatus('نوبت حریف (O)');
+            setTimeout(runDoozAIMove, 450);
         }
     }
 
-    function placeDoozMark(index, mark) {
+    function onDoozCellClick(index) {
+        if (doozState.isBusy || doozState.board[index] !== null) return;
+        if (doozState.isOnline) {
+            if (doozState.turn !== doozState.mySymbol) return;
+            submitOnlineDoozMove(index, doozState.mySymbol);
+            return;
+        }
+        if (doozState.turn !== doozState.mySymbol) return;
         stopTurnTimer();
-        if (doozState.board[index] !== null) return;
+        placeDoozMark(index, doozState.mySymbol);
+    }
+
+    function runDoozAIMove() {
+        const b = doozState.board;
+        const aiMark = 'O';
+        const humanMark = 'X';
+
+        let move = findWinningCellForMark(b, aiMark);
+        if (move === null) move = findWinningCellForMark(b, humanMark);
+        if (move === null && b[4] === null) move = 4;
+        if (move === null) {
+            const corners = [0, 2, 6, 8].filter(i => b[i] === null);
+            if (corners.length > 0) move = corners[cryptoRandomInt(0, corners.length - 1)];
+        }
+        if (move === null) {
+            const empty = b.map((v, i) => v === null ? i : -1).filter(i => i !== -1);
+            if (empty.length > 0) move = empty[cryptoRandomInt(0, empty.length - 1)];
+        }
+
+        if (move !== null && move !== undefined) {
+            placeDoozMark(move, aiMark);
+        }
+    }
+
+    function findWinningCellForMark(board, mark) {
+        for (const [a, b, c] of DOOZ_WIN_LINES) {
+            const vals = [board[a], board[b], board[c]];
+            if (vals.filter(v => v === mark).length === 2 && vals.includes(null)) {
+                if (board[a] === null) return a;
+                if (board[b] === null) return b;
+                if (board[c] === null) return c;
+            }
+        }
+        return null;
+    }
+
+    function placeDoozMark(index, mark) {
+        doozState.isBusy = true;
         doozState.board[index] = mark;
         playSfx('cardPlay');
         renderDoozBoard();
 
         const outcome = checkDoozWinner(doozState.board);
         if (outcome) {
-            handleDoozRoundEnd(outcome);
+            stopTurnTimer();
+            doozState.winLine = outcome.line;
+            renderDoozBoard();
+
+            if (outcome.winner === 'X') doozState.scores.X++;
+            else if (outcome.winner === 'O') doozState.scores.O++;
+            else doozState.scores.draws++;
+            updateDoozHUD();
+
+            setTimeout(() => {
+                playSfx(outcome.winner === 'X' ? 'roundWin' : (outcome.winner === 'O' ? 'roundLose' : 'menuClick'));
+                const titleEl = document.getElementById('result-title');
+                const descEl = document.getElementById('result-desc');
+                const btnEl = document.getElementById('result-next-btn');
+
+                titleEl.textContent = outcome.winner === 'draw'
+                    ? 'این دست مساوی شد!'
+                    : (outcome.winner === 'X' ? 'شما این دست دوز را بردید!' : 'حریف این دست دوز را برد!');
+
+                descEl.textContent = `برد X: ${doozState.scores.X} | برد O: ${doozState.scores.O} | تساوی: ${doozState.scores.draws}`;
+                btnEl.textContent = 'دست بعدی دوز';
+                btnEl.onclick = () => {
+                    playSfx('menuClick');
+                    document.getElementById('result-modal').classList.add('hidden');
+                    doozState.board = Array(9).fill(null);
+                    doozState.winLine = [];
+                    doozState.turn = outcome.winner === 'O' ? 'O' : 'X';
+                    renderDoozBoard();
+                    processDoozTurn();
+                };
+                document.getElementById('result-modal').classList.remove('hidden');
+            }, 450);
             return;
         }
 
@@ -5357,82 +5504,106 @@
         processDoozTurn();
     }
 
-    function handleDoozRoundEnd(outcome) {
-        stopTurnTimer();
-        doozState.isBusy = true;
-        doozState.winLine = outcome.line;
-        renderDoozBoard();
+    /* ==================== 10. UI RENDERING HELPERS ==================== */
+    function renderPlayerHand(enablePlay) {
+        const handEl = document.getElementById('player-hand');
+        handEl.innerHTML = '';
 
-        if (outcome.winner === 'X') {
-            doozState.scores.X++;
-            playSfx('roundWin');
-        } else if (outcome.winner === 'O') {
-            doozState.scores.O++;
-            playSfx('roundLose');
+        const legalIds = new Set(getLegalCards('bottom').map(c => c.id));
+
+        gameState.hands.bottom.forEach(card => {
+            const div = document.createElement('div');
+            div.className = 'playing-card';
+
+            if (gameState.isDiscarding2) {
+                div.classList.add('playable');
+                if (gameState.selectedDiscardIds.has(card.id)) div.classList.add('discard-selected');
+                div.innerHTML = createCardSVG(card);
+                div.onclick = () => {
+                    playSfx('menuClick');
+                    if (gameState.selectedDiscardIds.has(card.id)) {
+                        gameState.selectedDiscardIds.delete(card.id);
+                    } else {
+                        if (gameState.selectedDiscardIds.size >= 2) return;
+                        gameState.selectedDiscardIds.add(card.id);
+                    }
+                    const count = gameState.selectedDiscardIds.size;
+                    document.getElementById('discard-count-label').textContent = `۲ کارت برای حذف انتخاب کنید (${count}/۲)`;
+                    const btn = document.getElementById('confirm-discard-btn');
+                    btn.disabled = count !== 2;
+                    btn.style.opacity = count === 2 ? '1' : '0.45';
+                    renderPlayerHand(false);
+                };
+                handEl.appendChild(div);
+                return;
+            }
+
+            const isLegal = legalIds.has(card.id);
+            if (enablePlay && isLegal) div.classList.add('playable');
+            else div.classList.add('disabled-card');
+
+            div.innerHTML = createCardSVG(card);
+            if (enablePlay && isLegal) {
+                div.onclick = () => {
+                    if (gameState.isBusy) return;
+                    gameState.isBusy = true;
+                    const rect = div.getBoundingClientRect();
+                    if (gameState.isOnline) {
+                        submitOnlineHokmCard(card);
+                    } else {
+                        playCard('bottom', card, rect);
+                    }
+                };
+            }
+            handEl.appendChild(div);
+        });
+    }
+
+    function clearTableSlots() {
+        ['top', 'bottom', 'left', 'right'].forEach(p => {
+            const el = document.getElementById(`slot-${p}`);
+            if (el) el.innerHTML = '';
+        });
+    }
+
+    function updateHUD() {
+        document.getElementById('hud-opp-tricks').textContent = gameState.tricksWon.teamB;
+        document.getElementById('hud-you-tricks').textContent = gameState.tricksWon.teamA;
+        document.getElementById('hud-opp-match').textContent = gameState.matchScore.teamB;
+        document.getElementById('hud-you-match').textContent = gameState.matchScore.teamA;
+
+        const wrap = document.getElementById('hud-hokm-svg-wrap');
+        if (gameState.hokm && SUIT_META[gameState.hokm]) {
+            const meta = SUIT_META[gameState.hokm];
+            wrap.innerHTML = `${createSuitBadgeSVG(gameState.hokm, 18)}<span style="color:#fbcfe8;">${meta.name}</span>`;
         } else {
-            doozState.scores.draws++;
-            playSfx('back');
-        }
-
-        updateDoozHUD();
-        setTimeout(() => {
-            const titleEl = document.getElementById('result-title');
-            const descEl = document.getElementById('result-desc');
-            const btnEl = document.getElementById('result-next-btn');
-
-            if (outcome.winner === 'draw') {
-                titleEl.textContent = 'بازی دوز مساوی شد!';
-            } else if (outcome.winner === doozState.mySymbol) {
-                titleEl.textContent = `شما (${doozState.mySymbol}) برنده شدید!`;
-            } else {
-                titleEl.textContent = `حریف (${outcome.winner}) برنده شد!`;
-            }
-
-            descEl.textContent = `برد X: ${doozState.scores.X} | برد O: ${doozState.scores.O} | تساوی: ${doozState.scores.draws}`;
-            btnEl.textContent = 'دست بعدی دوز';
-            btnEl.onclick = () => {
-                playSfx('menuClick');
-                document.getElementById('result-modal').classList.add('hidden');
-                doozState.board = Array(9).fill(null);
-                doozState.winLine = [];
-                doozState.turn = cryptoRandomInt(0, 1) === 0 ? 'X' : 'O';
-                renderDoozBoard();
-                processDoozTurn();
-            };
-            document.getElementById('result-modal').classList.remove('hidden');
-        }, 550);
-    }
-
-    function renderDoozBoard() {
-        const grid = document.getElementById('ttt-board-grid');
-        grid.innerHTML = '';
-        const winSet = new Set(doozState.winLine || []);
-
-        for (let i = 0; i < 9; i++) {
-            const btn = document.createElement('button');
-            btn.className = 'ttt-cell-btn';
-            if (winSet.has(i)) btn.classList.add('win-cell');
-
-            const mark = doozState.board[i];
-            if (mark) {
-                btn.innerHTML = createDoozMarkSVG(mark, 46);
-            }
-
-            btn.onclick = () => {
-                if (doozState.isBusy || doozState.board[i] !== null) return;
-                if (doozState.turn !== doozState.mySymbol) return;
-                if (doozState.isOnline) submitOnlineDoozMove(i, doozState.mySymbol);
-                else placeDoozMark(i, doozState.mySymbol);
-            };
-            grid.appendChild(btn);
+            wrap.textContent = '؟';
         }
     }
 
-    function updateDoozHUD() {
-        document.getElementById('hud-you-tricks').textContent = toFaDigits(doozState.scores.X);
-        document.getElementById('hud-opp-tricks').textContent = toFaDigits(doozState.scores.draws);
-        document.getElementById('hud-you-match').textContent = toFaDigits(doozState.scores.X);
-        document.getElementById('hud-opp-match').textContent = toFaDigits(doozState.scores.O);
+    function updateHakemCrown() {
+        ['top', 'bottom', 'left', 'right'].forEach(p => {
+            const c = document.getElementById(`crown-${p}`);
+            if (c) c.textContent = p === gameState.hakem ? '👑' : '';
+        });
+    }
+
+    function highlightActivePlayer(player) {
+        ['top', 'bottom', 'left', 'right'].forEach(p => {
+            const tag = document.getElementById(`tag-${p}`);
+            if (tag) tag.classList.toggle('active-turn', p === player);
+        });
+    }
+
+    function setStatus(msg) {
+        document.getElementById('status-banner').textContent = msg;
+    }
+
+    function getPlayerLabel(p) {
+        if (p === 'bottom') return 'شما';
+        if (p === 'top') return gameState.mode === 4 ? 'هم‌تیمی' : 'حریف';
+        if (p === 'right') return 'حریف راست';
+        return 'حریف چپ';
     }
 </script>
 </body>
