@@ -55,6 +55,24 @@
             flex-direction: column;
         }
 
+        /* ==================== TOP VPN TOOLBAR ==================== */
+        .vpn-top-toolbar {
+            width: 100%;
+            background: linear-gradient(90deg, rgba(88, 28, 135, 0.65), rgba(157, 23, 77, 0.55), rgba(88, 28, 135, 0.65));
+            border-bottom: 1px solid rgba(244, 114, 182, 0.45);
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #fdf2f8;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+            flex-shrink: 0;
+            z-index: 25;
+        }
+
         /* ==================== LOADING SCREEN ==================== */
         #loading-screen {
             position: absolute;
@@ -128,11 +146,17 @@
         .screen {
             position: absolute;
             inset: 0;
-            padding: 16px;
             display: flex;
             flex-direction: column;
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
             overflow-y: auto;
+        }
+
+        .screen-body {
+            padding: 12px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
         .screen.hidden-screen {
@@ -145,39 +169,42 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 14px;
+            padding: 9px 12px;
             background: var(--bg-panel);
             border: 1px solid var(--glass-border);
             backdrop-filter: blur(14px);
             border-radius: 20px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
+            gap: 6px;
         }
 
         .top-brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             font-weight: 900;
-            font-size: 17px;
+            font-size: 15.5px;
             background: linear-gradient(90deg, #fbcfe8, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            white-space: nowrap;
         }
 
         .icon-btn {
             background: rgba(255, 255, 255, 0.07);
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: #fff;
-            padding: 7px 12px;
+            padding: 6px 10px;
             border-radius: 13px;
             font-family: 'Vazirmatn', sans-serif;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             transition: transform 0.15s ease, background 0.2s ease;
+            white-space: nowrap;
         }
 
         .icon-btn:active { transform: scale(0.94); background: rgba(244, 114, 182, 0.22); }
@@ -189,8 +216,8 @@
             background: linear-gradient(135deg, rgba(88, 28, 135, 0.45), rgba(157, 23, 77, 0.35));
             border: 1.5px solid #f472b6;
             border-radius: 18px;
-            padding: 11px 14px;
-            margin-bottom: 16px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
             box-shadow: 0 0 18px rgba(244, 114, 182, 0.45), inset 0 0 14px rgba(168, 85, 247, 0.28);
             animation: neonPulse 2.4s ease-in-out infinite;
         }
@@ -203,7 +230,7 @@
         }
 
         .neon-broadcast-text {
-            font-size: 12.5px;
+            font-size: 12px;
             font-weight: 800;
             color: #fdf2f8;
             line-height: 1.55;
@@ -226,16 +253,16 @@
             50% { filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.85)); }
         }
 
-        .menu-hero { text-align: center; margin: 8px 0 20px; }
-        .menu-hero h2 { font-size: 21px; font-weight: 900; }
+        .menu-hero { text-align: center; margin: 6px 0 18px; }
+        .menu-hero h2 { font-size: 20px; font-weight: 900; }
 
         .glass-card-btn {
             position: relative;
             background: linear-gradient(145deg, rgba(35, 24, 66, 0.88) 0%, rgba(16, 11, 30, 0.94) 100%);
             border: 1.5px solid rgba(244, 114, 182, 0.35);
             border-radius: 24px;
-            padding: 18px 20px;
-            margin-bottom: 13px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -248,7 +275,7 @@
         .glass-card-btn:active { transform: scale(0.97); border-color: #f472b6; }
 
         .card-btn-info h3 {
-            font-size: 18px;
+            font-size: 17.5px;
             font-weight: 900;
             color: #fff;
             display: flex;
@@ -256,8 +283,7 @@
             gap: 8px;
         }
 
-        /* انیمیشن‌های SVG منوها */
-        .animated-cards-icon { width: 76px; height: 76px; flex-shrink: 0; }
+        .animated-cards-icon { width: 74px; height: 74px; flex-shrink: 0; }
         .fan-card-1 { transform-origin: 40px 65px; animation: fanLeft 3s ease-in-out infinite; }
         .fan-card-2 { transform-origin: 40px 65px; animation: fanCenter 3s ease-in-out infinite; }
         .fan-card-3 { transform-origin: 40px 65px; animation: fanRight 3s ease-in-out infinite; }
@@ -291,9 +317,23 @@
             50% { transform: translateY(-3px); }
         }
 
+        /* ==================== RANDOM MATCHMAKING LOADER ==================== */
+        .radar-ring {
+            animation: radarWave 1.8s ease-out infinite;
+            transform-origin: 60px 60px;
+        }
+        @keyframes radarWave {
+            0% { transform: scale(0.45); opacity: 0.95; }
+            100% { transform: scale(1.15); opacity: 0; }
+        }
+        .radar-sweep {
+            animation: spin 2.2s linear infinite;
+            transform-origin: 60px 60px;
+        }
+
         /* ==================== GAME SCREEN & CUSTOM TOOLBAR ==================== */
         #game-screen {
-            padding: 6px 8px 8px;
+            padding: 0;
             justify-content: space-between;
             background: radial-gradient(circle at 50% 45%, #160e2c 0%, #06040c 100%);
             overflow: hidden;
@@ -306,6 +346,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            padding: 6px 8px 0;
         }
 
         .game-hud {
@@ -394,7 +435,7 @@
         .casino-arena {
             position: relative;
             flex: 1;
-            margin: 2px 0 4px;
+            margin: 2px 8px 4px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -495,14 +536,13 @@
             box-shadow: 0 5px 14px rgba(0, 0, 0, 0.55);
         }
 
-        /* ==================== LARGER PLAYER HAND ==================== */
         .player-hand-wrap {
             width: 100%;
             height: 118px;
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            padding-bottom: 2px;
+            padding: 0 8px 8px;
             position: relative;
             z-index: 20;
             flex-shrink: 0;
@@ -802,163 +842,196 @@
 
     <!-- ==================== 2. MAIN MENU ==================== -->
     <div id="main-menu" class="screen hidden-screen">
-        <div class="top-bar">
-            <div class="top-brand">
-                <svg width="24" height="24" viewBox="0 0 60 60">
-                    <circle cx="30" cy="30" r="27" fill="#180e30" stroke="#f472b6" stroke-width="2.5"/>
-                    <path d="M18,16 L42,16 L27,29 L40,29 L22,46 L28,32 L16,32 Z" fill="#f472b6"/>
-                </svg>
-                <span>ZEUC GAME</span>
-            </div>
-            <div style="display:flex; gap:6px;">
-                <button class="icon-btn" id="global-sound-btn" onclick="toggleSound()">🔊 صدا</button>
-                <button class="icon-btn" onclick="openOwnerAuthModal()">
-                    <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
-                        <g class="lock-glow">
-                            <rect x="4" y="13" width="12" height="11" rx="3" fill="#facc15" stroke="#fef08a" stroke-width="1.2"/>
-                            <path d="M6.5,13 V9.5 A3.5,3.5 0 0,1 13.5,9.5 V13" stroke="#fbcfe8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-                            <circle cx="10" cy="18.2" r="1.4" fill="#180e30"/>
-                        </g>
-                        <g class="key-anim">
-                            <circle cx="21" cy="9" r="3.5" stroke="#f472b6" stroke-width="1.8" fill="rgba(244,114,182,0.2)"/>
-                            <path d="M18.2,11.5 L13.5,16.2 M15.2,14.5 L17.2,16.5 M13.8,15.9 L15.6,17.7" stroke="#fbcfe8" stroke-width="1.7" stroke-linecap="round"/>
-                        </g>
+        <div class="vpn-top-toolbar">
+            <span>🛡️</span>
+            <span>برای بازی های انلاین نیاز به فیلترشکن دارید</span>
+        </div>
+
+        <div class="screen-body">
+            <div class="top-bar">
+                <div class="top-brand">
+                    <svg width="22" height="22" viewBox="0 0 60 60">
+                        <circle cx="30" cy="30" r="27" fill="#180e30" stroke="#f472b6" stroke-width="2.5"/>
+                        <path d="M18,16 L42,16 L27,29 L40,29 L22,46 L28,32 L16,32 Z" fill="#f472b6"/>
                     </svg>
-                    <span>مالک</span>
-                </button>
+                    <span>ZEUC GAME</span>
+                </div>
+                <div style="display:flex; gap:5px;">
+                    <button class="icon-btn" id="profile-top-btn" onclick="openProfileModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="8" r="4" stroke="#fbcfe8" stroke-width="2"/>
+                            <path d="M4 20C4 16.6863 7.58172 14 12 14C16.4183 14 20 16.6863 20 20" stroke="#f472b6" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span id="profile-btn-label">پروفایل</span>
+                    </button>
+                    <button class="icon-btn" id="global-sound-btn" onclick="toggleSound()">🔊</button>
+                    <button class="icon-btn" onclick="openOwnerAuthModal()">
+                        <svg width="18" height="18" viewBox="0 0 28 28" fill="none">
+                            <g class="lock-glow">
+                                <rect x="4" y="13" width="12" height="11" rx="3" fill="#facc15" stroke="#fef08a" stroke-width="1.2"/>
+                                <path d="M6.5,13 V9.5 A3.5,3.5 0 0,1 13.5,9.5 V13" stroke="#fbcfe8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                                <circle cx="10" cy="18.2" r="1.4" fill="#180e30"/>
+                            </g>
+                            <g class="key-anim">
+                                <circle cx="21" cy="9" r="3.5" stroke="#f472b6" stroke-width="1.8" fill="rgba(244,114,182,0.2)"/>
+                                <path d="M18.2,11.5 L13.5,16.2 M15.2,14.5 L17.2,16.5 M13.8,15.9 L15.6,17.7" stroke="#fbcfe8" stroke-width="1.7" stroke-linecap="round"/>
+                            </g>
+                        </svg>
+                        <span>مالک</span>
+                    </button>
+                </div>
             </div>
-        </div>
 
-        <div class="neon-broadcast-box" id="broadcast-banner">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
-                <path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="1.2"/>
-            </svg>
-            <div class="neon-broadcast-text" id="broadcast-banner-text"></div>
-        </div>
-
-        <div class="menu-hero">
-            <h2>انتخاب بخش بازی‌ها</h2>
-        </div>
-
-        <div class="glass-card-btn" onclick="playSfx('menuClick'); navigateTo('pasoor-menu')">
-            <div class="card-btn-info">
-                <h3>بازی‌های پاسوری</h3>
+            <div class="neon-broadcast-box" id="broadcast-banner">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+                    <path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="1.2"/>
+                </svg>
+                <div class="neon-broadcast-text" id="broadcast-banner-text"></div>
             </div>
-            <svg class="animated-cards-icon" viewBox="0 0 90 90">
-                <g class="fan-card-1">
-                    <rect x="22" y="14" width="38" height="54" rx="6" fill="#1e1538" stroke="#c084fc" stroke-width="2"/>
-                    <circle cx="41" cy="40" r="5" fill="#c084fc"/>
-                </g>
-                <g class="fan-card-3">
-                    <rect x="22" y="14" width="38" height="54" rx="6" fill="#2a1436" stroke="#f472b6" stroke-width="2"/>
-                    <polygon points="41,33 48,42 41,51 34,42" fill="#f472b6"/>
-                </g>
-                <g class="fan-card-2">
-                    <rect x="22" y="12" width="40" height="58" rx="7" fill="#ffffff" stroke="#f472b6" stroke-width="2.2"/>
-                    <text x="27" y="24" font-size="10" font-weight="900" fill="#e11d48" font-family="sans-serif">A</text>
-                    <path d="M42,35 C42,31 36,31 36,36 C36,41 42,46 42,46 C42,46 48,41 48,36 C48,31 42,31 42,35 Z" fill="#e11d48"/>
-                </g>
-            </svg>
-        </div>
 
-        <!-- دکمه بازی آنلاین با آیکون اختصاصی و متحرک SVG -->
-        <div class="glass-card-btn" onclick="playSfx('menuClick'); openOnlineMenuModal()">
-            <div class="card-btn-info">
-                <h3>بازی آنلاین</h3>
+            <div class="menu-hero">
+                <h2>انتخاب بخش بازی‌ها</h2>
             </div>
-            <svg width="72" height="72" viewBox="0 0 70 70">
-                <circle class="online-pulse-ring" cx="35" cy="35" r="24" fill="none" stroke="#f472b6" stroke-width="2"/>
-                <circle cx="35" cy="35" r="19" fill="rgba(168,85,247,0.16)" stroke="#c084fc" stroke-width="1.8"/>
-                <circle class="online-link-dot" cx="25" cy="35" r="4.5" fill="#4ade80"/>
-                <circle class="online-link-dot" cx="45" cy="35" r="4.5" fill="#f472b6" style="animation-delay:0.3s;"/>
-                <path d="M29.5,35 L40.5,35" stroke="#fef08a" stroke-width="2.2" stroke-dasharray="3 2"/>
-            </svg>
+
+            <div class="glass-card-btn" onclick="playSfx('menuClick'); navigateTo('pasoor-menu')">
+                <div class="card-btn-info">
+                    <h3>بازی‌های پاسوری</h3>
+                </div>
+                <svg class="animated-cards-icon" viewBox="0 0 90 90">
+                    <g class="fan-card-1">
+                        <rect x="22" y="14" width="38" height="54" rx="6" fill="#1e1538" stroke="#c084fc" stroke-width="2"/>
+                        <circle cx="41" cy="40" r="5" fill="#c084fc"/>
+                    </g>
+                    <g class="fan-card-3">
+                        <rect x="22" y="14" width="38" height="54" rx="6" fill="#2a1436" stroke="#f472b6" stroke-width="2"/>
+                        <polygon points="41,33 48,42 41,51 34,42" fill="#f472b6"/>
+                    </g>
+                    <g class="fan-card-2">
+                        <rect x="22" y="12" width="40" height="58" rx="7" fill="#ffffff" stroke="#f472b6" stroke-width="2.2"/>
+                        <text x="27" y="24" font-size="10" font-weight="900" fill="#e11d48" font-family="sans-serif">A</text>
+                        <path d="M42,35 C42,31 36,31 36,36 C36,41 42,46 42,46 C42,46 48,41 48,36 C48,31 42,31 42,35 Z" fill="#e11d48"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- دکمه بازی آنلاین با آیکون اختصاصی و متحرک SVG -->
+            <div class="glass-card-btn" onclick="playSfx('menuClick'); openOnlineMenuModal()">
+                <div class="card-btn-info">
+                    <h3>بازی آنلاین</h3>
+                </div>
+                <svg width="72" height="72" viewBox="0 0 70 70">
+                    <circle class="online-pulse-ring" cx="35" cy="35" r="24" fill="none" stroke="#f472b6" stroke-width="2"/>
+                    <circle cx="35" cy="35" r="19" fill="rgba(168,85,247,0.16)" stroke="#c084fc" stroke-width="1.8"/>
+                    <circle class="online-link-dot" cx="25" cy="35" r="4.5" fill="#4ade80"/>
+                    <circle class="online-link-dot" cx="45" cy="35" r="4.5" fill="#f472b6" style="animation-delay:0.3s;"/>
+                    <path d="M29.5,35 L40.5,35" stroke="#fef08a" stroke-width="2.2" stroke-dasharray="3 2"/>
+                </svg>
+            </div>
         </div>
     </div>
 
     <!-- ==================== 3. PASOOR SUBMENU ==================== -->
     <div id="pasoor-menu" class="screen hidden-screen">
-        <div class="top-bar">
-            <div class="top-brand"><span>بازی‌های پاسوری</span></div>
-            <button class="icon-btn" onclick="playSfx('back'); navigateTo('main-menu')">بازگشت ➔</button>
+        <div class="vpn-top-toolbar">
+            <span>🛡️</span>
+            <span>برای بازی های انلاین نیاز به فیلترشکن دارید</span>
         </div>
-        <div class="menu-hero">
-            <h2>انتخاب بازی</h2>
-        </div>
-        <div class="glass-card-btn" onclick="playSfx('menuClick'); navigateTo('hokm-mode-menu')">
-            <div class="card-btn-info">
-                <h3>بازی حکم</h3>
+
+        <div class="screen-body">
+            <div class="top-bar">
+                <div class="top-brand"><span>بازی‌های پاسوری</span></div>
+                <button class="icon-btn" onclick="playSfx('back'); navigateTo('main-menu')">بازگشت ➔</button>
             </div>
-            <svg width="74" height="74" viewBox="0 0 80 80" class="hokm-float">
-                <rect x="18" y="16" width="44" height="56" rx="8" fill="#17102e" stroke="#f472b6" stroke-width="2.2"/>
-                <path d="M28,14 L33,6 L40,12 L47,6 L52,14 Z" fill="#facc15"/>
-                <path d="M40,30 C40,30 29,40 29,47 C29,51 33,53 37,51 L35,58 L45,58 L43,51 C47,53 51,51 51,47 C51,40 40,30 40,30 Z" fill="#f472b6"/>
-            </svg>
-        </div>
-        <div class="glass-card-btn" onclick="playSfx('menuClick'); openOnlineMenuModal()">
-            <div class="card-btn-info">
-                <h3>بازی آنلاین</h3>
+            <div class="menu-hero">
+                <h2>انتخاب بازی</h2>
             </div>
-            <svg width="72" height="72" viewBox="0 0 70 70">
-                <circle class="online-pulse-ring" cx="35" cy="35" r="24" fill="none" stroke="#f472b6" stroke-width="2"/>
-                <circle cx="35" cy="35" r="19" fill="rgba(168,85,247,0.16)" stroke="#c084fc" stroke-width="1.8"/>
-                <circle class="online-link-dot" cx="25" cy="35" r="4.5" fill="#4ade80"/>
-                <circle class="online-link-dot" cx="45" cy="35" r="4.5" fill="#f472b6" style="animation-delay:0.3s;"/>
-                <path d="M29.5,35 L40.5,35" stroke="#fef08a" stroke-width="2.2" stroke-dasharray="3 2"/>
-            </svg>
+            <div class="glass-card-btn" onclick="playSfx('menuClick'); navigateTo('hokm-mode-menu')">
+                <div class="card-btn-info">
+                    <h3>بازی حکم</h3>
+                </div>
+                <svg width="74" height="74" viewBox="0 0 80 80" class="hokm-float">
+                    <rect x="18" y="16" width="44" height="56" rx="8" fill="#17102e" stroke="#f472b6" stroke-width="2.2"/>
+                    <path d="M28,14 L33,6 L40,12 L47,6 L52,14 Z" fill="#facc15"/>
+                    <path d="M40,30 C40,30 29,40 29,47 C29,51 33,53 37,51 L35,58 L45,58 L43,51 C47,53 51,51 51,47 C51,40 40,30 40,30 Z" fill="#f472b6"/>
+                </svg>
+            </div>
+            <div class="glass-card-btn" onclick="playSfx('menuClick'); openOnlineMenuModal()">
+                <div class="card-btn-info">
+                    <h3>بازی آنلاین</h3>
+                </div>
+                <svg width="72" height="72" viewBox="0 0 70 70">
+                    <circle class="online-pulse-ring" cx="35" cy="35" r="24" fill="none" stroke="#f472b6" stroke-width="2"/>
+                    <circle cx="35" cy="35" r="19" fill="rgba(168,85,247,0.16)" stroke="#c084fc" stroke-width="1.8"/>
+                    <circle class="online-link-dot" cx="25" cy="35" r="4.5" fill="#4ade80"/>
+                    <circle class="online-link-dot" cx="45" cy="35" r="4.5" fill="#f472b6" style="animation-delay:0.3s;"/>
+                    <path d="M29.5,35 L40.5,35" stroke="#fef08a" stroke-width="2.2" stroke-dasharray="3 2"/>
+                </svg>
+            </div>
         </div>
     </div>
 
     <!-- ==================== 4. HOKM MODE MENU ==================== -->
     <div id="hokm-mode-menu" class="screen hidden-screen">
-        <div class="top-bar">
-            <div class="top-brand"><span>بازی حکم</span></div>
-            <button class="icon-btn" onclick="playSfx('back'); navigateTo('pasoor-menu')">بازگشت ➔</button>
-        </div>
-        <div class="menu-hero">
-            <h2>انتخاب نوع بازی حکم</h2>
+        <div class="vpn-top-toolbar">
+            <span>🛡️</span>
+            <span>برای بازی های انلاین نیاز به فیلترشکن دارید</span>
         </div>
 
-        <div class="glass-card-btn" onclick="playSfx('startGame'); startHokmGame(4, false)">
-            <div class="card-btn-info">
-                <h3>حکم چهار نفره</h3>
+        <div class="screen-body">
+            <div class="top-bar">
+                <div class="top-brand"><span>بازی حکم</span></div>
+                <button class="icon-btn" onclick="playSfx('back'); navigateTo('pasoor-menu')">بازگشت ➔</button>
             </div>
-            <svg width="70" height="70" viewBox="0 0 70 70">
-                <circle class="quad-ring" cx="35" cy="35" r="22" fill="none" stroke="rgba(244,114,182,0.45)" stroke-width="1.8" stroke-dasharray="6 5"/>
-                <circle cx="35" cy="12" r="6.5" fill="#f472b6"/>
-                <circle cx="35" cy="58" r="6.5" fill="#f472b6"/>
-                <circle cx="12" cy="35" r="6.5" fill="#c084fc"/>
-                <circle cx="58" cy="35" r="6.5" fill="#c084fc"/>
-            </svg>
-        </div>
+            <div class="menu-hero">
+                <h2>انتخاب نوع بازی حکم</h2>
+            </div>
 
-        <div class="glass-card-btn" onclick="playSfx('startGame'); startHokmGame(2, false)">
-            <div class="card-btn-info">
-                <h3>حکم دو نفره</h3>
+            <div class="glass-card-btn" onclick="playSfx('startGame'); startHokmGame(4, false)">
+                <div class="card-btn-info">
+                    <h3>حکم چهار نفره</h3>
+                </div>
+                <svg width="70" height="70" viewBox="0 0 70 70">
+                    <circle class="quad-ring" cx="35" cy="35" r="22" fill="none" stroke="rgba(244,114,182,0.45)" stroke-width="1.8" stroke-dasharray="6 5"/>
+                    <circle cx="35" cy="12" r="6.5" fill="#f472b6"/>
+                    <circle cx="35" cy="58" r="6.5" fill="#f472b6"/>
+                    <circle cx="12" cy="35" r="6.5" fill="#c084fc"/>
+                    <circle cx="58" cy="35" r="6.5" fill="#c084fc"/>
+                </svg>
             </div>
-            <svg width="70" height="70" viewBox="0 0 70 70">
-                <circle class="duo-p1" cx="35" cy="16" r="8" fill="#c084fc" stroke="#fbcfe8" stroke-width="1.5"/>
-                <line x1="35" y1="26" x2="35" y2="44" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="4 3"/>
-                <circle class="duo-p2" cx="35" cy="54" r="8" fill="#f472b6" stroke="#fef08a" stroke-width="1.5"/>
-            </svg>
-        </div>
 
-        <div class="glass-card-btn" onclick="playSfx('menuClick'); openOnlineMenuModal()">
-            <div class="card-btn-info">
-                <h3>بازی آنلاین</h3>
+            <div class="glass-card-btn" onclick="playSfx('startGame'); startHokmGame(2, false)">
+                <div class="card-btn-info">
+                    <h3>حکم دو نفره</h3>
+                </div>
+                <svg width="70" height="70" viewBox="0 0 70 70">
+                    <circle class="duo-p1" cx="35" cy="16" r="8" fill="#c084fc" stroke="#fbcfe8" stroke-width="1.5"/>
+                    <line x1="35" y1="26" x2="35" y2="44" stroke="#f472b6" stroke-width="2.5" stroke-dasharray="4 3"/>
+                    <circle class="duo-p2" cx="35" cy="54" r="8" fill="#f472b6" stroke="#fef08a" stroke-width="1.5"/>
+                </svg>
             </div>
-            <svg width="70" height="70" viewBox="0 0 70 70">
-                <circle class="online-pulse-ring" cx="35" cy="35" r="24" fill="none" stroke="#f472b6" stroke-width="2"/>
-                <circle cx="35" cy="35" r="19" fill="rgba(168,85,247,0.16)" stroke="#c084fc" stroke-width="1.8"/>
-                <circle class="online-link-dot" cx="25" cy="35" r="4.5" fill="#4ade80"/>
-                <circle class="online-link-dot" cx="45" cy="35" r="4.5" fill="#f472b6" style="animation-delay:0.3s;"/>
-                <path d="M29.5,35 L40.5,35" stroke="#fef08a" stroke-width="2.2" stroke-dasharray="3 2"/>
-            </svg>
+
+            <div class="glass-card-btn" onclick="playSfx('menuClick'); openOnlineMenuModal()">
+                <div class="card-btn-info">
+                    <h3>بازی آنلاین</h3>
+                </div>
+                <svg width="70" height="70" viewBox="0 0 70 70">
+                    <circle class="online-pulse-ring" cx="35" cy="35" r="24" fill="none" stroke="#f472b6" stroke-width="2"/>
+                    <circle cx="35" cy="35" r="19" fill="rgba(168,85,247,0.16)" stroke="#c084fc" stroke-width="1.8"/>
+                    <circle class="online-link-dot" cx="25" cy="35" r="4.5" fill="#4ade80"/>
+                    <circle class="online-link-dot" cx="45" cy="35" r="4.5" fill="#f472b6" style="animation-delay:0.3s;"/>
+                    <path d="M29.5,35 L40.5,35" stroke="#fef08a" stroke-width="2.2" stroke-dasharray="3 2"/>
+                </svg>
+            </div>
         </div>
     </div>
 
     <!-- ==================== 5. ACTIVE GAME SCREEN ==================== -->
     <div id="game-screen" class="screen hidden-screen">
+        <div class="vpn-top-toolbar">
+            <span>🛡️</span>
+            <span>برای بازی های انلاین نیاز به فیلترشکن دارید</span>
+        </div>
+
         <div class="toolbar-wrapper">
             <div class="game-hud">
                 <div class="trick-count-box" title="دست‌های گرفته شده حریف در این راند">
@@ -1065,7 +1138,7 @@
             <div style="display:flex; flex-direction:column; align-items:center; gap:5px; width:100%;">
                 <div class="game-status-banner" id="status-banner">آماده‌سازی میز گرد کازینویی...</div>
                 <div class="player-tag" id="tag-bottom">
-                    <span>شما</span>
+                    <span id="name-bottom">شما</span>
                     <span class="hakem-crown" id="crown-bottom"></span>
                 </div>
             </div>
@@ -1083,11 +1156,51 @@
         <div id="anim-layer"></div>
     </div>
 
+    <!-- ==================== PROFILE MODAL (REGISTER / LOGIN / EDIT) ==================== -->
+    <div id="profile-modal" class="overlay-modal hidden">
+        <div class="modal-box">
+            <h3 style="font-size:18px; font-weight:900; color:#fbcfe8;">پروفایل کاربری 👤</h3>
+            <p id="profile-current-badge" style="font-size:11.5px; color:#4ade80; margin-top:4px; font-weight:800;">وضعیت: مهمان</p>
+
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" id="prof-tab-register" onclick="switchProfileTab('register')">ثبت‌نام</button>
+                <button class="admin-tab-btn" id="prof-tab-login" onclick="switchProfileTab('login')">ورود</button>
+                <button class="admin-tab-btn" id="prof-tab-edit" onclick="switchProfileTab('edit')">ویرایش پروفایل</button>
+            </div>
+
+            <!-- فرم ثبت‌نام -->
+            <div id="prof-form-register">
+                <input type="text" id="reg-name" class="form-input" placeholder="نام نمایشی شما">
+                <input type="text" id="reg-unique-id" class="form-input" placeholder="آیدی اختصاصی و غیرتکراری (مثلاً zeuc_ali)" autocomplete="off">
+                <input type="password" id="reg-password" class="form-input" placeholder="رمز عبور اختصاصی" autocomplete="off">
+                <button class="primary-action-btn" onclick="handleRegisterProfile()">ثبت‌نام و ساخت حساب</button>
+            </div>
+
+            <!-- فرم ورود -->
+            <div id="prof-form-login" style="display:none;">
+                <input type="text" id="login-unique-id" class="form-input" placeholder="آیدی اختصاصی خود را وارد کنید" autocomplete="off">
+                <input type="password" id="login-password" class="form-input" placeholder="رمز عبور خود را وارد کنید" autocomplete="off">
+                <button class="primary-action-btn" onclick="handleLoginProfile()">ورود به حساب</button>
+            </div>
+
+            <!-- فرم ویرایش پروفایل -->
+            <div id="prof-form-edit" style="display:none;">
+                <input type="text" id="edit-name" class="form-input" placeholder="نام نمایشی جدید">
+                <input type="text" id="edit-unique-id" class="form-input" placeholder="آیدی اختصاصی جدید (غیرتکراری)" autocomplete="off">
+                <input type="password" id="edit-password" class="form-input" placeholder="رمز عبور جدید" autocomplete="off">
+                <button class="primary-action-btn" onclick="handleEditProfile()">ذخیره تغییرات پروفایل</button>
+            </div>
+
+            <div id="profile-msg" style="font-size:11.5px; font-weight:800; margin-top:8px; min-height:20px; color:#fbcfe8;"></div>
+            <button class="secondary-action-btn" onclick="closeProfileModal()">بستن</button>
+        </div>
+    </div>
+
     <!-- ==================== ONLINE MENU MODAL ==================== -->
     <div id="online-menu-modal" class="overlay-modal hidden">
         <div class="modal-box">
             <h3 style="font-size:18px; font-weight:900; color:#fbcfe8;">بازی آنلاین 🌐</h3>
-            <p style="font-size:12px; color:#cbd5e1; margin-top:4px;">اتصال به سرور فایربیس Zeuc Game</p>
+            <p style="font-size:11.5px; color:#facc15; margin-top:4px; font-weight:700;">برای بازی های انلاین نیاز به فیلترشکن دارید</p>
 
             <div style="text-align:right; margin-top:12px; font-size:12px; font-weight:800; color:#fbcfe8;">نوع بازی آنلاین:</div>
             <div class="mode-pill-row">
@@ -1098,6 +1211,32 @@
             <button class="primary-action-btn" onclick="openCreateJoinRoomModal()">🏠 ساخت اتاق (ساخت و ورود با رمز)</button>
             <button class="secondary-action-btn" style="background:rgba(168,85,247,0.2); border-color:#c084fc; color:#fff;" onclick="startRandomMatchmaking()">🎲 بازی رندوم (جستجوی حریف)</button>
             <button class="secondary-action-btn" onclick="closeOnlineMenuModal()">بستن</button>
+        </div>
+    </div>
+
+    <!-- ==================== RANDOM MATCHMAKING GRAPHIC LOADER MODAL ==================== -->
+    <div id="random-search-modal" class="overlay-modal hidden">
+        <div class="modal-box">
+            <h3 style="font-size:18px; font-weight:900; color:#fbcfe8;">جستجوی حریف رندوم 🎲</h3>
+            <p id="random-search-mode-label" style="font-size:12px; color:#cbd5e1; margin-top:4px;">حالت: حکم دو نفره</p>
+
+            <div style="display:flex; justify-content:center; margin:14px 0;">
+                <svg width="120" height="120" viewBox="0 0 120 120">
+                    <circle class="radar-ring" cx="60" cy="60" r="46" fill="none" stroke="#f472b6" stroke-width="2.5"/>
+                    <circle class="radar-ring" cx="60" cy="60" r="46" fill="none" stroke="#c084fc" stroke-width="2" style="animation-delay:0.9s;"/>
+                    <circle cx="60" cy="60" r="34" fill="rgba(88, 28, 135, 0.35)" stroke="#a855f7" stroke-width="1.5"/>
+                    <g class="radar-sweep">
+                        <line x1="60" y1="60" x2="60" y2="24" stroke="#fbcfe8" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="60" cy="24" r="4.5" fill="#facc15"/>
+                    </g>
+                    <circle cx="60" cy="60" r="8" fill="#f472b6"/>
+                </svg>
+            </div>
+
+            <div id="random-search-status" style="font-size:13px; font-weight:800; color:#fff;">در حال پیدا کردن کاربران آنلاین...</div>
+            <div id="random-search-timer" style="font-size:15px; font-weight:900; color:#facc15; margin-top:6px;">زمان باقی‌مانده: ۶۰ ثانیه</div>
+
+            <button class="secondary-action-btn" style="margin-top:14px;" onclick="cancelRandomMatchmaking()">لغو جستجو</button>
         </div>
     </div>
 
@@ -1221,37 +1360,231 @@
         console.warn('Firebase init fallback:', e);
     }
 
-    const myUserId = localStorage.getItem('zeuc_uid') || ('user_' + Math.random().toString(36).slice(2, 9));
-    localStorage.setItem('zeuc_uid', myUserId);
-    const myDisplayName = 'کاربر_' + myUserId.slice(-4);
+    const sessionUid = localStorage.getItem('zeuc_uid') || ('user_' + Math.random().toString(36).slice(2, 9));
+    localStorage.setItem('zeuc_uid', sessionUid);
+
+    let activeProfile = JSON.parse(localStorage.getItem('zeuc_active_profile') || 'null');
+
+    function getCurrentDisplayName() {
+        if (activeProfile && activeProfile.name) {
+            return `${activeProfile.name} (@${activeProfile.uniqueId})`;
+        }
+        return 'کاربر_' + sessionUid.slice(-4);
+    }
+
+    function updateProfileTopBadge() {
+        const badge = document.getElementById('profile-current-badge');
+        const btnLabel = document.getElementById('profile-btn-label');
+        const bottomName = document.getElementById('name-bottom');
+        if (activeProfile) {
+            btnLabel.textContent = `@${activeProfile.uniqueId}`;
+            badge.style.color = '#4ade80';
+            badge.textContent = `حساب فعال: ${activeProfile.name} (@${activeProfile.uniqueId})`;
+            if (bottomName) bottomName.textContent = activeProfile.name;
+        } else {
+            btnLabel.textContent = 'پروفایل';
+            badge.style.color = '#facc15';
+            badge.textContent = 'وضعیت: وارد نشده (مهمان)';
+            if (bottomName) bottomName.textContent = 'شما';
+        }
+    }
+
+    function switchProfileTab(tab) {
+        playSfx('menuClick');
+        ['register', 'login', 'edit'].forEach(t => {
+            document.getElementById(`prof-tab-${t}`).classList.toggle('active', t === tab);
+            document.getElementById(`prof-form-${t}`).style.display = (t === tab) ? 'block' : 'none';
+        });
+        document.getElementById('profile-msg').textContent = '';
+
+        if (tab === 'edit' && activeProfile) {
+            document.getElementById('edit-name').value = activeProfile.name || '';
+            document.getElementById('edit-unique-id').value = activeProfile.uniqueId || '';
+            document.getElementById('edit-password').value = activeProfile.password || '';
+        }
+    }
+
+    function openProfileModal() {
+        playSfx('menuClick');
+        updateProfileTopBadge();
+        switchProfileTab(activeProfile ? 'edit' : 'register');
+        document.getElementById('profile-modal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+        playSfx('back');
+        document.getElementById('profile-modal').classList.add('hidden');
+    }
+
+    function sanitizeUniqueId(raw) {
+        return raw.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+    }
+
+    async function handleRegisterProfile() {
+        const name = document.getElementById('reg-name').value.trim();
+        const rawId = document.getElementById('reg-unique-id').value;
+        const uniqueId = sanitizeUniqueId(rawId);
+        const password = document.getElementById('reg-password').value.trim();
+        const msgEl = document.getElementById('profile-msg');
+
+        if (!name || uniqueId.length < 3 || password.length < 4) {
+            playSfx('back');
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'نام، آیدی اختصاصی (حداقل ۳ کاراکتر انگلیسی/عدد/_) و رمز (حداقل ۴ کاراکتر) الزامی است.';
+            return;
+        }
+
+        if (!db) {
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'اتصال به فایربیس برقرار نیست.';
+            return;
+        }
+
+        const idSnap = await db.ref(`users_by_id/${uniqueId}`).get();
+        if (idSnap.exists()) {
+            playSfx('back');
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = `آیدی @${uniqueId} قبلاً ثبت شده و غیرتکراری است! آیدی دیگری انتخاب کنید.`;
+            return;
+        }
+
+        const profileObj = {
+            uid: sessionUid,
+            name,
+            uniqueId,
+            password,
+            createdAt: Date.now()
+        };
+
+        await db.ref(`users_by_id/${uniqueId}`).set(profileObj);
+        activeProfile = profileObj;
+        localStorage.setItem('zeuc_active_profile', JSON.stringify(profileObj));
+        updateProfileTopBadge();
+        syncUserPresence(false);
+
+        playSfx('hokmSelect');
+        msgEl.style.color = '#4ade80';
+        msgEl.textContent = `ثبت‌نام با موفقیت انجام شد! آیدی اختصاصی شما: @${uniqueId}`;
+    }
+
+    async function handleLoginProfile() {
+        const uniqueId = sanitizeUniqueId(document.getElementById('login-unique-id').value);
+        const password = document.getElementById('login-password').value.trim();
+        const msgEl = document.getElementById('profile-msg');
+
+        if (!uniqueId || !password) {
+            playSfx('back');
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'آیدی اختصاصی و رمز عبور را وارد کنید.';
+            return;
+        }
+
+        if (!db) return;
+        const snap = await db.ref(`users_by_id/${uniqueId}`).get();
+        const user = snap.val();
+
+        if (!user || user.password !== password) {
+            playSfx('back');
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'آیدی اختصاصی یا رمز عبور اشتباه است!';
+            return;
+        }
+
+        activeProfile = user;
+        localStorage.setItem('zeuc_active_profile', JSON.stringify(user));
+        updateProfileTopBadge();
+        syncUserPresence(false);
+
+        playSfx('hokmSelect');
+        msgEl.style.color = '#4ade80';
+        msgEl.textContent = `خوش آمدید ${user.name} (@${user.uniqueId})!`;
+    }
+
+    async function handleEditProfile() {
+        const msgEl = document.getElementById('profile-msg');
+        if (!activeProfile) {
+            playSfx('back');
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'ابتدا ثبت‌نام کنید یا وارد حساب خود شوید.';
+            return;
+        }
+
+        const newName = document.getElementById('edit-name').value.trim();
+        const newUniqueId = sanitizeUniqueId(document.getElementById('edit-unique-id').value);
+        const newPassword = document.getElementById('edit-password').value.trim();
+
+        if (!newName || newUniqueId.length < 3 || newPassword.length < 4) {
+            playSfx('back');
+            msgEl.style.color = '#fb7185';
+            msgEl.textContent = 'اطلاعات ویرایش‌شده معتبر نیست.';
+            return;
+        }
+
+        if (!db) return;
+
+        if (newUniqueId !== activeProfile.uniqueId) {
+            const existsSnap = await db.ref(`users_by_id/${newUniqueId}`).get();
+            if (existsSnap.exists()) {
+                playSfx('back');
+                msgEl.style.color = '#fb7185';
+                msgEl.textContent = `آیدی @${newUniqueId} قبلاً توسط کاربر دیگری ثبت شده است!`;
+                return;
+            }
+            await db.ref(`users_by_id/${activeProfile.uniqueId}`).remove().catch(() => {});
+        }
+
+        const updatedObj = {
+            ...activeProfile,
+            name: newName,
+            uniqueId: newUniqueId,
+            password: newPassword,
+            updatedAt: Date.now()
+        };
+
+        await db.ref(`users_by_id/${newUniqueId}`).set(updatedObj);
+        activeProfile = updatedObj;
+        localStorage.setItem('zeuc_active_profile', JSON.stringify(updatedObj));
+        updateProfileTopBadge();
+        syncUserPresence(false);
+
+        playSfx('hokmSelect');
+        msgEl.style.color = '#4ade80';
+        msgEl.textContent = 'پروفایل شما با موفقیت ویرایش شد!';
+    }
 
     /* ==================== 0B. OWNER PANEL, BROADCAST & MEMBERS STATE ==================== */
     const OWNER_PASS_CODE = 'negfer8679';
     let currentMembersTab = 'all';
     let selectedOnlineMode = 2;
     let activeMatchmakingRef = null;
+    let activeMatchmakingRoomListener = null;
     let activeRoomRef = null;
+    let randomCountdownInterval = null;
+    let randomTimeoutHandle = null;
 
     let membersData = [
-        { uid: myUserId, name: `شما (${myDisplayName})`, state: 'online', lastSeen: 'هم‌اکنون آنلاین' },
-        { uid: 'demo_1', name: 'آرش کازینو', state: 'ingame', lastSeen: 'هم‌اکنون در میز حکم' },
-        { uid: 'demo_2', name: 'نگین پاسور', state: 'ingame', lastSeen: 'هم‌اکنون در میز حکم' },
-        { uid: 'demo_3', name: 'سارا راد', state: 'online', lastSeen: 'هم‌اکنون آنلاین' },
-        { uid: 'demo_4', name: 'الهام مهر', state: 'offline', lastSeen: '۱۴ دقیقه پیش' }
+        { uid: sessionUid, name: `شما (${getCurrentDisplayName()})`, state: 'online', lastSeen: 'هم‌اکنون آنلاین' },
+        { uid: 'demo_1', name: 'آرش کازینو (@arash_z)', state: 'ingame', lastSeen: 'هم‌اکنون در میز حکم' },
+        { uid: 'demo_2', name: 'نگین پاسور (@negin_z)', state: 'ingame', lastSeen: 'هم‌اکنون در میز حکم' },
+        { uid: 'demo_3', name: 'سارا راد (@sara_r)', state: 'online', lastSeen: 'هم‌اکنون آنلاین' },
+        { uid: 'demo_4', name: 'الهام مهر (@elham_m)', state: 'offline', lastSeen: '۱۴ دقیقه پیش' }
     ];
 
     function syncUserPresence(inGame) {
         const state = inGame ? 'ingame' : 'online';
         const lastSeen = inGame ? 'هم‌اکنون در بازی' : 'هم‌اکنون آنلاین';
-        const me = membersData.find(m => m.uid === myUserId);
+        const displayName = getCurrentDisplayName();
+        const me = membersData.find(m => m.uid === sessionUid);
         if (me) {
+            me.name = `شما (${displayName})`;
             me.state = state;
             me.lastSeen = lastSeen;
         }
         if (db) {
-            db.ref(`presence/${myUserId}`).set({
-                uid: myUserId,
-                name: myDisplayName,
+            db.ref(`presence/${sessionUid}`).set({
+                uid: sessionUid,
+                name: displayName,
+                uniqueId: activeProfile ? activeProfile.uniqueId : null,
                 state,
                 lastSeen,
                 updatedAt: Date.now()
@@ -1277,7 +1610,7 @@
             if (!val) return;
             const remoteList = Object.values(val).map(u => ({
                 uid: u.uid,
-                name: u.uid === myUserId ? `شما (${u.name || myDisplayName})` : (u.name || u.uid),
+                name: u.uid === sessionUid ? `شما (${u.name || getCurrentDisplayName()})` : (u.name || u.uid),
                 state: u.state || 'online',
                 lastSeen: u.lastSeen || 'هم‌اکنون آنلاین'
             }));
@@ -1397,17 +1730,14 @@
         }).join('');
     }
 
-    /* ==================== 0C. ONLINE LOBBY: CREATE ROOM & RANDOM MATCHMAKING ==================== */
+    /* ==================== 0C. ONLINE LOBBY: CREATE ROOM & RANDOM MATCHMAKING (60s TIMEOUT) ==================== */
     function openOnlineMenuModal() {
         document.getElementById('online-menu-modal').classList.remove('hidden');
     }
 
     function closeOnlineMenuModal() {
         playSfx('back');
-        if (activeMatchmakingRef) {
-            activeMatchmakingRef.remove().catch(() => {});
-            activeMatchmakingRef = null;
-        }
+        cleanupRandomMatchmaking();
         document.getElementById('online-menu-modal').classList.add('hidden');
     }
 
@@ -1471,7 +1801,7 @@
         }
 
         const players = existing && existing.players ? existing.players : {};
-        players[myUserId] = { name: myDisplayName, joinedAt: Date.now() };
+        players[sessionUid] = { name: getCurrentDisplayName(), joinedAt: Date.now() };
 
         await roomRef.set({
             mode: selectedOnlineMode,
@@ -1484,44 +1814,120 @@
         launchOnlineGameScreen(selectedOnlineMode, `اتاق اختصاصی #${roomCode}`);
     }
 
-    async function startRandomMatchmaking() {
-        playSfx('startGame');
-        const box = document.querySelector('#online-menu-modal .modal-box');
-        if (!db) return;
+    function cleanupRandomMatchmaking() {
+        if (randomCountdownInterval) {
+            clearInterval(randomCountdownInterval);
+            randomCountdownInterval = null;
+        }
+        if (randomTimeoutHandle) {
+            clearTimeout(randomTimeoutHandle);
+            randomTimeoutHandle = null;
+        }
+        if (activeMatchmakingRef) {
+            activeMatchmakingRef.remove().catch(() => {});
+            activeMatchmakingRef = null;
+        }
+        if (activeMatchmakingRoomListener) {
+            activeMatchmakingRoomListener.ref.off('value', activeMatchmakingRoomListener.cb);
+            activeMatchmakingRoomListener = null;
+        }
+    }
 
-        const queuePath = `matchmaking/${selectedOnlineMode}p`;
-        const myQueueRef = db.ref(`${queuePath}/${myUserId}`);
+    function cancelRandomMatchmaking() {
+        playSfx('back');
+        cleanupRandomMatchmaking();
+        document.getElementById('random-search-modal').classList.add('hidden');
+        document.getElementById('online-menu-modal').classList.remove('hidden');
+    }
+
+    async function startRandomMatchmaking() {
+        if (!db) return;
+        playSfx('startGame');
+        cleanupRandomMatchmaking();
+
+        const neededCount = selectedOnlineMode;
+        const queuePath = `matchmaking/${neededCount}p`;
+        const myQueueRef = db.ref(`${queuePath}/${sessionUid}`);
         activeMatchmakingRef = myQueueRef;
 
+        document.getElementById('online-menu-modal').classList.add('hidden');
+        document.getElementById('random-search-modal').classList.remove('hidden');
+        document.getElementById('random-search-mode-label').textContent = `حالت: حکم ${neededCount === 2 ? 'دو نفره' : 'چهار نفره'} (نیاز به ${neededCount} بازیکن)`;
+        document.getElementById('random-search-status').textContent = 'در حال جستجوی کاربران آنلاین...';
+
+        let remainingSec = 60;
+        const timerEl = document.getElementById('random-search-timer');
+        timerEl.textContent = `زمان باقی‌مانده: ${remainingSec} ثانیه`;
+
         await myQueueRef.set({
-            uid: myUserId,
-            name: myDisplayName,
-            mode: selectedOnlineMode,
+            uid: sessionUid,
+            name: getCurrentDisplayName(),
+            mode: neededCount,
             joinedAt: Date.now()
         });
 
-        const waitBanner = document.createElement('div');
-        waitBanner.id = 'mm-wait-msg';
-        waitBanner.style.cssText = 'margin-top:10px; color:#facc15; font-size:12px; font-weight:800;';
-        waitBanner.textContent = 'در حال جستجوی حریف آنلاین...';
-        if (!document.getElementById('mm-wait-msg')) box.appendChild(waitBanner);
+        // گوش دادن به اتاق رندوم اختصاص‌یافته برای این کاربر
+        const myAssignedRoomRef = db.ref(`random_matches/${neededCount}p/${sessionUid}`);
+        const roomCb = snap => {
+            const matchInfo = snap.val();
+            if (matchInfo && matchInfo.roomId) {
+                cleanupRandomMatchmaking();
+                myAssignedRoomRef.remove().catch(() => {});
+                document.getElementById('random-search-modal').classList.add('hidden');
+                activeRoomRef = db.ref(`rooms/${matchInfo.roomId}`);
+                playSfx('hokmSelect');
+                launchOnlineGameScreen(neededCount, `اتاق رندوم #${matchInfo.roomId}`);
+            }
+        };
+        myAssignedRoomRef.on('value', roomCb);
+        activeMatchmakingRoomListener = { ref: myAssignedRoomRef, cb: roomCb };
 
+        // بررسی صف رندوم و اتصال فوری کاربران کافی
         db.ref(queuePath).on('value', async snap => {
             const entries = snap.val() || {};
             const list = Object.values(entries).sort((a, b) => a.joinedAt - b.joinedAt);
-            const needed = selectedOnlineMode;
-            if (list.length >= needed) {
-                const matched = list.slice(0, needed);
-                if (matched.some(u => u.uid === myUserId)) {
+            document.getElementById('random-search-status').textContent =
+                `کاربران پیدا شده: ${Math.min(list.length, neededCount)} از ${neededCount}`;
+
+            if (list.length >= neededCount) {
+                const group = list.slice(0, neededCount);
+                // اولین نفر در صف مسئول ساخت اتاق مشترک و اتصال همه اعضای گروه است
+                if (group[0].uid === sessionUid) {
                     db.ref(queuePath).off();
-                    for (const u of matched) {
+                    const roomId = `rnd_${neededCount}p_${Date.now()}`;
+                    const playersMap = {};
+                    group.forEach(u => {
+                        playersMap[u.uid] = { name: u.name, joinedAt: u.joinedAt };
+                    });
+
+                    await db.ref(`rooms/${roomId}`).set({
+                        mode: neededCount,
+                        isRandom: true,
+                        players: playersMap,
+                        createdAt: Date.now()
+                    });
+
+                    for (const u of group) {
+                        await db.ref(`random_matches/${neededCount}p/${u.uid}`).set({ roomId });
                         await db.ref(`${queuePath}/${u.uid}`).remove().catch(() => {});
                     }
-                    document.getElementById('online-menu-modal').classList.add('hidden');
-                    launchOnlineGameScreen(selectedOnlineMode, 'بازی رندوم آنلاین');
                 }
             }
         });
+
+        // تایمر ۶۰ ثانیه‌ای
+        randomCountdownInterval = setInterval(() => {
+            remainingSec--;
+            timerEl.textContent = `زمان باقی‌مانده: ${Math.max(0, remainingSec)} ثانیه`;
+        }, 1000);
+
+        randomTimeoutHandle = setTimeout(() => {
+            db.ref(queuePath).off();
+            cleanupRandomMatchmaking();
+            playSfx('roundLose');
+            document.getElementById('random-search-status').textContent = 'تایم‌اوت (۱ دقیقه تمام شد) و حریف کافی پیدا نشد.';
+            timerEl.textContent = 'زمان پایان یافت';
+        }, 60000);
     }
 
     function launchOnlineGameScreen(mode, titleLabel) {
@@ -1545,7 +1951,7 @@
 
     function toggleSound() {
         soundEnabled = !soundEnabled;
-        document.getElementById('global-sound-btn').textContent = soundEnabled ? '🔊 صدا' : '🔇 بی‌صدا';
+        document.getElementById('global-sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
         if (soundEnabled) playSfx('menuClick');
     }
 
@@ -1672,6 +2078,7 @@
             if (el) el.innerHTML = createSuitBadgeSVG(s, 36);
         });
 
+        updateProfileTopBadge();
         renderBroadcastBanner();
         syncUserPresence(false);
         listenFirebasePresenceAndBroadcast();
@@ -1702,7 +2109,10 @@
     function navigateTo(id) {
         document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden-screen'));
         document.getElementById(id).classList.remove('hidden-screen');
-        if (id === 'main-menu') renderBroadcastBanner();
+        if (id === 'main-menu') {
+            renderBroadcastBanner();
+            updateProfileTopBadge();
+        }
     }
 
     /* ==================== 3. HIGH-FPS ANIMATION HELPER ==================== */
@@ -1981,6 +2391,7 @@
 
     function startHokmGame(mode, isOnline = false) {
         syncUserPresence(true);
+        updateProfileTopBadge();
         gameState.mode = mode;
         gameState.isOnline = isOnline;
         gameState.matchScore = { teamA: 0, teamB: 0 };
@@ -2002,7 +2413,7 @@
     function forfeitGame() {
         syncUserPresence(false);
         if (activeRoomRef) {
-            activeRoomRef.child(`forfeitedBy/${myUserId}`).set(true).catch(() => {});
+            activeRoomRef.child(`forfeitedBy/${sessionUid}`).set(true).catch(() => {});
             activeRoomRef = null;
         }
         playSfx('roundLose');
@@ -2682,7 +3093,7 @@
     function setStatus(msg) { document.getElementById('status-banner').textContent = msg; }
 
     function getPlayerLabel(p) {
-        if (p === 'bottom') return 'شما';
+        if (p === 'bottom') return activeProfile ? activeProfile.name : 'شما';
         if (p === 'top') return gameState.mode === 4 ? 'هم‌تیمی (روبه‌رو)' : 'حریف';
         if (p === 'right') return 'حریف راست';
         return 'حریف چپ';
