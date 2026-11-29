@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Zeuc Game | بازی‌های پاسوری کازینویی</title>
+    <title>Zeuc Game | بازی‌های پاسوری و دوز آنلاین</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
 
@@ -55,7 +55,6 @@
             flex-direction: column;
         }
 
-        /* ==================== TOP VPN TOOLBAR ==================== */
         .vpn-top-toolbar {
             width: 100%;
             background: linear-gradient(90deg, rgba(88, 28, 135, 0.65), rgba(157, 23, 77, 0.55), rgba(88, 28, 135, 0.65));
@@ -73,7 +72,6 @@
             z-index: 25;
         }
 
-        /* ==================== LOADING SCREEN ==================== */
         #loading-screen {
             position: absolute;
             inset: 0;
@@ -142,7 +140,6 @@
             transition: width 0.25s ease;
         }
 
-        /* ==================== SCREENS ==================== */
         .screen {
             position: absolute;
             inset: 0;
@@ -260,7 +257,7 @@
             50% { filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.85)); }
         }
 
-        .menu-hero { text-align: center; margin: 6px 0 18px; }
+        .menu-hero { text-align: center; margin: 6px 0 16px; }
         .menu-hero h2 { font-size: 20px; font-weight: 900; }
 
         .glass-card-btn {
@@ -299,6 +296,22 @@
         @keyframes fanLeft { 0%, 100% { transform: rotate(-18deg) translateY(0); } 50% { transform: rotate(-26deg) translateY(-3px); } }
         @keyframes fanCenter { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(0deg) translateY(-6px); } }
         @keyframes fanRight { 0%, 100% { transform: rotate(18deg) translateY(0); } 50% { transform: rotate(26deg) translateY(-3px); } }
+
+        .ttt-icon-wrap { animation: tttFloat 2.4s ease-in-out infinite; transform-origin: center; }
+        .ttt-x-pulse { animation: tttPulseA 1.6s ease-in-out infinite; transform-origin: 24px 24px; }
+        .ttt-o-pulse { animation: tttPulseB 1.6s ease-in-out infinite; transform-origin: 54px 54px; }
+        @keyframes tttFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        @keyframes tttPulseA {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px #f472b6); }
+            50% { transform: scale(1.14); filter: drop-shadow(0 0 11px #f472b6); }
+        }
+        @keyframes tttPulseB {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px #4ade80); }
+            50% { transform: scale(1.14); filter: drop-shadow(0 0 11px #4ade80); }
+        }
 
         .hokm-float { animation: hokmFloat 2.4s ease-in-out infinite; transform-origin: center; }
         @keyframes hokmFloat {
@@ -366,7 +379,6 @@
             transform-origin: 60px 60px;
         }
 
-        /* ==================== GAME SCREEN & CUSTOM TOOLBAR ==================== */
         #game-screen {
             padding: 0;
             justify-content: space-between;
@@ -408,26 +420,42 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 11px;
             padding: 3px 7px;
-            min-width: 52px;
+            min-width: 48px;
             line-height: 1.25;
         }
 
-        .trick-count-title { font-size: 9.5px; color: #cbd5e1; font-weight: 700; }
-        .trick-count-val { font-size: 12.5px; font-weight: 900; }
+        .trick-count-title { font-size: 9px; color: #cbd5e1; font-weight: 700; }
+        .trick-count-val { font-size: 12px; font-weight: 900; }
 
         .match-score-center {
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 4px;
             background: rgba(244, 114, 182, 0.11);
             border: 1px solid rgba(244, 114, 182, 0.32);
             border-radius: 12px;
             padding: 5px 6px;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 900;
             white-space: nowrap;
+        }
+
+        .chat-toggle-btn {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(236, 72, 153, 0.28));
+            border: 1.5px solid rgba(244, 114, 182, 0.65);
+            color: #fdf2f8;
+            padding: 5px 7px;
+            border-radius: 12px;
+            font-family: 'Vazirmatn', sans-serif;
+            font-size: 10.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            flex-shrink: 0;
         }
 
         .forfeit-exit-btn {
@@ -456,17 +484,74 @@
             border: 1.5px solid #f472b6;
             border-top: none;
             border-radius: 0 0 16px 16px;
-            padding: 3px 14px 5px;
+            padding: 3px 12px 5px;
             display: flex;
             align-items: center;
             gap: 6px;
-            font-size: 11px;
+            font-size: 10.5px;
             font-weight: 900;
             color: #fbcfe8;
             box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65), 0 0 14px rgba(244, 114, 182, 0.25);
         }
 
-        /* ==================== ROUND 3D SVG CASINO TABLE ==================== */
+        .turn-timer-pill {
+            background: rgba(250, 204, 21, 0.15);
+            border: 1px solid rgba(250, 204, 21, 0.65);
+            color: #fef08a;
+            border-radius: 99px;
+            padding: 1px 8px;
+            font-size: 10.5px;
+            font-weight: 900;
+        }
+
+        .turn-timer-pill.urgent {
+            background: rgba(239, 68, 68, 0.28);
+            border-color: #fb7185;
+            color: #fecdd3;
+        }
+
+        .game-chat-drawer {
+            position: absolute;
+            top: 86px;
+            left: 10px;
+            right: 10px;
+            height: 250px;
+            background: rgba(17, 11, 34, 0.96);
+            backdrop-filter: blur(18px);
+            border: 1.5px solid #f472b6;
+            border-radius: 20px;
+            z-index: 52;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.88);
+        }
+
+        .game-chat-drawer.hidden { display: none; }
+
+        .chat-messages-box {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 4px;
+            text-align: right;
+        }
+
+        .chat-msg-bubble {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(244, 114, 182, 0.25);
+            border-radius: 12px;
+            padding: 6px 9px;
+            font-size: 11.5px;
+        }
+
+        .chat-msg-bubble.mine {
+            background: rgba(236, 72, 153, 0.22);
+            border-color: rgba(244, 114, 182, 0.55);
+        }
+
         .casino-arena {
             position: relative;
             flex: 1;
@@ -592,6 +677,39 @@
             transform: translateY(-7px) scale(1.06);
         }
 
+        .ttt-board-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 74px);
+            grid-template-rows: repeat(3, 74px);
+            gap: 8px;
+            z-index: 14;
+            padding: 10px;
+            background: rgba(14, 10, 28, 0.78);
+            border: 1.5px solid rgba(244, 114, 182, 0.45);
+            border-radius: 20px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+        }
+
+        .ttt-cell-btn {
+            width: 74px;
+            height: 74px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+        }
+
+        .ttt-cell-btn:active { transform: scale(0.93); }
+        .ttt-cell-btn.win-cell {
+            background: rgba(250, 204, 21, 0.22);
+            border-color: #facc15;
+            box-shadow: 0 0 16px rgba(250, 204, 21, 0.7);
+        }
+
         .game-status-banner {
             background: rgba(15, 10, 30, 0.92);
             border: 1px solid rgba(244, 114, 182, 0.5);
@@ -687,7 +805,6 @@
             will-change: transform;
         }
 
-        /* ==================== MODALS & FULLSCREEN GLASS ADMIN PANEL ==================== */
         .overlay-modal {
             position: absolute;
             inset: 0;
@@ -857,6 +974,14 @@
             font-size: 11.5px;
         }
 
+        .member-row.spectatable {
+            border-color: rgba(244, 114, 182, 0.55);
+            background: rgba(168, 85, 247, 0.13);
+            cursor: pointer;
+        }
+
+        .member-row.spectatable:active { transform: scale(0.98); }
+
         .status-badge-svg {
             display: inline-flex;
             align-items: center;
@@ -941,14 +1066,12 @@
         .floating-action-bar.hidden { display: none; }
     </style>
 
-    <!-- Firebase Compat SDK for Realtime Database -->
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 </head>
 <body>
 
 <div id="app">
-    <!-- ==================== 1. LOADING SCREEN ==================== -->
     <div id="loading-screen">
         <div class="zeuc-logo-wrap">
             <svg viewBox="0 0 160 160" width="150" height="150">
@@ -971,13 +1094,12 @@
             </svg>
         </div>
         <div class="brand-title">ZEUC GAME</div>
-        <div class="loading-sub" id="loading-text">اتصال به سرور فایربیس و میز گرد کازینویی...</div>
+        <div class="loading-sub" id="loading-text">اتصال به سرور فایربیس و میز بازی...</div>
         <div class="loader-bar-bg">
             <div class="loader-bar-fill" id="loader-fill"></div>
         </div>
     </div>
 
-    <!-- ==================== 2. MAIN MENU ==================== -->
     <div id="main-menu" class="screen hidden-screen">
         <div class="vpn-top-toolbar">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -1057,10 +1179,29 @@
                     </g>
                 </svg>
             </div>
+
+            <div class="glass-card-btn" onclick="playSfx('menuClick'); openGameSubmodeScreen('dooz')">
+                <div class="card-btn-info">
+                    <h3>بازی دوز</h3>
+                </div>
+                <svg width="76" height="76" viewBox="0 0 80 80" class="ttt-icon-wrap">
+                    <rect x="8" y="8" width="64" height="64" rx="16" fill="rgba(168,85,247,0.14)" stroke="rgba(244,114,182,0.4)" stroke-width="1.6"/>
+                    <line x1="30" y1="16" x2="30" y2="64" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="50" y1="16" x2="50" y2="64" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="16" y1="30" x2="64" y2="30" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round"/>
+                    <line x1="16" y1="50" x2="64" y2="50" stroke="#c084fc" stroke-width="2.4" stroke-linecap="round"/>
+                    <g class="ttt-x-pulse">
+                        <path d="M19,19 L26,26 M26,19 L19,26" stroke="#f472b6" stroke-width="2.8" stroke-linecap="round"/>
+                    </g>
+                    <g class="ttt-o-pulse">
+                        <circle cx="57" cy="57" r="4.5" fill="none" stroke="#4ade80" stroke-width="2.6"/>
+                    </g>
+                    <path d="M37,37 L43,43 M43,37 L37,43" stroke="#facc15" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
         </div>
     </div>
 
-    <!-- ==================== 3. PASOOR SUBMENU (GAMES LIST ONLY — NO ONLINE BUTTON HERE) ==================== -->
     <div id="pasoor-menu" class="screen hidden-screen">
         <div class="vpn-top-toolbar">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -1118,7 +1259,6 @@
         </div>
     </div>
 
-    <!-- ==================== 4. HOKM MODE MENU (NO ONLINE BUTTON HERE) ==================== -->
     <div id="hokm-mode-menu" class="screen hidden-screen">
         <div class="vpn-top-toolbar">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -1163,7 +1303,6 @@
         </div>
     </div>
 
-    <!-- ==================== 4B. SPECIFIC GAME SUBMENU SCREEN (OFFLINE vs ONLINE ONLY FOR CHOSEN GAME) ==================== -->
     <div id="game-submode-screen" class="screen hidden-screen">
         <div class="vpn-top-toolbar">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
@@ -1211,14 +1350,13 @@
         </div>
     </div>
 
-    <!-- ==================== 5. ACTIVE GAME SCREEN ==================== -->
     <div id="game-screen" class="screen hidden-screen">
         <div class="vpn-top-toolbar">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
                 <path d="M12 3L4 6.5V12.2C4 17.1 7.4 21.6 12 22.8C16.6 21.6 20 17.1 20 12.2V6.5L12 3Z" fill="rgba(244,114,182,0.25)" stroke="#fbcfe8" stroke-width="2"/>
                 <path d="M9 12.2L11 14.2L15.2 10" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span>برای بازی های انلاین نیاز به فیلترشکن دارید</span>
+            <span>برای بازی های انلاین نیاز به فیلترشکن دارید • تایم‌اوت هر نوبت: ۲۰ ثانیه</span>
         </div>
 
         <div class="toolbar-wrapper">
@@ -1230,29 +1368,50 @@
 
                 <div class="match-score-center">
                     <span style="color:#cbd5e1;" id="hud-center-opp">حریف</span>
-                    <span id="hud-opp-match" style="color:#facc15; font-size:13px;">۰</span>
+                    <span id="hud-opp-match" style="color:#facc15; font-size:12.5px;">۰</span>
                     <span style="color:#f472b6;">-</span>
-                    <span id="hud-you-match" style="color:#facc15; font-size:13px;">۰</span>
+                    <span id="hud-you-match" style="color:#facc15; font-size:12.5px;">۰</span>
                     <span style="color:#fbcfe8;" id="hud-center-you">شما</span>
                 </div>
+
+                <button class="chat-toggle-btn" onclick="toggleGameChatDrawer()" title="چت زنده بازی">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 5H20V16H8L4 20V5Z" stroke="#fbcfe8" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M8 10H16M8 13H13" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <span>چت</span>
+                </button>
 
                 <div class="trick-count-box" id="hud-right-box">
                     <span class="trick-count-title" id="hud-right-label">شما</span>
                     <span class="trick-count-val" id="hud-you-tricks" style="color:#f472b6;">۰</span>
                 </div>
 
-                <button class="forfeit-exit-btn" onclick="forfeitGame()" title="واگذاری و خروج از اتاق">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <button class="forfeit-exit-btn" onclick="forfeitGame()" title="خروج از بازی">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
                         <path d="M14 4H7C5.89543 4 5 4.89543 5 6V18C5 19.1046 5.89543 20 7 20H14" stroke="#fda4af" stroke-width="2.2" stroke-linecap="round"/>
                         <path d="M11 12H20M20 12L17 9M20 12L17 15" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
-                    <span>خروج</span>
+                    <span id="hud-exit-btn-label">خروج</span>
                 </button>
             </div>
 
             <div class="attached-hokm-pill" id="attached-hokm-badge">
                 <span style="color:#cbd5e1; font-size:10px;" id="hud-mode-badge-title">حکم:</span>
                 <span id="hud-hokm-svg-wrap" style="display:flex; align-items:center; gap:4px;">؟</span>
+                <span class="turn-timer-pill" id="turn-countdown-pill">نوبت: ۲۰s</span>
+            </div>
+        </div>
+
+        <div class="game-chat-drawer hidden" id="game-chat-drawer">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px solid rgba(244,114,182,0.3);">
+                <span style="font-size:12px; font-weight:900; color:#fbcfe8;">چت زنده میز بازی</span>
+                <button class="icon-btn" style="padding:3px 8px; font-size:10.5px;" onclick="toggleGameChatDrawer()">بستن</button>
+            </div>
+            <div class="chat-messages-box" id="game-chat-messages"></div>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+                <input type="text" id="game-chat-input" class="form-input" style="margin-top:0; padding:7px 10px; font-size:12px;" placeholder="پیام خود را بنویسید...">
+                <button class="primary-action-btn" style="margin-top:0; width:auto; padding:7px 12px; font-size:11.5px;" onclick="sendGameChatMessage()">ارسال</button>
             </div>
         </div>
 
@@ -1315,6 +1474,7 @@
                     <div class="played-slot slot-left" id="slot-left"></div>
                     <div class="played-slot slot-right" id="slot-right"></div>
                     <div class="haft-floor-grid" id="haft-floor-grid" style="display:none;"></div>
+                    <div class="ttt-board-grid" id="ttt-board-grid" style="display:none;"></div>
                 </div>
 
                 <div class="side-player" id="wrap-right">
@@ -1326,7 +1486,7 @@
             </div>
 
             <div style="display:flex; flex-direction:column; align-items:center; gap:5px; width:100%;">
-                <div class="game-status-banner" id="status-banner">آماده‌سازی میز گرد کازینویی...</div>
+                <div class="game-status-banner" id="status-banner">آماده‌سازی میز بازی...</div>
                 <div class="player-tag" id="tag-bottom">
                     <span id="name-bottom">شما</span>
                     <span class="hakem-crown" id="crown-bottom"></span>
@@ -1344,14 +1504,13 @@
             <button class="icon-btn" id="haft-drop-btn" style="background:rgba(244,114,182,0.22); border-color:#f472b6;" onclick="haftDropSelectedCard()">گذاشتن روی زمین</button>
         </div>
 
-        <div class="player-hand-wrap">
+        <div class="player-hand-wrap" id="player-hand-wrap">
             <div class="hand-cards" id="player-hand"></div>
         </div>
 
         <div id="anim-layer"></div>
     </div>
 
-    <!-- ==================== PROFILE MODAL ==================== -->
     <div id="profile-modal" class="overlay-modal hidden">
         <div class="modal-box">
             <h3 style="font-size:18px; font-weight:900; color:#fbcfe8;">پروفایل کاربری</h3>
@@ -1388,7 +1547,6 @@
         </div>
     </div>
 
-    <!-- ==================== ONLINE LOBBY MODAL FOR SELECTED GAME ==================== -->
     <div id="online-menu-modal" class="overlay-modal hidden">
         <div class="modal-box">
             <h3 style="font-size:18px; font-weight:900; color:#fbcfe8;">بازی آنلاین</h3>
@@ -1401,7 +1559,6 @@
         </div>
     </div>
 
-    <!-- ==================== RANDOM MATCHMAKING GRAPHIC LOADER MODAL ==================== -->
     <div id="random-search-modal" class="overlay-modal hidden">
         <div class="modal-box">
             <h3 style="font-size:18px; font-weight:900; color:#fbcfe8;">جستجوی حریف رندوم</h3>
@@ -1427,7 +1584,6 @@
         </div>
     </div>
 
-    <!-- ==================== CREATE / JOIN ROOM MODAL ==================== -->
     <div id="room-auth-modal" class="overlay-modal hidden">
         <div class="modal-box">
             <h3 style="font-size:18px; font-weight:900; color:#facc15;">ساخت و ورود به اتاق اختصاصی</h3>
@@ -1442,7 +1598,6 @@
         </div>
     </div>
 
-    <!-- ==================== OWNER AUTH MODAL ==================== -->
     <div id="owner-auth-modal" class="overlay-modal hidden">
         <div class="modal-box">
             <h3 style="font-size:18px; font-weight:900; color:#fbcfe8;">ورود بخش مالک</h3>
@@ -1454,7 +1609,6 @@
         </div>
     </div>
 
-    <!-- ==================== FULLSCREEN GLASS OWNER ADMIN PANEL MODAL (ALL CUSTOM SVG ICONS) ==================== -->
     <div id="owner-panel-modal" class="overlay-modal hidden" style="padding:0;">
         <div class="fullscreen-glass-panel">
             <div>
@@ -1506,6 +1660,9 @@
                         <button class="admin-tab-btn" id="tab-btn-online" onclick="switchMembersTab('online')">اعضای آنلاین</button>
                         <button class="admin-tab-btn" id="tab-btn-ingame" onclick="switchMembersTab('ingame')">اعضایی که توی بازین</button>
                     </div>
+                    <div style="font-size:10.5px; color:#fbcfe8; margin-bottom:6px; text-align:right;">
+                        روی کاربران داخل بازی ضربه بزنید تا وارد تماشای زنده بازی آن‌ها شوید.
+                    </div>
                     <div class="member-list" id="owner-members-list"></div>
                 </div>
 
@@ -1553,7 +1710,6 @@
         </div>
     </div>
 
-    <!-- ==================== GAME MODALS ==================== -->
     <div id="removed-twos-modal" class="overlay-modal hidden">
         <div class="modal-box">
             <h3 style="font-size:18px; font-weight:900; color:#fef08a;">حذف ۲ دولو قبل از شروع بازی</h3>
@@ -1623,10 +1779,17 @@
     localStorage.setItem('zeuc_uid', sessionUid);
 
     let activeProfile = JSON.parse(localStorage.getItem('zeuc_active_profile') || 'null');
-    let selectedGameTarget = 2; // 2 (حکم ۲ نفره), 4 (حکم ۴ نفره), 'haft' (هفت و چهار)
+    let selectedGameTarget = 2; // 2 (حکم ۲ نفره), 4 (حکم ۴ نفره), 'haft' (هفت و چهار), 'dooz' (دوز)
     let currentRoomId = null;
+    let activeRoomRef = null;
     let roomStateListener = null;
+    let roomChatListener = null;
     let isApplyingRemoteRoomState = false;
+    let isSpectatorMode = false;
+
+    const TURN_TIMEOUT_SECONDS = 20;
+    let turnTimerInterval = null;
+    let turnRemainingSec = TURN_TIMEOUT_SECONDS;
 
     function getCurrentDisplayName() {
         if (activeProfile && activeProfile.name) {
@@ -1643,12 +1806,12 @@
             btnLabel.textContent = `@${activeProfile.uniqueId}`;
             badge.style.color = '#4ade80';
             badge.textContent = `حساب فعال: ${activeProfile.name} (@${activeProfile.uniqueId})`;
-            if (bottomName) bottomName.textContent = activeProfile.name;
+            if (bottomName && gameState.gameType !== 'dooz') bottomName.textContent = activeProfile.name;
         } else {
             btnLabel.textContent = 'پروفایل';
             badge.style.color = '#facc15';
             badge.textContent = 'وضعیت: وارد نشده (مهمان)';
-            if (bottomName) bottomName.textContent = 'شما';
+            if (bottomName && gameState.gameType !== 'dooz') bottomName.textContent = 'شما';
         }
     }
 
@@ -1710,7 +1873,7 @@
         activeProfile = profileObj;
         localStorage.setItem('zeuc_active_profile', JSON.stringify(profileObj));
         updateProfileTopBadge();
-        syncUserPresence(false);
+        syncUserPresence(false, null, null);
 
         playSfx('hokmSelect');
         msgEl.style.color = '#4ade80';
@@ -1736,7 +1899,7 @@
         activeProfile = user;
         localStorage.setItem('zeuc_active_profile', JSON.stringify(user));
         updateProfileTopBadge();
-        syncUserPresence(false);
+        syncUserPresence(false, null, null);
 
         playSfx('hokmSelect');
         msgEl.style.color = '#4ade80';
@@ -1774,14 +1937,14 @@
         activeProfile = updatedObj;
         localStorage.setItem('zeuc_active_profile', JSON.stringify(updatedObj));
         updateProfileTopBadge();
-        syncUserPresence(false);
+        syncUserPresence(false, null, null);
 
         playSfx('hokmSelect');
         msgEl.style.color = '#4ade80';
         msgEl.textContent = 'پروفایل شما با موفقیت ویرایش شد!';
     }
 
-    /* ==================== GAME SUBMENU SCREEN (OFFLINE vs ONLINE ONLY FOR CHOSEN GAME) ==================== */
+    /* ==================== GAME SUBMENU SCREEN ==================== */
     function openGameSubmodeScreen(gameKey) {
         selectedGameTarget = gameKey;
         const label = getModeLabelFa(gameKey);
@@ -1795,6 +1958,8 @@
     function returnFromSubmodeScreen() {
         if (selectedGameTarget === 'haft') {
             navigateTo('pasoor-menu');
+        } else if (selectedGameTarget === 'dooz') {
+            navigateTo('main-menu');
         } else {
             navigateTo('hokm-mode-menu');
         }
@@ -1804,6 +1969,8 @@
         playSfx('startGame');
         if (selectedGameTarget === 'haft') {
             startHaftCharGame(false);
+        } else if (selectedGameTarget === 'dooz') {
+            startDoozGame(false);
         } else {
             startHokmGame(selectedGameTarget, false);
         }
@@ -1815,13 +1982,120 @@
         document.getElementById('online-menu-modal').classList.remove('hidden');
     }
 
-    /* ==================== 0B. REAL ADMIN PANEL (ALL CUSTOM SVG ICONS) ==================== */
+    /* ==================== 20-SECOND TURN TIMER ==================== */
+    function stopTurnTimer() {
+        if (turnTimerInterval) {
+            clearInterval(turnTimerInterval);
+            turnTimerInterval = null;
+        }
+    }
+
+    function startTurnTimer(onExpireCallback) {
+        stopTurnTimer();
+        turnRemainingSec = TURN_TIMEOUT_SECONDS;
+        const pill = document.getElementById('turn-countdown-pill');
+        if (pill) {
+            pill.textContent = `نوبت: ${turnRemainingSec}s`;
+            pill.classList.remove('urgent');
+        }
+
+        turnTimerInterval = setInterval(() => {
+            if (isSpectatorMode) {
+                if (pill) pill.textContent = 'تماشای زنده';
+                return;
+            }
+            turnRemainingSec--;
+            if (pill) {
+                pill.textContent = `نوبت: ${Math.max(0, turnRemainingSec)}s`;
+                pill.classList.toggle('urgent', turnRemainingSec <= 5);
+            }
+            if (turnRemainingSec <= 0) {
+                stopTurnTimer();
+                if (typeof onExpireCallback === 'function') {
+                    onExpireCallback();
+                }
+            }
+        }, 1000);
+    }
+
+    /* ==================== LIVE IN-GAME CHAT ==================== */
+    let localChatMessages = [];
+
+    function toggleGameChatDrawer() {
+        playSfx('menuClick');
+        const drawer = document.getElementById('game-chat-drawer');
+        drawer.classList.toggle('hidden');
+        if (!drawer.classList.contains('hidden')) {
+            renderGameChatMessages();
+            setTimeout(() => document.getElementById('game-chat-input').focus(), 80);
+        }
+    }
+
+    function attachRoomChatListener(roomId) {
+        if (!db || !roomId) return;
+        if (roomChatListener) {
+            roomChatListener.ref.off('child_added', roomChatListener.cb);
+            roomChatListener = null;
+        }
+        localChatMessages = [];
+        const chatRef = db.ref(`rooms/${roomId}/chat`).limitToLast(30);
+        const cb = snap => {
+            const msg = snap.val();
+            if (!msg) return;
+            localChatMessages.push(msg);
+            renderGameChatMessages();
+        };
+        chatRef.on('child_added', cb);
+        roomChatListener = { ref: chatRef, cb };
+    }
+
+    function renderGameChatMessages() {
+        const box = document.getElementById('game-chat-messages');
+        if (!box) return;
+        if (localChatMessages.length === 0) {
+            box.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:11px; padding:12px;">هنوز پیامی ارسال نشده است.</div>`;
+            return;
+        }
+        box.innerHTML = localChatMessages.map(m => {
+            const mine = m.senderUid === sessionUid;
+            return `
+                <div class="chat-msg-bubble ${mine ? 'mine' : ''}">
+                    <div style="font-size:10px; font-weight:900; color:#facc15;">${m.senderName}</div>
+                    <div style="color:#fff; margin-top:2px;">${m.text}</div>
+                </div>
+            `;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function sendGameChatMessage() {
+        const inp = document.getElementById('game-chat-input');
+        const text = inp.value.trim();
+        if (!text) return;
+        playSfx('menuClick');
+
+        const msgObj = {
+            senderUid: sessionUid,
+            senderName: isSpectatorMode ? 'ادمین ناظر' : getCurrentDisplayName(),
+            text,
+            sentAt: Date.now()
+        };
+
+        if (activeRoomRef && db) {
+            activeRoomRef.child('chat').push(msgObj).catch(() => {});
+        } else {
+            localChatMessages.push(msgObj);
+            renderGameChatMessages();
+        }
+        inp.value = '';
+    }
+
+    /* ==================== 0B. REAL ADMIN PANEL + SPECTATOR MODE ==================== */
     const OWNER_PASS_CODE = 'negfer8679';
     let currentMembersTab = 'all';
     let currentAlertTargetMode = 'global';
     let activeMatchmakingRef = null;
     let activeMatchmakingRoomListener = null;
-    let activeRoomRef = null;
     let randomCountdownInterval = null;
     let randomTimeoutHandle = null;
 
@@ -1840,7 +2114,7 @@
                         <circle cx="15.2" cy="11.5" r="1.2" fill="#facc15"/>
                         <circle cx="17.5" cy="13.5" r="1.2" fill="#4ade80"/>
                     </svg>
-                    <span>در بازی</span>
+                    <span>در بازی (تماشا)</span>
                 </span>
             `;
         }
@@ -1864,10 +2138,10 @@
         `;
     }
 
-    function syncUserPresence(inGame) {
+    function syncUserPresence(inGame, roomId = null, gameLabel = null) {
         if (!db) return;
         const state = inGame ? 'ingame' : 'online';
-        const lastSeen = inGame ? 'هم‌اکنون در میز بازی' : 'هم‌اکنون آنلاین';
+        const lastSeen = inGame ? `در بازی (${gameLabel || 'فعال'})` : 'هم‌اکنون آنلاین';
         const displayName = getCurrentDisplayName();
 
         db.ref(`presence/${sessionUid}`).set({
@@ -1875,6 +2149,8 @@
             name: displayName,
             uniqueId: activeProfile ? activeProfile.uniqueId : null,
             state,
+            roomId: inGame ? roomId : null,
+            gameLabel: inGame ? gameLabel : null,
             lastSeen,
             updatedAt: Date.now()
         }).catch(() => {});
@@ -1889,6 +2165,8 @@
                 uid: u.uid,
                 name: u.uid === sessionUid ? `${u.name || getCurrentDisplayName()} (شما)` : (u.name || u.uid),
                 state: u.state || 'online',
+                roomId: u.roomId || null,
+                gameLabel: u.gameLabel || null,
                 lastSeen: u.lastSeen || 'آنلاین'
             }));
             updateAdminStatsStrip();
@@ -1910,6 +2188,33 @@
 
         if (!alertTickerInterval) {
             alertTickerInterval = setInterval(refreshActiveAlertBanner, 1000);
+        }
+    }
+
+    function spectateMemberGame(uid) {
+        const target = realMembersData.find(m => m.uid === uid);
+        if (!target || target.state !== 'ingame') return;
+
+        playSfx('menuClick');
+        document.getElementById('owner-panel-modal').classList.add('hidden');
+        isSpectatorMode = true;
+        stopTurnTimer();
+
+        setTableModeVisuals(false);
+        document.getElementById('ttt-board-grid').style.display = 'none';
+        document.getElementById('player-hand-wrap').style.display = 'flex';
+        document.getElementById('hud-exit-btn-label').textContent = 'پایان تماشا';
+
+        navigateTo('game-screen');
+
+        if (target.roomId && db) {
+            currentRoomId = target.roomId;
+            activeRoomRef = db.ref(`rooms/${target.roomId}`);
+            attachRoomChatListener(target.roomId);
+            subscribeToOnlineRoom(target.roomId, `تماشای زنده بازی ${target.name}`);
+        } else {
+            setStatus(`تماشای زنده ${target.name} • ${target.gameLabel || 'میز آفلاین'}`);
+            document.getElementById('name-top').textContent = target.name;
         }
     }
 
@@ -2091,26 +2396,32 @@
             return;
         }
 
-        listEl.innerHTML = filtered.map(m => `
-            <div class="member-row">
-                <div>
-                    <div style="font-weight:800; color:#fff;">${m.name}</div>
-                    <div style="font-size:10.5px; color:#cbd5e1; margin-top:2px;">آخرین بازدید: ${m.lastSeen}</div>
+        listEl.innerHTML = filtered.map(m => {
+            const canSpectate = m.state === 'ingame';
+            return `
+                <div class="member-row ${canSpectate ? 'spectatable' : ''}" ${canSpectate ? `onclick="spectateMemberGame('${m.uid}')"` : ''}>
+                    <div>
+                        <div style="font-weight:800; color:#fff;">${m.name}</div>
+                        <div style="font-size:10.5px; color:#cbd5e1; margin-top:2px;">وضعیت: ${m.lastSeen}</div>
+                    </div>
+                    <div>${createStatusBadgeSVG(m.state, m.lastSeen)}</div>
                 </div>
-                <div>${createStatusBadgeSVG(m.state, m.lastSeen)}</div>
-            </div>
-        `).join('');
+            `;
+        }).join('');
     }
 
-    /* ==================== 0C. ONLINE LOBBY & LIVE FIREBASE ROOM SYNC ==================== */
+    /* ==================== 0C. STRICT SYNCHRONIZED ONLINE ROOMS FOR ALL GAMES ==================== */
     function getModeLabelFa(mode) {
         if (mode === 'haft') return 'هفت و چهار';
+        if (mode === 'dooz') return 'بازی دوز';
         if (mode === 4) return 'حکم چهار نفره';
         return 'حکم دو نفره';
     }
 
     function getMatchmakingPoolKey(mode) {
-        return mode === 'haft' ? 'haft' : `${mode}p`;
+        if (mode === 'haft') return 'haft';
+        if (mode === 'dooz') return 'dooz';
+        return `${mode}p`;
     }
 
     function getNeededPlayersCount(mode) {
@@ -2150,6 +2461,10 @@
             activeRoomRef.off('value', roomStateListener);
             roomStateListener = null;
         }
+        if (roomChatListener) {
+            roomChatListener.ref.off('child_added', roomChatListener.cb);
+            roomChatListener = null;
+        }
     }
 
     async function createOrJoinPrivateRoom() {
@@ -2184,7 +2499,8 @@
         }
 
         const players = existing && existing.players ? existing.players : {};
-        players[sessionUid] = { name: getCurrentDisplayName(), joinedAt: Date.now() };
+        const seatIndex = Object.keys(players).length;
+        players[sessionUid] = { name: getCurrentDisplayName(), seat: seatIndex, joinedAt: Date.now() };
         const hostUid = (existing && existing.hostUid) ? existing.hostUid : sessionUid;
 
         await roomRef.update({
@@ -2281,7 +2597,7 @@
                     db.ref(queuePath).off();
                     const roomId = `rnd_${poolKey}_${Date.now()}`;
                     const playersMap = {};
-                    group.forEach(u => { playersMap[u.uid] = { name: u.name, joinedAt: u.joinedAt }; });
+                    group.forEach((u, idx) => { playersMap[u.uid] = { name: u.name, seat: idx, joinedAt: u.joinedAt }; });
 
                     await db.ref(`rooms/${roomId}`).set({
                         mode: modeVal,
@@ -2314,12 +2630,116 @@
     }
 
     function launchOnlineGameScreen(mode, roomId, titleLabel) {
+        isSpectatorMode = false;
+        document.getElementById('hud-exit-btn-label').textContent = 'خروج';
         if (mode === 'haft') {
             startHaftCharGame(true);
+        } else if (mode === 'dooz') {
+            startDoozGame(true);
         } else {
             startHokmGame(mode, true);
         }
+        attachRoomChatListener(roomId);
         subscribeToOnlineRoom(roomId, titleLabel);
+    }
+
+    /* ==================== SHARED ONLINE DECK & DEALER FOR HOKM & HAFT ==================== */
+    function seededShuffleDeck(seedNum) {
+        const suits = ['spades', 'hearts', 'clubs', 'diamonds'];
+        const deck = [];
+        for (const suit of suits) {
+            for (let rank = 2; rank <= 14; rank++) {
+                deck.push({ suit, rank, id: `${suit}_${rank}` });
+            }
+        }
+        let s = (seedNum % 2147483647) || 123456789;
+        for (let i = deck.length - 1; i > 0; i--) {
+            s = (s * 16807) % 2147483647;
+            const j = s % (i + 1);
+            [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        return deck;
+    }
+
+    async function hostInitializeOnlineMatch(room, roomId) {
+        const playersArr = Object.entries(room.players || {})
+            .map(([uid, info]) => ({ uid, ...info }))
+            .sort((a, b) => (a.seat ?? 0) - (b.seat ?? 0));
+
+        if (playersArr.length < 2) return;
+        const p0 = playersArr[0].uid;
+        const p1 = playersArr[1].uid;
+        const seed = Date.now();
+
+        if (room.mode === 'dooz') {
+            await db.ref(`rooms/${roomId}/matchState`).set({
+                gameType: 'dooz',
+                seed,
+                playersOrder: [p0, p1],
+                symbols: { [p0]: 'X', [p1]: 'O' },
+                board: Array(9).fill(null),
+                turnUid: p0,
+                scores: { X: 0, O: 0, draws: 0 },
+                winLine: [],
+                lastActionText: 'بازی دوز آنلاین شروع شد! نوبت X',
+                updatedAt: Date.now()
+            });
+            return;
+        }
+
+        if (room.mode === 'haft') {
+            const deck = seededShuffleDeck(seed);
+            const floor = [];
+            while (floor.length < 4 && deck.length > 0) {
+                const c = deck.shift();
+                if (c.rank === 11) deck.push(c);
+                else floor.push(c);
+            }
+            const hands = {
+                [p0]: sortHand(deck.splice(0, 4)),
+                [p1]: sortHand(deck.splice(0, 4))
+            };
+            await db.ref(`rooms/${roomId}/matchState`).set({
+                gameType: 'haft',
+                seed,
+                playersOrder: [p0, p1],
+                deck,
+                hands,
+                floor,
+                captured: { [p0]: [], [p1]: [] },
+                surCount: { [p0]: 0, [p1]: 0 },
+                scores: { [p0]: 0, [p1]: 0 },
+                lastCapturerUid: null,
+                turnUid: p0,
+                lastActionText: 'بازی هفت و چهار آنلاین شروع شد!',
+                updatedAt: Date.now()
+            });
+            return;
+        }
+
+        // حکم دو نفره یا چهار نفره با کارت‌های مشترک واقعی روی سرور
+        const deck = seededShuffleDeck(seed);
+        const hands = {};
+        for (const pl of playersArr) {
+            hands[pl.uid] = sortHand(deck.splice(0, 13));
+        }
+        const defaultHokm = deck[0] ? deck[0].suit : 'spades';
+        await db.ref(`rooms/${roomId}/matchState`).set({
+            gameType: 'hokm',
+            mode: room.mode,
+            seed,
+            playersOrder: playersArr.map(p => p.uid),
+            hands,
+            hakemUid: p0,
+            turnUid: p0,
+            hokm: defaultHokm,
+            leadSuit: null,
+            trick: [],
+            tricksWon: { teamA: 0, teamB: 0 },
+            matchScore: { teamA: 0, teamB: 0 },
+            lastActionText: `حکم «${SUIT_META[defaultHokm].name}» مشخص شد • بازی آنلاین شروع شد!`,
+            updatedAt: Date.now()
+        });
     }
 
     function subscribeToOnlineRoom(roomId, titleLabel) {
@@ -2327,92 +2747,348 @@
         detachRoomListener();
         const ref = db.ref(`rooms/${roomId}`);
         activeRoomRef = ref;
+        attachRoomChatListener(roomId);
 
-        roomStateListener = snap => {
+        roomStateListener = async snap => {
             const room = snap.val();
             if (!room) return;
 
-            const playersArr = Object.entries(room.players || {}).map(([uid, info]) => ({ uid, ...info }));
-            const opponents = playersArr.filter(p => p.uid !== sessionUid);
+            const playersArr = Object.entries(room.players || {})
+                .map(([uid, info]) => ({ uid, ...info }))
+                .sort((a, b) => (a.seat ?? 0) - (b.seat ?? 0));
 
-            if (gameState.gameType === 'haft' || gameState.mode === 2) {
-                document.getElementById('name-top').textContent = opponents[0] ? opponents[0].name : 'در انتظار حریف...';
-            } else {
-                document.getElementById('name-top').textContent = opponents[1] ? opponents[1].name : 'هم‌تیمی';
-                document.getElementById('name-right').textContent = opponents[0] ? opponents[0].name : 'حریف راست';
-                document.getElementById('name-left').textContent = opponents[2] ? opponents[2].name : 'حریف چپ';
+            const needed = getNeededPlayersCount(room.mode || 2);
+            if (!room.matchState && playersArr.length >= needed && room.hostUid === sessionUid) {
+                await hostInitializeOnlineMatch(room, roomId);
+                return;
             }
 
-            if (room.forfeitedBy && !room.forfeitedBy[sessionUid]) {
+            if (room.forfeitedBy && !room.forfeitedBy[sessionUid] && !isSpectatorMode) {
                 const whoLeft = Object.keys(room.forfeitedBy)[0];
                 if (whoLeft !== sessionUid) {
+                    stopTurnTimer();
                     setStatus('حریف بازی را ترک کرد! شما برنده اتاق شدید');
                 }
             }
 
-            if (room.sync && room.sync.updatedAt) {
-                isApplyingRemoteRoomState = true;
-                if (room.sync.gameType === 'haft') {
-                    if (Array.isArray(room.sync.floor)) haftState.floor = room.sync.floor;
-                    if (room.sync.turn) haftState.turn = room.sync.turn;
-                    if (room.sync.scores) haftState.scores = room.sync.scores;
-                    renderHaftFloor();
-                    updateHaftHUD();
-                } else {
-                    if (room.sync.hokm) gameState.hokm = room.sync.hokm;
-                    if (room.sync.leadSuit !== undefined) gameState.leadSuit = room.sync.leadSuit;
-                    if (room.sync.turn) gameState.turn = room.sync.turn;
-                    if (room.sync.tricksWon) gameState.tricksWon = room.sync.tricksWon;
-                    if (room.sync.matchScore) gameState.matchScore = room.sync.matchScore;
+            const ms = room.matchState;
+            if (!ms) {
+                setStatus(`${titleLabel} • در انتظار اتصال حریف (${playersArr.length}/${needed})...`);
+                return;
+            }
 
-                    clearTableSlots();
-                    (room.sync.trick || []).forEach(item => {
-                        const slot = document.getElementById(`slot-${item.player}`);
-                        if (slot && item.card) {
-                            slot.innerHTML = createCardSVG(item.card);
+            isApplyingRemoteRoomState = true;
+
+            if (ms.gameType === 'dooz') {
+                gameState.gameType = 'dooz';
+                doozState.isOnline = true;
+                setTableModeVisuals(true);
+                document.getElementById('ttt-board-grid').style.display = 'grid';
+
+                const order = ms.playersOrder || [];
+                const mySym = (ms.symbols && ms.symbols[sessionUid]) ? ms.symbols[sessionUid] : (order[0] === sessionUid ? 'X' : 'O');
+                const oppUid = order.find(u => u !== sessionUid) || order[1];
+                const oppName = (room.players && oppUid && room.players[oppUid]) ? room.players[oppUid].name : 'حریف';
+
+                doozState.mySymbol = mySym;
+                doozState.board = Array.isArray(ms.board) ? ms.board.map(v => v || null) : Array(9).fill(null);
+                doozState.turn = ms.turnUid === sessionUid ? mySym : (mySym === 'X' ? 'O' : 'X');
+                doozState.scores = ms.scores || { X: 0, O: 0, draws: 0 };
+                doozState.winLine = Array.isArray(ms.winLine) ? ms.winLine : [];
+
+                document.getElementById('name-top').textContent = `${oppName} (${mySym === 'X' ? 'O' : 'X'})`;
+                document.getElementById('name-bottom').textContent = `${activeProfile ? activeProfile.name : 'شما'} (${mySym})`;
+                document.getElementById('hud-center-opp').textContent = mySym === 'X' ? 'O' : 'X';
+                document.getElementById('hud-center-you').textContent = mySym;
+                document.getElementById('hud-opp-match').textContent = mySym === 'X' ? doozState.scores.O : doozState.scores.X;
+                document.getElementById('hud-you-match').textContent = mySym === 'X' ? doozState.scores.X : doozState.scores.O;
+
+                updateDoozHUD();
+                renderDoozBoard();
+                highlightActivePlayer(ms.turnUid === sessionUid ? 'bottom' : 'top');
+                setStatus(`${titleLabel} • ${ms.lastActionText || ''}`);
+
+                if (!isSpectatorMode && ms.turnUid === sessionUid && !checkDoozWinner(doozState.board)) {
+                    doozState.isBusy = false;
+                    startTurnTimer(() => {
+                        const emptyIdx = doozState.board.findIndex(c => c === null);
+                        if (emptyIdx !== -1) submitOnlineDoozMove(emptyIdx, mySym);
+                    });
+                } else {
+                    stopTurnTimer();
+                    doozState.isBusy = true;
+                }
+            } else if (ms.gameType === 'haft') {
+                gameState.gameType = 'haft';
+                haftState.isOnline = true;
+                setTableModeVisuals(false);
+                ['slot-top', 'slot-bottom', 'slot-left', 'slot-right'].forEach(id => {
+                    document.getElementById(id).style.display = 'none';
+                });
+                document.getElementById('haft-floor-grid').style.display = 'flex';
+                document.getElementById('ttt-board-grid').style.display = 'none';
+                document.getElementById('player-hand-wrap').style.display = 'flex';
+
+                const order = ms.playersOrder || [];
+                const oppUid = order.find(u => u !== sessionUid) || order[1];
+                const oppName = (room.players && oppUid && room.players[oppUid]) ? room.players[oppUid].name : 'حریف';
+
+                document.getElementById('name-top').textContent = oppName;
+                haftState.hands.bottom = (ms.hands && ms.hands[sessionUid]) ? ms.hands[sessionUid] : [];
+                haftState.hands.top = (ms.hands && oppUid && ms.hands[oppUid]) ? ms.hands[oppUid] : [];
+                haftState.floor = ms.floor || [];
+                haftState.captured.bottom = (ms.captured && ms.captured[sessionUid]) ? ms.captured[sessionUid] : [];
+                haftState.captured.top = (ms.captured && oppUid && ms.captured[oppUid]) ? ms.captured[oppUid] : [];
+                haftState.surCount.bottom = (ms.surCount && ms.surCount[sessionUid]) || 0;
+                haftState.surCount.top = (ms.surCount && oppUid && ms.surCount[oppUid]) || 0;
+                haftState.scores.bottom = (ms.scores && ms.scores[sessionUid]) || 0;
+                haftState.scores.top = (ms.scores && oppUid && ms.scores[oppUid]) || 0;
+                haftState.turn = ms.turnUid === sessionUid ? 'bottom' : 'top';
+
+                updateHaftHUD();
+                renderHaftFloor();
+                highlightActivePlayer(haftState.turn);
+                setStatus(`${titleLabel} • ${ms.lastActionText || ''}`);
+
+                if (!isSpectatorMode && ms.turnUid === sessionUid) {
+                    haftState.isBusy = false;
+                    renderHaftPlayerHand(true);
+                    updateHaftActionBar();
+                    startTurnTimer(async () => {
+                        const c = haftState.hands.bottom[0];
+                        if (c) {
+                            const combo = findBestHaftCaptureForHandCard(c, haftState.floor);
+                            await submitOnlineHaftMove(c, combo || [], !combo);
                         }
                     });
-
-                    updateHUD();
-                    highlightActivePlayer(gameState.turn);
+                } else {
+                    stopTurnTimer();
+                    haftState.isBusy = true;
+                    document.getElementById('haft-action-bar').classList.add('hidden');
+                    renderHaftPlayerHand(false);
                 }
-                setStatus(`${titleLabel} • ${room.sync.statusText || 'در حال بازی آنلاین'}`);
-                isApplyingRemoteRoomState = false;
             } else {
-                setStatus(`${titleLabel} • بازیکنان حاضر: ${playersArr.length}/${getNeededPlayersCount(room.mode || 2)}`);
+                // حکم آنلاین کاملاً همگام‌سازی‌شده
+                gameState.gameType = 'hokm';
+                gameState.isOnline = true;
+                gameState.mode = ms.mode || 2;
+                setTableModeVisuals(false);
+                document.getElementById('ttt-board-grid').style.display = 'none';
+                document.getElementById('player-hand-wrap').style.display = 'flex';
+
+                const order = ms.playersOrder || [];
+                const myIdx = Math.max(0, order.indexOf(sessionUid));
+                const oppUid = order[(myIdx + 1) % order.length];
+                const oppName = (room.players && oppUid && room.players[oppUid]) ? room.players[oppUid].name : 'حریف';
+                document.getElementById('name-top').textContent = oppName;
+
+                gameState.hands.bottom = (ms.hands && ms.hands[sessionUid]) ? ms.hands[sessionUid] : [];
+                gameState.hokm = ms.hokm || null;
+                gameState.leadSuit = ms.leadSuit || null;
+                gameState.trick = ms.trick || [];
+                gameState.tricksWon = ms.tricksWon || { teamA: 0, teamB: 0 };
+                gameState.matchScore = ms.matchScore || { teamA: 0, teamB: 0 };
+                gameState.turn = ms.turnUid === sessionUid ? 'bottom' : 'top';
+
+                clearTableSlots();
+                (gameState.trick || []).forEach(item => {
+                    const localSlot = item.uid === sessionUid ? 'slot-bottom' : 'slot-top';
+                    const slotEl = document.getElementById(localSlot);
+                    if (slotEl && item.card) {
+                        slotEl.innerHTML = createCardSVG(item.card);
+                    }
+                });
+
+                updateHUD();
+                highlightActivePlayer(gameState.turn);
+                setStatus(`${titleLabel} • ${ms.lastActionText || ''}`);
+
+                if (!isSpectatorMode && ms.turnUid === sessionUid) {
+                    gameState.isBusy = false;
+                    renderPlayerHand(true);
+                    startTurnTimer(() => {
+                        const legal = getLegalCards('bottom');
+                        if (legal[0]) submitOnlineHokmCard(legal[0]);
+                    });
+                } else {
+                    stopTurnTimer();
+                    gameState.isBusy = true;
+                    renderPlayerHand(false);
+                }
             }
+
+            isApplyingRemoteRoomState = false;
         };
 
         ref.on('value', roomStateListener);
     }
 
-    function pushOnlineRoomSync(extraStatus = '') {
-        if (!activeRoomRef || isApplyingRemoteRoomState) return;
-        if (gameState.gameType === 'haft') {
-            if (!haftState.isOnline) return;
-            activeRoomRef.child('sync').set({
-                gameType: 'haft',
-                floor: haftState.floor,
-                turn: haftState.turn,
-                scores: haftState.scores,
-                statusText: extraStatus,
-                updatedAt: Date.now()
-            }).catch(() => {});
-            return;
+    async function submitOnlineDoozMove(cellIndex, mark) {
+        if (!activeRoomRef || !db || doozState.board[cellIndex] !== null) return;
+        stopTurnTimer();
+        doozState.isBusy = true;
+
+        const snap = await activeRoomRef.child('matchState').get();
+        const ms = snap.val();
+        if (!ms || ms.turnUid !== sessionUid) return;
+
+        const board = Array.isArray(ms.board) ? ms.board.map(v => v || null) : Array(9).fill(null);
+        board[cellIndex] = mark;
+        playSfx('cardPlay');
+
+        const outcome = checkDoozWinner(board);
+        const scores = ms.scores || { X: 0, O: 0, draws: 0 };
+        const order = ms.playersOrder || [];
+        const nextUid = order.find(u => u !== sessionUid) || sessionUid;
+
+        let winLine = [];
+        let lastActionText = `${getCurrentDisplayName()} نشان ${mark} را در خانه ${cellIndex + 1} گذاشت`;
+
+        if (outcome) {
+            winLine = outcome.line || [];
+            if (outcome.winner === 'X') scores.X++;
+            else if (outcome.winner === 'O') scores.O++;
+            else scores.draws++;
+            lastActionText = outcome.winner === 'draw' ? 'این دست مساوی شد!' : `برنده دست: ${outcome.winner}`;
         }
 
-        if (!gameState.isOnline) return;
-        activeRoomRef.child('sync').set({
-            gameType: 'hokm',
-            hokm: gameState.hokm,
-            leadSuit: gameState.leadSuit,
-            turn: gameState.turn,
-            trick: gameState.trick,
-            tricksWon: gameState.tricksWon,
-            matchScore: gameState.matchScore,
-            statusText: extraStatus,
+        await activeRoomRef.child('matchState').update({
+            board,
+            turnUid: outcome ? ms.turnUid : nextUid,
+            scores,
+            winLine,
+            lastActionText,
             updatedAt: Date.now()
-        }).catch(() => {});
+        });
+    }
+
+    async function submitOnlineHaftMove(handCard, floorCards, isDrop) {
+        if (!activeRoomRef || !db || !handCard) return;
+        stopTurnTimer();
+        haftState.isBusy = true;
+        document.getElementById('haft-action-bar').classList.add('hidden');
+
+        const snap = await activeRoomRef.child('matchState').get();
+        const ms = snap.val();
+        if (!ms || ms.turnUid !== sessionUid) return;
+
+        const order = ms.playersOrder || [];
+        const oppUid = order.find(u => u !== sessionUid) || sessionUid;
+        const myHand = (ms.hands && ms.hands[sessionUid]) ? [...ms.hands[sessionUid]] : [];
+        let floor = ms.floor ? [...ms.floor] : [];
+        const deck = ms.deck ? [...ms.deck] : [];
+        const captured = ms.captured || { [sessionUid]: [], [oppUid]: [] };
+        captured[sessionUid] = captured[sessionUid] ? [...captured[sessionUid]] : [];
+        captured[oppUid] = captured[oppUid] ? [...captured[oppUid]] : [];
+        const surCount = ms.surCount || { [sessionUid]: 0, [oppUid]: 0 };
+
+        const hIdx = myHand.findIndex(c => c.id === handCard.id);
+        if (hIdx !== -1) myHand.splice(hIdx, 1);
+
+        let actionMsg = '';
+        if (isDrop || !floorCards || floorCards.length === 0) {
+            floor.push(handCard);
+            playSfx('cardPlay');
+            actionMsg = `${getCurrentDisplayName()} برگ «${RANK_LABELS[handCard.rank]} ${SUIT_META[handCard.suit].name}» را روی زمین انداخت`;
+        } else {
+            const capIds = new Set(floorCards.map(c => c.id));
+            floor = floor.filter(c => !capIds.has(c.id));
+            captured[sessionUid].push(handCard, ...floorCards);
+            ms.lastCapturerUid = sessionUid;
+            playSfx('trickWin');
+            if (floor.length === 0 && handCard.rank !== 11) {
+                surCount[sessionUid] = (surCount[sessionUid] || 0) + 1;
+                actionMsg = `${getCurrentDisplayName()} با «${RANK_LABELS[handCard.rank]} ${SUIT_META[handCard.suit].name}» سور زد!`;
+            } else {
+                actionMsg = `${getCurrentDisplayName()} با «${RANK_LABELS[handCard.rank]} ${SUIT_META[handCard.suit].name}» کارت‌ها را برداشت`;
+            }
+        }
+
+        let nextTurnUid = oppUid;
+        const oppHand = (ms.hands && ms.hands[oppUid]) ? [...ms.hands[oppUid]] : [];
+        if (myHand.length === 0 && oppHand.length === 0 && deck.length > 0) {
+            for (let i = 0; i < 4; i++) {
+                if (deck.length > 0) myHand.push(deck.shift());
+                if (deck.length > 0) oppHand.push(deck.shift());
+            }
+            sortHand(myHand);
+            sortHand(oppHand);
+        }
+
+        await activeRoomRef.child('matchState').update({
+            deck,
+            hands: { [sessionUid]: myHand, [oppUid]: oppHand },
+            floor,
+            captured,
+            surCount,
+            lastCapturerUid: ms.lastCapturerUid || null,
+            turnUid: nextTurnUid,
+            lastActionText: actionMsg,
+            updatedAt: Date.now()
+        });
+    }
+
+    async function submitOnlineHokmCard(card) {
+        if (!activeRoomRef || !db || !card) return;
+        stopTurnTimer();
+        gameState.isBusy = true;
+
+        const snap = await activeRoomRef.child('matchState').get();
+        const ms = snap.val();
+        if (!ms || ms.turnUid !== sessionUid) return;
+
+        const order = ms.playersOrder || [];
+        const myIdx = order.indexOf(sessionUid);
+        const oppUid = order[(myIdx + 1) % order.length];
+
+        const hands = ms.hands || {};
+        const myHand = hands[sessionUid] ? [...hands[sessionUid]] : [];
+        const cIdx = myHand.findIndex(c => c.id === card.id);
+        if (cIdx !== -1) myHand.splice(cIdx, 1);
+        hands[sessionUid] = myHand;
+
+        let trick = ms.trick ? [...ms.trick] : [];
+        let leadSuit = ms.leadSuit || null;
+        if (trick.length === 0) leadSuit = card.suit;
+        trick.push({ uid: sessionUid, card });
+        playSfx('cardPlay');
+
+        let tricksWon = ms.tricksWon || { teamA: 0, teamB: 0 };
+        let nextTurnUid = oppUid;
+        let lastActionText = `${getCurrentDisplayName()} برگ «${RANK_LABELS[card.rank]} ${SUIT_META[card.suit].name}» را بازی کرد`;
+
+        if (trick.length >= 2) {
+            const pA = trick[0];
+            const pB = trick[1];
+            const hokm = ms.hokm;
+            const bWins =
+                (pB.card.suit === hokm && pA.card.suit !== hokm) ||
+                (pB.card.suit === pA.card.suit && pB.card.rank > pA.card.rank);
+            const winnerPlay = bWins ? pB : pA;
+            if (winnerPlay.uid === order[0]) tricksWon.teamA++;
+            else tricksWon.teamB++;
+            nextTurnUid = winnerPlay.uid;
+            lastActionText = `${lastActionText} • برنده دست: ${winnerPlay.uid === sessionUid ? 'شما' : 'حریف'}`;
+            trick = [];
+            leadSuit = null;
+        }
+
+        await activeRoomRef.child('matchState').update({
+            hands,
+            trick,
+            leadSuit,
+            tricksWon,
+            turnUid: nextTurnUid,
+            lastActionText,
+            updatedAt: Date.now()
+        });
+    }
+
+    function pushOnlineRoomSync(extraStatus = '') {
+        if (!activeRoomRef || isApplyingRemoteRoomState || isSpectatorMode) return;
+        if (extraStatus) {
+            activeRoomRef.child('matchState/lastActionText').set(extraStatus).catch(() => {});
+        }
     }
 
     /* ==================== 1. DEDICATED SOUND EFFECTS ENGINE ==================== */
@@ -2569,13 +3245,13 @@
 
         updateSoundIconSVG();
         updateProfileTopBadge();
-        syncUserPresence(false);
+        syncUserPresence(false, null, null);
         listenFirebaseRealtimeData();
 
         const fill = document.getElementById('loader-fill');
         const txt = document.getElementById('loading-text');
         const steps = [
-            { p: 35, t: 'رندر میز گرد سه‌بعدی کازینویی...' },
+            { p: 35, t: 'رندر میز بازی و صفحه دوز...' },
             { p: 72, t: 'اتصال به Firebase Realtime Database...' },
             { p: 100, t: 'ورود به Zeuc Game' }
         ];
@@ -2879,11 +3555,13 @@
         return hand.sort((a, b) => suitOrder[a.suit] !== suitOrder[b.suit] ? suitOrder[a.suit] - suitOrder[b.suit] : b.rank - a.rank);
     }
 
-    function setTableModeVisuals(isHaft) {
+    function setTableModeVisuals(isCardFreeBoard) {
         ['slot-top', 'slot-bottom', 'slot-left', 'slot-right'].forEach(id => {
-            document.getElementById(id).style.display = isHaft ? 'none' : 'block';
+            document.getElementById(id).style.display = isCardFreeBoard ? 'none' : 'block';
         });
-        document.getElementById('haft-floor-grid').style.display = isHaft ? 'flex' : 'none';
+        document.getElementById('haft-floor-grid').style.display = 'none';
+        document.getElementById('ttt-board-grid').style.display = 'none';
+        document.getElementById('player-hand-wrap').style.display = isCardFreeBoard ? 'none' : 'flex';
         document.getElementById('haft-action-bar').classList.add('hidden');
         document.getElementById('crown-top').textContent = '';
         document.getElementById('crown-bottom').textContent = '';
@@ -2892,7 +3570,8 @@
     }
 
     function startHokmGame(mode, isOnline = false) {
-        syncUserPresence(true);
+        isSpectatorMode = false;
+        syncUserPresence(true, currentRoomId, getModeLabelFa(mode));
         updateProfileTopBadge();
         if (!isOnline) detachRoomListener();
 
@@ -2919,27 +3598,52 @@
         }
 
         navigateTo('game-screen');
-        startNewRound(true);
+        if (!isOnline) {
+            startNewRound(true);
+        } else {
+            gameState.isBusy = true;
+            renderPlayerHand(false);
+            setStatus('در حال همگام‌سازی میز حکم آنلاین...');
+        }
     }
 
     function forfeitGame() {
-        syncUserPresence(false);
+        stopTurnTimer();
+        document.getElementById('game-chat-drawer').classList.add('hidden');
+
+        if (isSpectatorMode) {
+            isSpectatorMode = false;
+            detachRoomListener();
+            activeRoomRef = null;
+            currentRoomId = null;
+            document.getElementById('result-modal').classList.add('hidden');
+            navigateTo('main-menu');
+            openOwnerPanel();
+            return;
+        }
+
+        syncUserPresence(false, null, null);
         if (activeRoomRef) {
             activeRoomRef.child(`forfeitedBy/${sessionUid}`).set(true).catch(() => {});
             detachRoomListener();
             activeRoomRef = null;
+            currentRoomId = null;
         }
         playSfx('roundLose');
         gameState.isBusy = true;
         gameState.isDiscarding2 = false;
         haftState.isBusy = true;
+        doozState.isBusy = true;
         document.getElementById('discard-confirm-bar').classList.add('hidden');
         document.getElementById('haft-action-bar').classList.add('hidden');
         document.getElementById('hokm-select-modal').classList.add('hidden');
         document.getElementById('stock-draw-modal').classList.add('hidden');
         document.getElementById('removed-twos-modal').classList.add('hidden');
 
-        if (gameState.gameType === 'haft') {
+        if (gameState.gameType === 'dooz') {
+            doozState.scores.O++;
+            updateDoozHUD();
+        } else if (gameState.gameType === 'haft') {
             haftState.scores.top = 62;
             updateHaftHUD();
         } else {
@@ -3080,6 +3784,7 @@
     }
 
     async function startNewRound(isFirstRoundOfMatch = false) {
+        stopTurnTimer();
         gameState.hands = { bottom: [], right: [], top: [], left: [] };
         gameState.trick = [];
         gameState.leadSuit = null;
@@ -3166,7 +3871,6 @@
     async function finalizeHokmAndContinue(suit) {
         gameState.hokm = suit;
         updateHUD();
-        pushOnlineRoomSync(`حکم «${SUIT_META[suit].name}» انتخاب شد`);
 
         if (gameState.mode === 4) {
             setStatus(`حکم «${SUIT_META[suit].name}» شد • مرحله دوم پخش: ۴ کارت...`);
@@ -3324,21 +4028,30 @@
     }
 
     function processTurn() {
+        stopTurnTimer();
         highlightActivePlayer(gameState.turn);
         if (gameState.turn === 'bottom') {
             gameState.isBusy = false;
             renderPlayerHand(true);
             const st = gameState.leadSuit
-                ? `نوبت شماست • خال شروع: ${SUIT_META[gameState.leadSuit].name}`
-                : 'نوبت شماست • دست را شروع کنید';
+                ? `نوبت شماست (۲۰s) • خال شروع: ${SUIT_META[gameState.leadSuit].name}`
+                : 'نوبت شماست (۲۰s) • دست را شروع کنید';
             setStatus(st);
-            pushOnlineRoomSync(st);
+
+            startTurnTimer(() => {
+                if (gameState.isBusy || gameState.turn !== 'bottom') return;
+                gameState.isBusy = true;
+                const autoCard = getLegalCards('bottom')[0];
+                if (autoCard) {
+                    setStatus('تایم‌اوت ۲۰ ثانیه پایان یافت • کارت به‌صورت خودکار بازی شد');
+                    playCard('bottom', autoCard);
+                }
+            });
         } else {
             gameState.isBusy = true;
             renderPlayerHand(false);
             const st = `نوبت ${getPlayerLabel(gameState.turn)}...`;
             setStatus(st);
-            pushOnlineRoomSync(st);
             setTimeout(() => {
                 const chosen = chooseAICard(gameState.turn);
                 playCard(gameState.turn, chosen);
@@ -3347,6 +4060,7 @@
     }
 
     async function playCard(player, card, sourceRect = null) {
+        stopTurnTimer();
         const idx = gameState.hands[player].findIndex(c => c.id === card.id);
         if (idx === -1) return;
         gameState.hands[player].splice(idx, 1);
@@ -3377,7 +4091,6 @@
             processTurn();
         } else {
             gameState.isBusy = true;
-            pushOnlineRoomSync('بررسی برنده دست...');
             setTimeout(evaluateTrickWinner, 760);
         }
     }
@@ -3412,7 +4125,6 @@
         clearTableSlots();
         gameState.trick = [];
         gameState.leadSuit = null;
-        pushOnlineRoomSync(winStatus);
 
         if (gameState.tricksWon.teamA >= 7 || gameState.tricksWon.teamB >= 7) {
             finishRound();
@@ -3470,6 +4182,7 @@
     }
 
     function finishRound() {
+        stopTurnTimer();
         const teamAWon = gameState.tricksWon.teamA >= 7;
         const loserTricks = teamAWon ? gameState.tricksWon.teamB : gameState.tricksWon.teamA;
         const hakemIsTeamA = (gameState.hakem === 'bottom') || (gameState.mode === 4 && gameState.hakem === 'top');
@@ -3499,7 +4212,6 @@
         }
 
         updateHUD();
-        pushOnlineRoomSync('پایان راند');
 
         const matchOver = gameState.matchScore.teamA >= 7 || gameState.matchScore.teamB >= 7;
         const titleEl = document.getElementById('result-title');
@@ -3507,7 +4219,7 @@
         const btnEl = document.getElementById('result-next-btn');
 
         if (matchOver) {
-            syncUserPresence(false);
+            syncUserPresence(false, null, null);
             const youWon = gameState.matchScore.teamA >= 7;
             titleEl.textContent = youWon ? 'پیروزی در کل مسابقه!' : 'پایان مسابقه';
             descEl.textContent = `${youWon ? 'تبریک! شما زودتر به ۷ امتیاز رسیدید و برنده کل شدید.' : 'حریف زودتر به ۷ امتیاز رسید.'}\nنتیجه نهایی: حریف ${gameState.matchScore.teamB} - ${gameState.matchScore.teamA} شما`;
@@ -3561,7 +4273,8 @@
                     el.onclick = () => {
                         if (!gameState.isBusy && gameState.turn === 'bottom') {
                             gameState.isBusy = true;
-                            playCard('bottom', card, el.getBoundingClientRect());
+                            if (gameState.isOnline) submitOnlineHokmCard(card);
+                            else playCard('bottom', card, el.getBoundingClientRect());
                         }
                     };
                 } else {
@@ -3702,7 +4415,8 @@
     }
 
     function startHaftCharGame(isOnline = false) {
-        syncUserPresence(true);
+        isSpectatorMode = false;
+        syncUserPresence(true, currentRoomId, 'هفت و چهار');
         updateProfileTopBadge();
         if (!isOnline) detachRoomListener();
 
@@ -3712,7 +4426,13 @@
         haftState.isOnline = isOnline;
         haftState.scores = { bottom: 0, top: 0 };
 
-        setTableModeVisuals(true);
+        setTableModeVisuals(false);
+        ['slot-top', 'slot-bottom', 'slot-left', 'slot-right'].forEach(id => {
+            document.getElementById(id).style.display = 'none';
+        });
+        document.getElementById('haft-floor-grid').style.display = 'flex';
+        document.getElementById('ttt-board-grid').style.display = 'none';
+
         document.getElementById('wrap-left').style.visibility = 'hidden';
         document.getElementById('wrap-right').style.visibility = 'hidden';
         document.getElementById('name-top').textContent = 'حریف';
@@ -3724,10 +4444,17 @@
         document.getElementById('hud-mode-badge-title').textContent = 'هفت و چهار:';
 
         navigateTo('game-screen');
-        startHaftNewRound();
+        if (!isOnline) {
+            startHaftNewRound();
+        } else {
+            haftState.isBusy = true;
+            renderHaftPlayerHand(false);
+            setStatus('در حال همگام‌سازی میز هفت و چهار آنلاین...');
+        }
     }
 
     async function startHaftNewRound() {
+        stopTurnTimer();
         haftState.deck = createShuffled52Deck();
         haftState.hands = { bottom: [], top: [] };
         haftState.floor = [];
@@ -3751,7 +4478,6 @@
         await dealHaftFourCardsEach();
         renderHaftFloor();
         updateHaftHUD();
-        pushOnlineRoomSync('شروع دست جدید هفت و چهار');
         runHaftTurn();
     }
 
@@ -3772,7 +4498,7 @@
 
     function updateHaftHUD() {
         const hWrap = document.getElementById('hud-hokm-svg-wrap');
-        hWrap.innerHTML = `${createSuitBadgeSVG('clubs', 17)}<span style="color:#fbcfe8;">هدف ۶۲ • باقیمانده: ${haftState.deck.length}</span>`;
+        hWrap.innerHTML = `${createSuitBadgeSVG('clubs', 17)}<span style="color:#fbcfe8;">هدف ۶۲ • کارت: ${haftState.deck.length}</span>`;
 
         document.getElementById('hud-opp-tricks').textContent = haftState.surCount.top;
         document.getElementById('hud-you-tricks').textContent = haftState.surCount.bottom;
@@ -3885,20 +4611,30 @@
         const selectedFloor = haftState.floor.filter(fc => haftState.selectedFloorIds.has(fc.id));
         if (!handCard || !isValidHaftCapture(handCard, selectedFloor)) return;
 
+        stopTurnTimer();
         haftState.isBusy = true;
         document.getElementById('haft-action-bar').classList.add('hidden');
-        await applyHaftCapture('bottom', handCard, selectedFloor);
-        await advanceHaftTurnOrDeal();
+        if (haftState.isOnline) {
+            await submitOnlineHaftMove(handCard, selectedFloor, false);
+        } else {
+            await applyHaftCapture('bottom', handCard, selectedFloor);
+            await advanceHaftTurnOrDeal();
+        }
     }
 
     async function haftDropSelectedCard() {
         const handCard = haftState.hands.bottom.find(c => c.id === haftState.selectedHandCardId);
         if (!handCard) return;
 
+        stopTurnTimer();
         haftState.isBusy = true;
         document.getElementById('haft-action-bar').classList.add('hidden');
-        await applyHaftDrop('bottom', handCard);
-        await advanceHaftTurnOrDeal();
+        if (haftState.isOnline) {
+            await submitOnlineHaftMove(handCard, [], true);
+        } else {
+            await applyHaftDrop('bottom', handCard);
+            await advanceHaftTurnOrDeal();
+        }
     }
 
     async function applyHaftCapture(player, handCard, floorCards) {
@@ -3979,20 +4715,32 @@
         }
 
         haftState.turn = haftState.turn === 'bottom' ? 'top' : 'bottom';
-        pushOnlineRoomSync('چرخش نوبت هفت و چهار');
         runHaftTurn();
     }
 
     function runHaftTurn() {
+        stopTurnTimer();
         highlightActivePlayer(haftState.turn);
         if (haftState.turn === 'bottom') {
             haftState.isBusy = false;
             renderHaftPlayerHand(true);
             renderHaftFloor();
             updateHaftActionBar();
-            const st = 'نوبت شماست • کارتی را برای جمع ۱۱، سرباز یا هم‌ارزش انتخاب کنید';
+            const st = 'نوبت شماست (۲۰s) • کارت را انتخاب کنید';
             setStatus(st);
-            pushOnlineRoomSync(st);
+
+            startTurnTimer(async () => {
+                if (haftState.isBusy || haftState.turn !== 'bottom') return;
+                haftState.isBusy = true;
+                document.getElementById('haft-action-bar').classList.add('hidden');
+                const c = haftState.hands.bottom[0];
+                if (c) {
+                    const combo = findBestHaftCaptureForHandCard(c, haftState.floor);
+                    if (combo) await applyHaftCapture('bottom', c, combo);
+                    else await applyHaftDrop('bottom', c);
+                    await advanceHaftTurnOrDeal();
+                }
+            });
         } else {
             haftState.isBusy = true;
             document.getElementById('haft-action-bar').classList.add('hidden');
@@ -4000,7 +4748,6 @@
             renderHaftFloor();
             const st = 'نوبت حریف...';
             setStatus(st);
-            pushOnlineRoomSync(st);
 
             setTimeout(async () => {
                 const move = chooseHaftAICard();
@@ -4010,84 +4757,60 @@
                     await applyHaftDrop('top', move.card);
                 }
                 await advanceHaftTurnOrDeal();
-            }, 550);
+            }, 520);
         }
     }
 
     function calculateHaftHandPoints(player) {
-        const opp = player === 'bottom' ? 'top' : 'bottom';
-        const myCards = haftState.captured[player];
-        const oppCards = haftState.captured[opp];
-
+        const cards = haftState.captured[player];
         let pts = 0;
-        const details = [];
 
-        if (myCards.length > oppCards.length) {
-            pts += 7;
-            details.push(`بیشتر بودن کارت (${myCards.length} به ${oppCards.length}): +۷`);
-        }
+        const twoClubs = cards.find(c => c.suit === 'clubs' && c.rank === 2);
+        if (twoClubs) pts += 2;
 
-        const has7Clubs = myCards.some(c => c.suit === 'clubs' && c.rank === 7);
-        const has2Clubs = myCards.some(c => c.suit === 'clubs' && c.rank === 2);
-        if (has7Clubs) {
-            pts += 3;
-            details.push('۷ گشنیز (خاج): +۳');
-        }
-        if (has2Clubs) {
-            pts += 2;
-            details.push('۲ گشنیز (خاج): +۲');
-        }
+        const tenDiamonds = cards.find(c => c.suit === 'diamonds' && c.rank === 10);
+        if (tenDiamonds) pts += 3;
 
-        if (myCards.some(c => c.suit === 'diamonds' && c.rank === 10)) {
-            pts += 3;
-            details.push('۱۰ خشت: +۳');
-        }
+        cards.forEach(c => {
+            if (c.rank === 14) pts += 1;
+            if (c.rank === 11) pts += 1;
+        });
 
-        const acesAndJacks = myCards.filter(c => c.rank === 14 || c.rank === 11).length;
-        if (acesAndJacks > 0) {
-            pts += acesAndJacks;
-            details.push(`آس و سرباز (${acesAndJacks} کارت): +${acesAndJacks}`);
-        }
-
-        if (haftState.surCount[player] > 0) {
-            const surPts = haftState.surCount[player] * 5;
-            pts += surPts;
-            details.push(`سور (${haftState.surCount[player]} بار): +${surPts}`);
-        }
-
-        return { pts, details };
+        pts += haftState.surCount[player] * 5;
+        return pts;
     }
 
     function finishHaftRound() {
-        const youCalc = calculateHaftHandPoints('bottom');
-        const oppCalc = calculateHaftHandPoints('top');
+        stopTurnTimer();
+        const youPts = calculateHaftHandPoints('bottom');
+        const oppPts = calculateHaftHandPoints('top');
 
-        haftState.scores.bottom += youCalc.pts;
-        haftState.scores.top += oppCalc.pts;
+        if (haftState.captured.bottom.length > haftState.captured.top.length) {
+            haftState.scores.bottom += youPts + 3;
+            haftState.scores.top += oppPts;
+        } else if (haftState.captured.top.length > haftState.captured.bottom.length) {
+            haftState.scores.top += oppPts + 3;
+            haftState.scores.bottom += youPts;
+        } else {
+            haftState.scores.bottom += youPts;
+            haftState.scores.top += oppPts;
+        }
+
         updateHaftHUD();
-        pushOnlineRoomSync('پایان دست هفت و چهار');
 
         const gameOver = haftState.scores.bottom >= HAFT_TARGET_SCORE || haftState.scores.top >= HAFT_TARGET_SCORE;
-        if (gameOver) syncUserPresence(false);
+        const youWonOverall = haftState.scores.bottom >= HAFT_TARGET_SCORE && haftState.scores.bottom > haftState.scores.top;
 
-        const youWonRound = youCalc.pts >= oppCalc.pts;
-        playSfx(gameOver ? (haftState.scores.bottom >= HAFT_TARGET_SCORE ? 'roundWin' : 'roundLose') : (youWonRound ? 'roundWin' : 'roundLose'));
+        playSfx(youWonOverall ? 'roundWin' : (gameOver ? 'roundLose' : 'trickWin'));
 
         const titleEl = document.getElementById('result-title');
         const descEl = document.getElementById('result-desc');
         const btnEl = document.getElementById('result-next-btn');
 
-        titleEl.textContent = gameOver
-            ? (haftState.scores.bottom >= HAFT_TARGET_SCORE ? 'پیروزی در بازی هفت و چهار!' : 'پایان بازی هفت و چهار')
-            : 'شمارش امتیاز پایان دست';
-
-        descEl.textContent =
-            `امتیاز این دست شما: ${youCalc.pts}\n` +
-            (youCalc.details.length ? `• ${youCalc.details.join(' | ')}\n` : '') +
-            `امتیاز این دست حریف: ${oppCalc.pts}\n` +
-            `امتیاز کل (هدف ${HAFT_TARGET_SCORE}): حریف ${haftState.scores.top} - ${haftState.scores.bottom} شما`;
-
         if (gameOver) {
+            syncUserPresence(false, null, null);
+            titleEl.textContent = youWonOverall ? 'پیروزی در هفت و چهار!' : 'پایان بازی هفت و چهار';
+            descEl.textContent = `امتیاز نهایی شما: ${haftState.scores.bottom}\nامتیاز نهایی حریف: ${haftState.scores.top}`;
             btnEl.textContent = 'شروع بازی جدید';
             btnEl.onclick = () => {
                 playSfx('startGame');
@@ -4095,6 +4818,8 @@
                 startHaftCharGame(haftState.isOnline);
             };
         } else {
+            titleEl.textContent = 'پایان دست هفت و چهار';
+            descEl.textContent = `امتیاز این دست شما: ${youPts} (سور: ${haftState.surCount.bottom})\nامتیاز این دست حریف: ${oppPts} (سور: ${haftState.surCount.top})\nمجموع کل: شما ${haftState.scores.bottom} - ${haftState.scores.top} حریف`;
             btnEl.textContent = 'دست بعدی';
             btnEl.onclick = () => {
                 playSfx('menuClick');
@@ -4104,6 +4829,242 @@
         }
 
         document.getElementById('result-modal').classList.remove('hidden');
+    }
+
+    /* ==================== 9. TIC-TAC-TOE (DOOZ) ENGINE ==================== */
+    const DOOZ_WIN_LINES = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+    ];
+
+    let doozState = {
+        isOnline: false,
+        board: Array(9).fill(null),
+        turn: 'X',
+        mySymbol: 'X',
+        scores: { X: 0, O: 0, draws: 0 },
+        winLine: [],
+        isBusy: false
+    };
+
+    function createDoozMarkSVG(mark, size = 44) {
+        if (mark === 'X') {
+            return `
+                <svg width="${size}" height="${size}" viewBox="0 0 48 48" style="display:block;">
+                    <path d="M11 11L37 37M37 11L11 37" stroke="#f472b6" stroke-width="6.2" stroke-linecap="round"/>
+                </svg>
+            `;
+        }
+        return `
+            <svg width="${size}" height="${size}" viewBox="0 0 48 48" style="display:block;">
+                <circle cx="24" cy="24" r="13.5" fill="none" stroke="#4ade80" stroke-width="6"/>
+            </svg>
+        `;
+    }
+
+    function startDoozGame(isOnline = false) {
+        isSpectatorMode = false;
+        syncUserPresence(true, currentRoomId, 'بازی دوز');
+        updateProfileTopBadge();
+        if (!isOnline) detachRoomListener();
+
+        gameState.gameType = 'dooz';
+        gameState.mode = 2;
+        gameState.isOnline = isOnline;
+        doozState.isOnline = isOnline;
+        doozState.scores = { X: 0, O: 0, draws: 0 };
+
+        setTableModeVisuals(true);
+        document.getElementById('ttt-board-grid').style.display = 'grid';
+
+        document.getElementById('wrap-left').style.visibility = 'hidden';
+        document.getElementById('wrap-right').style.visibility = 'hidden';
+
+        document.getElementById('hud-left-label').textContent = 'تساوی';
+        document.getElementById('hud-right-label').textContent = 'نوبت';
+        document.getElementById('hud-center-opp').textContent = 'O';
+        document.getElementById('hud-center-you').textContent = 'X';
+        document.getElementById('hud-mode-badge-title').textContent = 'بازی دوز:';
+
+        navigateTo('game-screen');
+        if (!isOnline) {
+            startDoozNewRound();
+        } else {
+            doozState.isBusy = true;
+            renderDoozBoard();
+            setStatus('در حال همگام‌سازی صفحه دوز آنلاین...');
+        }
+    }
+
+    function startDoozNewRound() {
+        stopTurnTimer();
+        doozState.board = Array(9).fill(null);
+        doozState.turn = 'X';
+        doozState.mySymbol = 'X';
+        doozState.winLine = [];
+        doozState.isBusy = false;
+
+        document.getElementById('name-top').textContent = 'حریف (O)';
+        document.getElementById('name-bottom').textContent = `${activeProfile ? activeProfile.name : 'شما'} (X)`;
+
+        updateDoozHUD();
+        renderDoozBoard();
+        runDoozTurn();
+    }
+
+    function updateDoozHUD() {
+        const hWrap = document.getElementById('hud-hokm-svg-wrap');
+        hWrap.innerHTML = `<span style="color:#fbcfe8;">نوبت فعلی: <strong style="color:#facc15;">${doozState.turn}</strong></span>`;
+
+        document.getElementById('hud-opp-tricks').textContent = doozState.scores.draws;
+        document.getElementById('hud-you-tricks').textContent = doozState.turn;
+        document.getElementById('hud-opp-match').textContent = doozState.scores.O;
+        document.getElementById('hud-you-match').textContent = doozState.scores.X;
+    }
+
+    function renderDoozBoard() {
+        const grid = document.getElementById('ttt-board-grid');
+        grid.innerHTML = '';
+
+        for (let i = 0; i < 9; i++) {
+            const btn = document.createElement('button');
+            btn.className = 'ttt-cell-btn';
+            if (doozState.winLine.includes(i)) {
+                btn.classList.add('win-cell');
+            }
+            const val = doozState.board[i];
+            if (val) {
+                btn.innerHTML = createDoozMarkSVG(val, 44);
+            }
+            btn.onclick = () => handleDoozCellClick(i);
+            grid.appendChild(btn);
+        }
+    }
+
+    function checkDoozWinner(board) {
+        for (const line of DOOZ_WIN_LINES) {
+            const [a, b, c] = line;
+            if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+                return { winner: board[a], line };
+            }
+        }
+        if (board.every(cell => cell !== null)) {
+            return { winner: 'draw', line: [] };
+        }
+        return null;
+    }
+
+    function chooseDoozAIMove(board) {
+        for (let i = 0; i < 9; i++) {
+            if (!board[i]) {
+                const copy = [...board];
+                copy[i] = 'O';
+                if (checkDoozWinner(copy)?.winner === 'O') return i;
+            }
+        }
+        for (let i = 0; i < 9; i++) {
+            if (!board[i]) {
+                const copy = [...board];
+                copy[i] = 'X';
+                if (checkDoozWinner(copy)?.winner === 'X') return i;
+            }
+        }
+        if (!board[4]) return 4;
+        const corners = [0, 2, 6, 8].filter(idx => !board[idx]);
+        if (corners.length > 0) return corners[cryptoRandomInt(0, corners.length - 1)];
+        const empty = board.map((v, idx) => (v === null ? idx : -1)).filter(idx => idx !== -1);
+        return empty[0];
+    }
+
+    function runDoozTurn() {
+        stopTurnTimer();
+        updateDoozHUD();
+
+        const isMyTurn = doozState.turn === doozState.mySymbol;
+        highlightActivePlayer(isMyTurn ? 'bottom' : 'top');
+
+        if (isMyTurn) {
+            doozState.isBusy = false;
+            const st = `نوبت شما (${doozState.mySymbol}) • ۲۰s`;
+            setStatus(st);
+
+            startTurnTimer(() => {
+                if (doozState.isBusy || doozState.turn !== doozState.mySymbol) return;
+                const emptyIdx = doozState.board.findIndex(c => c === null);
+                if (emptyIdx !== -1) {
+                    applyDoozMove(emptyIdx, doozState.mySymbol);
+                }
+            });
+        } else {
+            doozState.isBusy = true;
+            const st = 'نوبت حریف...';
+            setStatus(st);
+            setTimeout(() => {
+                const aiIdx = chooseDoozAIMove(doozState.board);
+                if (aiIdx !== undefined) applyDoozMove(aiIdx, 'O');
+            }, 420);
+        }
+    }
+
+    function handleDoozCellClick(idx) {
+        if (doozState.isBusy || doozState.board[idx] !== null) return;
+        if (doozState.turn !== doozState.mySymbol) return;
+        if (doozState.isOnline) {
+            submitOnlineDoozMove(idx, doozState.mySymbol);
+        } else {
+            applyDoozMove(idx, doozState.mySymbol);
+        }
+    }
+
+    function applyDoozMove(idx, mark) {
+        stopTurnTimer();
+        doozState.isBusy = true;
+        doozState.board[idx] = mark;
+        playSfx('cardPlay');
+        renderDoozBoard();
+
+        const outcome = checkDoozWinner(doozState.board);
+        if (outcome) {
+            doozState.winLine = outcome.line;
+            renderDoozBoard();
+
+            if (outcome.winner === 'X') {
+                doozState.scores.X++;
+                playSfx('roundWin');
+            } else if (outcome.winner === 'O') {
+                doozState.scores.O++;
+                playSfx('roundLose');
+            } else {
+                doozState.scores.draws++;
+                playSfx('back');
+            }
+            updateDoozHUD();
+
+            setTimeout(() => {
+                const titleEl = document.getElementById('result-title');
+                const descEl = document.getElementById('result-desc');
+                const btnEl = document.getElementById('result-next-btn');
+
+                if (outcome.winner === 'draw') {
+                    titleEl.textContent = 'این دست مساوی شد!';
+                } else {
+                    titleEl.textContent = outcome.winner === doozState.mySymbol ? 'شما این دست دوز را بردید!' : 'حریف این دست دوز را برد!';
+                }
+
+                descEl.textContent = `امتیاز X: ${doozState.scores.X} | امتیاز O: ${doozState.scores.O} | تساوی: ${doozState.scores.draws}`;
+                btnEl.textContent = 'دست بعدی دوز';
+                btnEl.onclick = () => {
+                    playSfx('menuClick');
+                    document.getElementById('result-modal').classList.add('hidden');
+                    startDoozNewRound();
+                };
+                document.getElementById('result-modal').classList.remove('hidden');
+            }, 480);
+        } else {
+            doozState.turn = mark === 'X' ? 'O' : 'X';
+            runDoozTurn();
+        }
     }
 </script>
 </body>
