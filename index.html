@@ -9,12 +9,12 @@
 
         :root {
             --bg-dark: #07050f;
-            --bg-panel: rgba(20, 15, 38, 0.85);
+            --bg-panel: rgba(22, 15, 42, 0.72);
             --pink-pastel: #f472b6;
             --pink-light: #fbcfe8;
             --purple-neon: #a855f7;
             --gold-casino: #facc15;
-            --glass-border: rgba(244, 114, 182, 0.32);
+            --glass-border: rgba(244, 114, 182, 0.35);
             --text-main: #f8fafc;
             --text-muted: #cbd5e1;
         }
@@ -211,9 +211,9 @@
 
         .neon-broadcast-box {
             display: none;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(135deg, rgba(88, 28, 135, 0.45), rgba(157, 23, 77, 0.35));
+            flex-direction: column;
+            gap: 4px;
+            background: linear-gradient(135deg, rgba(88, 28, 135, 0.52), rgba(157, 23, 77, 0.42));
             border: 1.5px solid #f472b6;
             border-radius: 18px;
             padding: 10px 14px;
@@ -235,7 +235,13 @@
             color: #fdf2f8;
             line-height: 1.55;
             text-shadow: 0 0 8px rgba(244, 114, 182, 0.75);
-            flex: 1;
+        }
+
+        .neon-timer-badge {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #fef08a;
+            align-self: flex-end;
         }
 
         .key-anim {
@@ -258,7 +264,8 @@
 
         .glass-card-btn {
             position: relative;
-            background: linear-gradient(145deg, rgba(35, 24, 66, 0.88) 0%, rgba(16, 11, 30, 0.94) 100%);
+            background: linear-gradient(145deg, rgba(35, 24, 66, 0.78) 0%, rgba(16, 11, 30, 0.88) 100%);
+            backdrop-filter: blur(14px);
             border: 1.5px solid rgba(244, 114, 182, 0.35);
             border-radius: 24px;
             padding: 16px 18px;
@@ -317,7 +324,6 @@
             50% { transform: translateY(-3px); }
         }
 
-        /* ==================== RANDOM MATCHMAKING LOADER ==================== */
         .radar-ring {
             animation: radarWave 1.8s ease-out infinite;
             transform-origin: 60px 60px;
@@ -610,12 +616,12 @@
             will-change: transform;
         }
 
-        /* ==================== MODALS & ADMIN PANEL ==================== */
+        /* ==================== MODALS & FULLSCREEN GLASS ADMIN PANEL ==================== */
         .overlay-modal {
             position: absolute;
             inset: 0;
-            background: rgba(7, 5, 15, 0.88);
-            backdrop-filter: blur(12px);
+            background: rgba(7, 5, 15, 0.86);
+            backdrop-filter: blur(14px);
             z-index: 60;
             display: flex;
             flex-direction: column;
@@ -628,7 +634,8 @@
         .overlay-modal.hidden { display: none; }
 
         .modal-box {
-            background: linear-gradient(145deg, rgba(30, 20, 56, 0.97), rgba(14, 10, 26, 0.99));
+            background: linear-gradient(145deg, rgba(35, 22, 66, 0.82), rgba(14, 9, 28, 0.92));
+            backdrop-filter: blur(18px);
             border: 1.5px solid var(--pink-pastel);
             border-radius: 24px;
             padding: 18px 16px;
@@ -636,7 +643,35 @@
             max-width: 390px;
             max-height: 88dvh;
             overflow-y: auto;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.88);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.88), inset 0 0 24px rgba(168, 85, 247, 0.14);
+        }
+
+        .fullscreen-glass-panel {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, rgba(34, 18, 68, 0.82) 0%, rgba(16, 10, 32, 0.88) 55%, rgba(9, 6, 20, 0.94) 100%);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1.5px solid rgba(244, 114, 182, 0.42);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+            box-shadow: inset 0 0 36px rgba(168, 85, 247, 0.18);
+        }
+
+        .glass-section-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(244, 114, 182, 0.28);
+            border-radius: 18px;
+            padding: 12px;
+            margin-top: 10px;
+            text-align: right;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
 
         .form-input {
@@ -645,7 +680,7 @@
             padding: 10px 12px;
             border-radius: 13px;
             border: 1.5px solid rgba(244, 114, 182, 0.42);
-            background: rgba(10, 7, 22, 0.9);
+            background: rgba(10, 7, 22, 0.78);
             color: #fff;
             font-family: 'Vazirmatn', sans-serif;
             font-size: 13px;
@@ -654,36 +689,38 @@
 
         .form-input:focus { border-color: #f472b6; box-shadow: 0 0 12px rgba(244, 114, 182, 0.35); }
 
-        .mode-pill-row {
+        .admin-nav-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
-            margin-top: 8px;
+            margin: 12px 0 8px;
         }
 
-        .mode-pill-btn {
-            padding: 8px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.16);
+        .admin-nav-btn {
             background: rgba(255, 255, 255, 0.06);
-            color: #cbd5e1;
+            border: 1.5px solid rgba(244, 114, 182, 0.3);
+            color: #e2e8f0;
+            padding: 10px 8px;
+            border-radius: 15px;
             font-family: 'Vazirmatn', sans-serif;
-            font-size: 12px;
-            font-weight: 800;
+            font-size: 12.5px;
+            font-weight: 900;
             cursor: pointer;
+            transition: all 0.2s ease;
         }
 
-        .mode-pill-btn.active {
+        .admin-nav-btn.active {
+            background: linear-gradient(90deg, rgba(236, 72, 153, 0.42), rgba(139, 92, 246, 0.42));
             border-color: #f472b6;
-            background: rgba(244, 114, 182, 0.25);
             color: #fff;
+            box-shadow: 0 0 16px rgba(244, 114, 182, 0.35);
         }
 
         .admin-tabs {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 6px;
-            margin: 12px 0;
+            margin: 10px 0;
         }
 
         .admin-tab-btn {
@@ -708,14 +745,14 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            max-height: 220px;
+            max-height: 260px;
             overflow-y: auto;
             text-align: right;
         }
 
         .member-row {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 14px;
             padding: 9px 11px;
             display: flex;
@@ -758,7 +795,7 @@
         }
 
         .primary-action-btn {
-            margin-top: 12px;
+            margin-top: 10px;
             width: 100%;
             padding: 11px;
             border-radius: 15px;
@@ -767,7 +804,7 @@
             color: #fff;
             font-family: 'Vazirmatn', sans-serif;
             font-weight: 800;
-            font-size: 13.5px;
+            font-size: 13px;
             cursor: pointer;
             box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
         }
@@ -840,7 +877,7 @@
         </div>
     </div>
 
-    <!-- ==================== 2. MAIN MENU ==================== -->
+    <!-- ==================== 2. MAIN MENU (WITHOUT ONLINE BUTTON) ==================== -->
     <div id="main-menu" class="screen hidden-screen">
         <div class="vpn-top-toolbar">
             <span>🛡️</span>
@@ -883,10 +920,8 @@
             </div>
 
             <div class="neon-broadcast-box" id="broadcast-banner">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
-                    <path d="M12 3L14.5 9.5L21 12L14.5 14.5L12 21L9.5 14.5L3 12L9.5 9.5L12 3Z" fill="#f472b6" stroke="#fbcfe8" stroke-width="1.2"/>
-                </svg>
                 <div class="neon-broadcast-text" id="broadcast-banner-text"></div>
+                <div class="neon-timer-badge" id="broadcast-banner-timer"></div>
             </div>
 
             <div class="menu-hero">
@@ -913,24 +948,10 @@
                     </g>
                 </svg>
             </div>
-
-            <!-- دکمه بازی آنلاین با آیکون اختصاصی و متحرک SVG -->
-            <div class="glass-card-btn" onclick="playSfx('menuClick'); openOnlineMenuModal()">
-                <div class="card-btn-info">
-                    <h3>بازی آنلاین</h3>
-                </div>
-                <svg width="72" height="72" viewBox="0 0 70 70">
-                    <circle class="online-pulse-ring" cx="35" cy="35" r="24" fill="none" stroke="#f472b6" stroke-width="2"/>
-                    <circle cx="35" cy="35" r="19" fill="rgba(168,85,247,0.16)" stroke="#c084fc" stroke-width="1.8"/>
-                    <circle class="online-link-dot" cx="25" cy="35" r="4.5" fill="#4ade80"/>
-                    <circle class="online-link-dot" cx="45" cy="35" r="4.5" fill="#f472b6" style="animation-delay:0.3s;"/>
-                    <path d="M29.5,35 L40.5,35" stroke="#fef08a" stroke-width="2.2" stroke-dasharray="3 2"/>
-                </svg>
-            </div>
         </div>
     </div>
 
-    <!-- ==================== 3. PASOOR SUBMENU ==================== -->
+    <!-- ==================== 3. PASOOR SUBMENU (GAMES MENU) ==================== -->
     <div id="pasoor-menu" class="screen hidden-screen">
         <div class="vpn-top-toolbar">
             <span>🛡️</span>
@@ -945,6 +966,7 @@
             <div class="menu-hero">
                 <h2>انتخاب بازی</h2>
             </div>
+
             <div class="glass-card-btn" onclick="playSfx('menuClick'); navigateTo('hokm-mode-menu')">
                 <div class="card-btn-info">
                     <h3>بازی حکم</h3>
@@ -955,6 +977,7 @@
                     <path d="M40,30 C40,30 29,40 29,47 C29,51 33,53 37,51 L35,58 L45,58 L43,51 C47,53 51,51 51,47 C51,40 40,30 40,30 Z" fill="#f472b6"/>
                 </svg>
             </div>
+
             <div class="glass-card-btn" onclick="playSfx('menuClick'); openOnlineMenuModal()">
                 <div class="card-btn-info">
                     <h3>بازی آنلاین</h3>
@@ -986,7 +1009,7 @@
                 <h2>انتخاب نوع بازی حکم</h2>
             </div>
 
-            <div class="glass-card-btn" onclick="playSfx('startGame'); startHokmGame(4, false)">
+            <div class="glass-card-btn" onclick="playSfx('menuClick'); openGameSubmodeModal(4)">
                 <div class="card-btn-info">
                     <h3>حکم چهار نفره</h3>
                 </div>
@@ -999,7 +1022,7 @@
                 </svg>
             </div>
 
-            <div class="glass-card-btn" onclick="playSfx('startGame'); startHokmGame(2, false)">
+            <div class="glass-card-btn" onclick="playSfx('menuClick'); openGameSubmodeModal(2)">
                 <div class="card-btn-info">
                     <h3>حکم دو نفره</h3>
                 </div>
@@ -1156,6 +1179,18 @@
         <div id="anim-layer"></div>
     </div>
 
+    <!-- ==================== OFFLINE / ONLINE SUBMODE MODAL FOR HOKM ==================== -->
+    <div id="game-submode-modal" class="overlay-modal hidden">
+        <div class="modal-box">
+            <h3 id="submode-title" style="font-size:18px; font-weight:900; color:#fbcfe8;">انتخاب حالت بازی</h3>
+            <p style="font-size:12px; color:#cbd5e1; margin-top:4px;">حالت بازی را انتخاب کنید:</p>
+
+            <button class="primary-action-btn" onclick="chooseOfflineComputerMode()">🤖 بازی آفلاین (حریف کامپیوتر)</button>
+            <button class="secondary-action-btn" style="background:rgba(168,85,247,0.22); border-color:#f472b6; color:#fff;" onclick="chooseOnlineFromGameSubmode()">🌐 بازی آنلاین</button>
+            <button class="secondary-action-btn" onclick="closeGameSubmodeModal()">بستن</button>
+        </div>
+    </div>
+
     <!-- ==================== PROFILE MODAL (REGISTER / LOGIN / EDIT) ==================== -->
     <div id="profile-modal" class="overlay-modal hidden">
         <div class="modal-box">
@@ -1168,7 +1203,6 @@
                 <button class="admin-tab-btn" id="prof-tab-edit" onclick="switchProfileTab('edit')">ویرایش پروفایل</button>
             </div>
 
-            <!-- فرم ثبت‌نام -->
             <div id="prof-form-register">
                 <input type="text" id="reg-name" class="form-input" placeholder="نام نمایشی شما">
                 <input type="text" id="reg-unique-id" class="form-input" placeholder="آیدی اختصاصی و غیرتکراری (مثلاً zeuc_ali)" autocomplete="off">
@@ -1176,14 +1210,12 @@
                 <button class="primary-action-btn" onclick="handleRegisterProfile()">ثبت‌نام و ساخت حساب</button>
             </div>
 
-            <!-- فرم ورود -->
             <div id="prof-form-login" style="display:none;">
                 <input type="text" id="login-unique-id" class="form-input" placeholder="آیدی اختصاصی خود را وارد کنید" autocomplete="off">
                 <input type="password" id="login-password" class="form-input" placeholder="رمز عبور خود را وارد کنید" autocomplete="off">
                 <button class="primary-action-btn" onclick="handleLoginProfile()">ورود به حساب</button>
             </div>
 
-            <!-- فرم ویرایش پروفایل -->
             <div id="prof-form-edit" style="display:none;">
                 <input type="text" id="edit-name" class="form-input" placeholder="نام نمایشی جدید">
                 <input type="text" id="edit-unique-id" class="form-input" placeholder="آیدی اختصاصی جدید (غیرتکراری)" autocomplete="off">
@@ -1203,9 +1235,9 @@
             <p style="font-size:11.5px; color:#facc15; margin-top:4px; font-weight:700;">برای بازی های انلاین نیاز به فیلترشکن دارید</p>
 
             <div style="text-align:right; margin-top:12px; font-size:12px; font-weight:800; color:#fbcfe8;">نوع بازی آنلاین:</div>
-            <div class="mode-pill-row">
-                <button class="mode-pill-btn active" id="online-mode-2" onclick="selectOnlineMode(2)">حکم دو نفره</button>
-                <button class="mode-pill-btn" id="online-mode-4" onclick="selectOnlineMode(4)">حکم چهار نفره</button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+                <button class="admin-tab-btn active" id="online-mode-2" onclick="selectOnlineMode(2)">حکم دو نفره</button>
+                <button class="admin-tab-btn" id="online-mode-4" onclick="selectOnlineMode(4)">حکم چهار نفره</button>
             </div>
 
             <button class="primary-action-btn" onclick="openCreateJoinRoomModal()">🏠 ساخت اتاق (ساخت و ورود با رمز)</button>
@@ -1267,30 +1299,59 @@
         </div>
     </div>
 
-    <!-- ==================== OWNER ADMIN PANEL MODAL ==================== -->
-    <div id="owner-panel-modal" class="overlay-modal hidden">
-        <div class="modal-box">
-            <h3 style="font-size:18px; font-weight:900; color:#facc15;">پنل مدیریت مالک 👑</h3>
+    <!-- ==================== FULLSCREEN GLASS OWNER ADMIN PANEL MODAL ==================== -->
+    <div id="owner-panel-modal" class="overlay-modal hidden" style="padding:0;">
+        <div class="fullscreen-glass-panel">
+            <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid rgba(244,114,182,0.25);">
+                    <h3 style="font-size:18px; font-weight:900; color:#facc15;">پنل مدیریت شیشه‌ای ادمین 👑</h3>
+                    <button class="icon-btn" onclick="closeOwnerPanel()">بستن ✕</button>
+                </div>
 
-            <div style="text-align:right; margin-top:12px; background:rgba(255,255,255,0.04); padding:10px; border-radius:16px; border:1px solid rgba(244,114,182,0.28);">
-                <div style="font-size:12px; font-weight:800; color:#fbcfe8; margin-bottom:6px;">ارسال اعلان همگانی نئونی به بالای منوی کاربران:</div>
-                <input type="text" id="broadcast-input" class="form-input" style="margin-top:0; font-size:12.5px;" placeholder="متن اعلان همگانی را بنویسید...">
-                <div style="display:flex; gap:8px; margin-top:8px;">
-                    <button class="primary-action-btn" style="margin-top:0; padding:8px; font-size:12px;" onclick="sendBroadcastAnnouncement()">ارسال اعلان نئونی</button>
-                    <button class="secondary-action-btn" style="margin-top:0; padding:8px; font-size:12px; width:auto;" onclick="clearBroadcastAnnouncement()">حذف اعلان</button>
+                <!-- دکمه‌های تفکیک‌شده اصلی: اعضا و اعلان -->
+                <div class="admin-nav-grid">
+                    <button class="admin-nav-btn active" id="main-admin-btn-members" onclick="switchAdminSection('members')">👥 بخش اعضا</button>
+                    <button class="admin-nav-btn" id="main-admin-btn-alerts" onclick="switchAdminSection('alerts')">📣 بخش اعلان</button>
+                </div>
+
+                <!-- بخش اعضا (کاملاً واقعی از دیتابیس) -->
+                <div id="admin-section-members">
+                    <div class="admin-tabs">
+                        <button class="admin-tab-btn active" id="tab-btn-all" onclick="switchMembersTab('all')">همه اعضا</button>
+                        <button class="admin-tab-btn" id="tab-btn-online" onclick="switchMembersTab('online')">اعضای آنلاین</button>
+                        <button class="admin-tab-btn" id="tab-btn-ingame" onclick="switchMembersTab('ingame')">اعضایی که توی بازین</button>
+                    </div>
+                    <div class="member-list" id="owner-members-list"></div>
+                </div>
+
+                <!-- بخش اعلان (تفکیک همگانی و تکی + تایمر) -->
+                <div id="admin-section-alerts" style="display:none;">
+                    <div class="admin-tabs" style="grid-template-columns:1fr 1fr;">
+                        <button class="admin-tab-btn active" id="alert-mode-btn-global" onclick="switchAlertTargetMode('global')">🌐 اعلان همگانی</button>
+                        <button class="admin-tab-btn" id="alert-mode-btn-single" onclick="switchAlertTargetMode('single')">🎯 اعلان تکی (هر کاربر)</button>
+                    </div>
+
+                    <div id="single-user-picker-wrap" class="glass-section-card" style="display:none;">
+                        <label style="font-size:11.5px; font-weight:800; color:#fbcfe8; display:block;">انتخاب کاربر واقعی برای ارسال اعلان تکی:</label>
+                        <select id="single-alert-target-uid" class="form-input"></select>
+                    </div>
+
+                    <div class="glass-section-card">
+                        <label style="font-size:11.5px; font-weight:800; color:#fbcfe8; display:block;">متن اعلان:</label>
+                        <input type="text" id="broadcast-input" class="form-input" placeholder="متن اعلان را بنویسید...">
+
+                        <label style="font-size:11.5px; font-weight:800; color:#facc15; display:block; margin-top:10px;">تایمر اعلان (ثانیه — مثلاً ۳۰ یا ۶۰):</label>
+                        <input type="number" id="alert-duration-sec" class="form-input" min="5" max="86400" value="60" placeholder="مدت نمایش به ثانیه">
+
+                        <div style="display:flex; gap:8px; margin-top:10px;">
+                            <button class="primary-action-btn" style="margin-top:0; padding:9px; font-size:12px;" onclick="sendTimedAlert()">ارسال اعلان تایمردار</button>
+                            <button class="secondary-action-btn" style="margin-top:0; padding:9px; font-size:12px; width:auto;" onclick="clearActiveAlert()">حذف اعلان</button>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div style="text-align:right; margin-top:14px; font-size:12px; font-weight:800; color:#fbcfe8;">مدیریت و تفکیک اعضا:</div>
-            <div class="admin-tabs">
-                <button class="admin-tab-btn active" id="tab-btn-all" onclick="switchMembersTab('all')">همه اعضا</button>
-                <button class="admin-tab-btn" id="tab-btn-online" onclick="switchMembersTab('online')">اعضای آنلاین</button>
-                <button class="admin-tab-btn" id="tab-btn-ingame" onclick="switchMembersTab('ingame')">اعضایی که توی بازین</button>
-            </div>
-
-            <div class="member-list" id="owner-members-list"></div>
-
-            <button class="secondary-action-btn" onclick="closeOwnerPanel()">بستن پنل مدیریت</button>
+            <button class="secondary-action-btn" onclick="closeOwnerPanel()">بازگشت به برنامه</button>
         </div>
     </div>
 
@@ -1364,6 +1425,7 @@
     localStorage.setItem('zeuc_uid', sessionUid);
 
     let activeProfile = JSON.parse(localStorage.getItem('zeuc_active_profile') || 'null');
+    let pendingSubmodeMode = 2;
 
     function getCurrentDisplayName() {
         if (activeProfile && activeProfile.name) {
@@ -1422,40 +1484,27 @@
 
     async function handleRegisterProfile() {
         const name = document.getElementById('reg-name').value.trim();
-        const rawId = document.getElementById('reg-unique-id').value;
-        const uniqueId = sanitizeUniqueId(rawId);
+        const uniqueId = sanitizeUniqueId(document.getElementById('reg-unique-id').value);
         const password = document.getElementById('reg-password').value.trim();
         const msgEl = document.getElementById('profile-msg');
 
         if (!name || uniqueId.length < 3 || password.length < 4) {
             playSfx('back');
             msgEl.style.color = '#fb7185';
-            msgEl.textContent = 'نام، آیدی اختصاصی (حداقل ۳ کاراکتر انگلیسی/عدد/_) و رمز (حداقل ۴ کاراکتر) الزامی است.';
+            msgEl.textContent = 'نام، آیدی اختصاصی (حداقل ۳ کاراکتر) و رمز (حداقل ۴ کاراکتر) الزامی است.';
             return;
         }
-
-        if (!db) {
-            msgEl.style.color = '#fb7185';
-            msgEl.textContent = 'اتصال به فایربیس برقرار نیست.';
-            return;
-        }
+        if (!db) return;
 
         const idSnap = await db.ref(`users_by_id/${uniqueId}`).get();
         if (idSnap.exists()) {
             playSfx('back');
             msgEl.style.color = '#fb7185';
-            msgEl.textContent = `آیدی @${uniqueId} قبلاً ثبت شده و غیرتکراری است! آیدی دیگری انتخاب کنید.`;
+            msgEl.textContent = `آیدی @${uniqueId} قبلاً ثبت شده و غیرتکراری است!`;
             return;
         }
 
-        const profileObj = {
-            uid: sessionUid,
-            name,
-            uniqueId,
-            password,
-            createdAt: Date.now()
-        };
-
+        const profileObj = { uid: sessionUid, name, uniqueId, password, createdAt: Date.now() };
         await db.ref(`users_by_id/${uniqueId}`).set(profileObj);
         activeProfile = profileObj;
         localStorage.setItem('zeuc_active_profile', JSON.stringify(profileObj));
@@ -1464,7 +1513,7 @@
 
         playSfx('hokmSelect');
         msgEl.style.color = '#4ade80';
-        msgEl.textContent = `ثبت‌نام با موفقیت انجام شد! آیدی اختصاصی شما: @${uniqueId}`;
+        msgEl.textContent = `ثبت‌نام انجام شد! آیدی اختصاصی شما: @${uniqueId}`;
     }
 
     async function handleLoginProfile() {
@@ -1472,14 +1521,7 @@
         const password = document.getElementById('login-password').value.trim();
         const msgEl = document.getElementById('profile-msg');
 
-        if (!uniqueId || !password) {
-            playSfx('back');
-            msgEl.style.color = '#fb7185';
-            msgEl.textContent = 'آیدی اختصاصی و رمز عبور را وارد کنید.';
-            return;
-        }
-
-        if (!db) return;
+        if (!uniqueId || !password || !db) return;
         const snap = await db.ref(`users_by_id/${uniqueId}`).get();
         const user = snap.val();
 
@@ -1502,12 +1544,7 @@
 
     async function handleEditProfile() {
         const msgEl = document.getElementById('profile-msg');
-        if (!activeProfile) {
-            playSfx('back');
-            msgEl.style.color = '#fb7185';
-            msgEl.textContent = 'ابتدا ثبت‌نام کنید یا وارد حساب خود شوید.';
-            return;
-        }
+        if (!activeProfile || !db) return;
 
         const newName = document.getElementById('edit-name').value.trim();
         const newUniqueId = sanitizeUniqueId(document.getElementById('edit-unique-id').value);
@@ -1520,27 +1557,18 @@
             return;
         }
 
-        if (!db) return;
-
         if (newUniqueId !== activeProfile.uniqueId) {
             const existsSnap = await db.ref(`users_by_id/${newUniqueId}`).get();
             if (existsSnap.exists()) {
                 playSfx('back');
                 msgEl.style.color = '#fb7185';
-                msgEl.textContent = `آیدی @${newUniqueId} قبلاً توسط کاربر دیگری ثبت شده است!`;
+                msgEl.textContent = `آیدی @${newUniqueId} قبلاً ثبت شده است!`;
                 return;
             }
             await db.ref(`users_by_id/${activeProfile.uniqueId}`).remove().catch(() => {});
         }
 
-        const updatedObj = {
-            ...activeProfile,
-            name: newName,
-            uniqueId: newUniqueId,
-            password: newPassword,
-            updatedAt: Date.now()
-        };
-
+        const updatedObj = { ...activeProfile, name: newName, uniqueId: newUniqueId, password: newPassword, updatedAt: Date.now() };
         await db.ref(`users_by_id/${newUniqueId}`).set(updatedObj);
         activeProfile = updatedObj;
         localStorage.setItem('zeuc_active_profile', JSON.stringify(updatedObj));
@@ -1552,9 +1580,37 @@
         msgEl.textContent = 'پروفایل شما با موفقیت ویرایش شد!';
     }
 
-    /* ==================== 0B. OWNER PANEL, BROADCAST & MEMBERS STATE ==================== */
+    /* ==================== GAME SUBMODE (OFFLINE COMPUTER vs ONLINE) ==================== */
+    function openGameSubmodeModal(mode) {
+        pendingSubmodeMode = mode;
+        document.getElementById('submode-title').textContent = `حکم ${mode === 2 ? 'دو نفره' : 'چهار نفره'}`;
+        document.getElementById('game-submode-modal').classList.remove('hidden');
+    }
+
+    function closeGameSubmodeModal() {
+        playSfx('back');
+        document.getElementById('game-submode-modal').classList.add('hidden');
+    }
+
+    function chooseOfflineComputerMode() {
+        playSfx('startGame');
+        document.getElementById('game-submode-modal').classList.add('hidden');
+        startHokmGame(pendingSubmodeMode, false);
+    }
+
+    function chooseOnlineFromGameSubmode() {
+        playSfx('menuClick');
+        selectedOnlineMode = pendingSubmodeMode;
+        document.getElementById('online-mode-2').classList.toggle('active', selectedOnlineMode === 2);
+        document.getElementById('online-mode-4').classList.toggle('active', selectedOnlineMode === 4);
+        document.getElementById('game-submode-modal').classList.add('hidden');
+        openOnlineMenuModal();
+    }
+
+    /* ==================== 0B. REAL ADMIN PANEL (NO FAKE USERS, GLOBAL + SINGLE TIMED ALERTS) ==================== */
     const OWNER_PASS_CODE = 'negfer8679';
     let currentMembersTab = 'all';
+    let currentAlertTargetMode = 'global';
     let selectedOnlineMode = 2;
     let activeMatchmakingRef = null;
     let activeMatchmakingRoomListener = null;
@@ -1562,66 +1618,99 @@
     let randomCountdownInterval = null;
     let randomTimeoutHandle = null;
 
-    let membersData = [
-        { uid: sessionUid, name: `شما (${getCurrentDisplayName()})`, state: 'online', lastSeen: 'هم‌اکنون آنلاین' },
-        { uid: 'demo_1', name: 'آرش کازینو (@arash_z)', state: 'ingame', lastSeen: 'هم‌اکنون در میز حکم' },
-        { uid: 'demo_2', name: 'نگین پاسور (@negin_z)', state: 'ingame', lastSeen: 'هم‌اکنون در میز حکم' },
-        { uid: 'demo_3', name: 'سارا راد (@sara_r)', state: 'online', lastSeen: 'هم‌اکنون آنلاین' },
-        { uid: 'demo_4', name: 'الهام مهر (@elham_m)', state: 'offline', lastSeen: '۱۴ دقیقه پیش' }
-    ];
+    let realMembersData = [];
+    let latestGlobalAlert = null;
+    let latestSingleAlertForMe = null;
+    let alertTickerInterval = null;
 
     function syncUserPresence(inGame) {
+        if (!db) return;
         const state = inGame ? 'ingame' : 'online';
         const lastSeen = inGame ? 'هم‌اکنون در بازی' : 'هم‌اکنون آنلاین';
         const displayName = getCurrentDisplayName();
-        const me = membersData.find(m => m.uid === sessionUid);
-        if (me) {
-            me.name = `شما (${displayName})`;
-            me.state = state;
-            me.lastSeen = lastSeen;
-        }
-        if (db) {
-            db.ref(`presence/${sessionUid}`).set({
-                uid: sessionUid,
-                name: displayName,
-                uniqueId: activeProfile ? activeProfile.uniqueId : null,
-                state,
-                lastSeen,
-                updatedAt: Date.now()
-            }).catch(() => {});
-        }
+
+        db.ref(`presence/${sessionUid}`).set({
+            uid: sessionUid,
+            name: displayName,
+            uniqueId: activeProfile ? activeProfile.uniqueId : null,
+            state,
+            lastSeen,
+            updatedAt: Date.now()
+        }).catch(() => {});
     }
 
-    function listenFirebasePresenceAndBroadcast() {
-        if (!db) {
-            renderBroadcastBanner();
-            return;
-        }
+    function listenFirebaseRealtimeData() {
+        if (!db) return;
 
-        db.ref('broadcast/message').on('value', snap => {
-            const msg = snap.val() || '';
-            if (msg) localStorage.setItem('zeuc_broadcast_msg', msg);
-            else localStorage.removeItem('zeuc_broadcast_msg');
-            renderBroadcastBanner();
-        });
-
+        // واقعی: فقط کاربران واقعی ثبت‌شده در presence
         db.ref('presence').on('value', snap => {
-            const val = snap.val();
-            if (!val) return;
-            const remoteList = Object.values(val).map(u => ({
+            const val = snap.val() || {};
+            realMembersData = Object.values(val).map(u => ({
                 uid: u.uid,
-                name: u.uid === sessionUid ? `شما (${u.name || getCurrentDisplayName()})` : (u.name || u.uid),
+                name: u.uid === sessionUid ? `${u.name || getCurrentDisplayName()} (شما)` : (u.name || u.uid),
                 state: u.state || 'online',
-                lastSeen: u.lastSeen || 'هم‌اکنون آنلاین'
+                lastSeen: u.lastSeen || 'آنلاین'
             }));
-            const mergedMap = new Map();
-            membersData.filter(m => m.uid.startsWith('demo_')).forEach(d => mergedMap.set(d.uid, d));
-            remoteList.forEach(r => mergedMap.set(r.uid, r));
-            membersData = Array.from(mergedMap.values());
+            populateSingleAlertUserDropdown();
             if (!document.getElementById('owner-panel-modal').classList.contains('hidden')) {
                 renderMembersList();
             }
         });
+
+        // اعلان همگانی تایمردار
+        db.ref('alerts/global').on('value', snap => {
+            latestGlobalAlert = snap.val();
+            refreshActiveAlertBanner();
+        });
+
+        // اعلان تکی تایمردار برای کاربر فعلی
+        db.ref(`alerts/single/${sessionUid}`).on('value', snap => {
+            latestSingleAlertForMe = snap.val();
+            refreshActiveAlertBanner();
+        });
+
+        if (!alertTickerInterval) {
+            alertTickerInterval = setInterval(refreshActiveAlertBanner, 1000);
+        }
+    }
+
+    function getValidAlertObj(alertObj) {
+        if (!alertObj || !alertObj.text || !alertObj.expiresAt) return null;
+        const leftSec = Math.ceil((alertObj.expiresAt - Date.now()) / 1000);
+        if (leftSec <= 0) return null;
+        return { ...alertObj, leftSec };
+    }
+
+    function refreshActiveAlertBanner() {
+        const singleValid = getValidAlertObj(latestSingleAlertForMe);
+        const globalValid = getValidAlertObj(latestGlobalAlert);
+
+        // اگر اعلان تکی منقضی شده باشد از دیتابیس پاک شود
+        if (latestSingleAlertForMe && !singleValid && db) {
+            db.ref(`alerts/single/${sessionUid}`).remove().catch(() => {});
+            latestSingleAlertForMe = null;
+        }
+        // اگر اعلان همگانی منقضی شده باشد از دیتابیس پاک شود
+        if (latestGlobalAlert && !globalValid && db) {
+            db.ref('alerts/global').remove().catch(() => {});
+            latestGlobalAlert = null;
+        }
+
+        const active = singleValid || globalValid;
+        const box = document.getElementById('broadcast-banner');
+        const txt = document.getElementById('broadcast-banner-text');
+        const tmr = document.getElementById('broadcast-banner-timer');
+
+        if (active) {
+            const prefix = singleValid ? '📩 اعلان تکی: ' : '📣 اعلان همگانی: ';
+            txt.textContent = prefix + active.text;
+            tmr.textContent = `⏳ انقضا در ${active.leftSec} ثانیه`;
+            box.classList.add('visible');
+        } else {
+            txt.textContent = '';
+            tmr.textContent = '';
+            box.classList.remove('visible');
+        }
     }
 
     function openOwnerAuthModal() {
@@ -1650,9 +1739,10 @@
     }
 
     function openOwnerPanel() {
-        const currentBroadcast = localStorage.getItem('zeuc_broadcast_msg') || '';
-        document.getElementById('broadcast-input').value = currentBroadcast;
+        switchAdminSection('members');
         switchMembersTab(currentMembersTab);
+        switchAlertTargetMode(currentAlertTargetMode);
+        populateSingleAlertUserDropdown();
         document.getElementById('owner-panel-modal').classList.remove('hidden');
     }
 
@@ -1661,34 +1751,70 @@
         document.getElementById('owner-panel-modal').classList.add('hidden');
     }
 
-    function sendBroadcastAnnouncement() {
-        const msg = document.getElementById('broadcast-input').value.trim();
-        if (!msg) return;
-        playSfx('hokmSelect');
-        localStorage.setItem('zeuc_broadcast_msg', msg);
-        if (db) db.ref('broadcast/message').set(msg).catch(() => {});
-        renderBroadcastBanner();
+    function switchAdminSection(sec) {
+        playSfx('menuClick');
+        document.getElementById('main-admin-btn-members').classList.toggle('active', sec === 'members');
+        document.getElementById('main-admin-btn-alerts').classList.toggle('active', sec === 'alerts');
+        document.getElementById('admin-section-members').style.display = sec === 'members' ? 'block' : 'none';
+        document.getElementById('admin-section-alerts').style.display = sec === 'alerts' ? 'block' : 'none';
+        if (sec === 'members') renderMembersList();
+        if (sec === 'alerts') populateSingleAlertUserDropdown();
     }
 
-    function clearBroadcastAnnouncement() {
-        playSfx('back');
-        localStorage.removeItem('zeuc_broadcast_msg');
-        document.getElementById('broadcast-input').value = '';
-        if (db) db.ref('broadcast/message').set('').catch(() => {});
-        renderBroadcastBanner();
+    function switchAlertTargetMode(mode) {
+        playSfx('menuClick');
+        currentAlertTargetMode = mode;
+        document.getElementById('alert-mode-btn-global').classList.toggle('active', mode === 'global');
+        document.getElementById('alert-mode-btn-single').classList.toggle('active', mode === 'single');
+        document.getElementById('single-user-picker-wrap').style.display = mode === 'single' ? 'block' : 'none';
+        populateSingleAlertUserDropdown();
     }
 
-    function renderBroadcastBanner() {
-        const msg = (localStorage.getItem('zeuc_broadcast_msg') || '').trim();
-        const box = document.getElementById('broadcast-banner');
-        const txt = document.getElementById('broadcast-banner-text');
-        if (msg) {
-            txt.textContent = msg;
-            box.classList.add('visible');
-        } else {
-            txt.textContent = '';
-            box.classList.remove('visible');
+    function populateSingleAlertUserDropdown() {
+        const sel = document.getElementById('single-alert-target-uid');
+        if (!sel) return;
+        if (realMembersData.length === 0) {
+            sel.innerHTML = `<option value="">هیچ کاربر واقعی ثبت نشده است</option>`;
+            return;
         }
+        sel.innerHTML = realMembersData.map(m => `<option value="${m.uid}">${m.name}</option>`).join('');
+    }
+
+    async function sendTimedAlert() {
+        const text = document.getElementById('broadcast-input').value.trim();
+        const sec = parseInt(document.getElementById('alert-duration-sec').value, 10);
+        if (!text || isNaN(sec) || sec <= 0 || !db) return;
+
+        playSfx('hokmSelect');
+        const payload = {
+            text,
+            durationSec: sec,
+            expiresAt: Date.now() + sec * 1000,
+            sentAt: Date.now()
+        };
+
+        if (currentAlertTargetMode === 'global') {
+            await db.ref('alerts/global').set(payload);
+        } else {
+            const targetUid = document.getElementById('single-alert-target-uid').value;
+            if (!targetUid) return;
+            await db.ref(`alerts/single/${targetUid}`).set(payload);
+        }
+
+        document.getElementById('broadcast-input').value = '';
+        refreshActiveAlertBanner();
+    }
+
+    async function clearActiveAlert() {
+        if (!db) return;
+        playSfx('back');
+        if (currentAlertTargetMode === 'global') {
+            await db.ref('alerts/global').remove().catch(() => {});
+        } else {
+            const targetUid = document.getElementById('single-alert-target-uid').value;
+            if (targetUid) await db.ref(`alerts/single/${targetUid}`).remove().catch(() => {});
+        }
+        refreshActiveAlertBanner();
     }
 
     function switchMembersTab(tab) {
@@ -1701,15 +1827,15 @@
 
     function renderMembersList() {
         const listEl = document.getElementById('owner-members-list');
-        let filtered = membersData;
+        let filtered = realMembersData;
         if (currentMembersTab === 'online') {
-            filtered = membersData.filter(m => m.state === 'online' || m.state === 'ingame');
+            filtered = realMembersData.filter(m => m.state === 'online' || m.state === 'ingame');
         } else if (currentMembersTab === 'ingame') {
-            filtered = membersData.filter(m => m.state === 'ingame');
+            filtered = realMembersData.filter(m => m.state === 'ingame');
         }
 
         if (filtered.length === 0) {
-            listEl.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:12px; padding:14px;">در این دسته عضوی ثبت نشده است.</div>`;
+            listEl.innerHTML = `<div style="text-align:center; color:#94a3b8; font-size:12px; padding:18px;">هیچ کاربر واقعی در این وضعیت ثبت نشده است.</div>`;
             return;
         }
 
@@ -1722,7 +1848,7 @@
                 <div class="member-row">
                     <div>
                         <div style="font-weight:800; color:#fff;">${m.name}</div>
-                        <div style="font-size:10.5px; color:#cbd5e1; margin-top:2px;">آخرین بازدید: ${m.lastSeen}</div>
+                        <div style="font-size:10.5px; color:#cbd5e1; margin-top:2px;">وضعیت: ${m.lastSeen}</div>
                     </div>
                     <div>${badge}</div>
                 </div>
@@ -1776,12 +1902,7 @@
             statusEl.textContent = 'لطفاً کد اتاق و رمز اختصاصی را وارد کنید.';
             return;
         }
-
-        if (!db) {
-            statusEl.style.color = '#fb7185';
-            statusEl.textContent = 'خطا در اتصال به فایربیس.';
-            return;
-        }
+        if (!db) return;
 
         playSfx('startGame');
         statusEl.style.color = '#fbcfe8';
@@ -1866,7 +1987,6 @@
             joinedAt: Date.now()
         });
 
-        // گوش دادن به اتاق رندوم اختصاص‌یافته برای این کاربر
         const myAssignedRoomRef = db.ref(`random_matches/${neededCount}p/${sessionUid}`);
         const roomCb = snap => {
             const matchInfo = snap.val();
@@ -1882,7 +2002,6 @@
         myAssignedRoomRef.on('value', roomCb);
         activeMatchmakingRoomListener = { ref: myAssignedRoomRef, cb: roomCb };
 
-        // بررسی صف رندوم و اتصال فوری کاربران کافی
         db.ref(queuePath).on('value', async snap => {
             const entries = snap.val() || {};
             const list = Object.values(entries).sort((a, b) => a.joinedAt - b.joinedAt);
@@ -1891,14 +2010,11 @@
 
             if (list.length >= neededCount) {
                 const group = list.slice(0, neededCount);
-                // اولین نفر در صف مسئول ساخت اتاق مشترک و اتصال همه اعضای گروه است
                 if (group[0].uid === sessionUid) {
                     db.ref(queuePath).off();
                     const roomId = `rnd_${neededCount}p_${Date.now()}`;
                     const playersMap = {};
-                    group.forEach(u => {
-                        playersMap[u.uid] = { name: u.name, joinedAt: u.joinedAt };
-                    });
+                    group.forEach(u => { playersMap[u.uid] = { name: u.name, joinedAt: u.joinedAt }; });
 
                     await db.ref(`rooms/${roomId}`).set({
                         mode: neededCount,
@@ -1915,7 +2031,6 @@
             }
         });
 
-        // تایمر ۶۰ ثانیه‌ای
         randomCountdownInterval = setInterval(() => {
             remainingSec--;
             timerEl.textContent = `زمان باقی‌مانده: ${Math.max(0, remainingSec)} ثانیه`;
@@ -1971,7 +2086,6 @@
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
             osc.connect(g); g.connect(ctx.destination);
             osc.start(now); osc.stop(now + 0.07);
-
         } else if (type === 'back') {
             const osc = ctx.createOscillator();
             const g = ctx.createGain();
@@ -1982,7 +2096,6 @@
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
             osc.connect(g); g.connect(ctx.destination);
             osc.start(now); osc.stop(now + 0.08);
-
         } else if (type === 'startGame') {
             [440, 554, 659, 880].forEach((freq, i) => {
                 const osc = ctx.createOscillator();
@@ -1994,7 +2107,6 @@
                 osc.connect(g); g.connect(ctx.destination);
                 osc.start(now + i * 0.055); osc.stop(now + i * 0.055 + 0.14);
             });
-
         } else if (type === 'cardDeal') {
             const bufferSize = ctx.sampleRate * 0.055;
             const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
@@ -2010,7 +2122,6 @@
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
             noise.connect(filter); filter.connect(g); g.connect(ctx.destination);
             noise.start(now);
-
         } else if (type === 'cardPlay') {
             const osc = ctx.createOscillator();
             const g = ctx.createGain();
@@ -2021,7 +2132,6 @@
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
             osc.connect(g); g.connect(ctx.destination);
             osc.start(now); osc.stop(now + 0.09);
-
         } else if (type === 'hokmSelect') {
             [523, 659, 784].forEach((freq, i) => {
                 const osc = ctx.createOscillator();
@@ -2033,7 +2143,6 @@
                 osc.connect(g); g.connect(ctx.destination);
                 osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.18);
             });
-
         } else if (type === 'trickWin') {
             const osc = ctx.createOscillator();
             const g = ctx.createGain();
@@ -2044,7 +2153,6 @@
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
             osc.connect(g); g.connect(ctx.destination);
             osc.start(now); osc.stop(now + 0.22);
-
         } else if (type === 'roundWin') {
             [523, 659, 784, 1046].forEach((f, i) => {
                 const osc = ctx.createOscillator();
@@ -2056,7 +2164,6 @@
                 osc.connect(g); g.connect(ctx.destination);
                 osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.25);
             });
-
         } else if (type === 'roundLose') {
             [392, 349, 311, 261].forEach((f, i) => {
                 const osc = ctx.createOscillator();
@@ -2079,9 +2186,8 @@
         });
 
         updateProfileTopBadge();
-        renderBroadcastBanner();
         syncUserPresence(false);
-        listenFirebasePresenceAndBroadcast();
+        listenFirebaseRealtimeData();
 
         const fill = document.getElementById('loader-fill');
         const txt = document.getElementById('loading-text');
@@ -2110,7 +2216,7 @@
         document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden-screen'));
         document.getElementById(id).classList.remove('hidden-screen');
         if (id === 'main-menu') {
-            renderBroadcastBanner();
+            refreshActiveAlertBanner();
             updateProfileTopBadge();
         }
     }
@@ -2146,9 +2252,9 @@
         el.innerHTML = faceDown ? createCardBackSVG() : createCardSVG(cardObj);
         layer.appendChild(el);
 
-        const w = 64, h = 96;
+        const w = 64;
         const startX = fromPos.x - w / 2;
-        const startY = fromPos.y - h / 2;
+        const startY = fromPos.y - 48;
         const dx = toPos.x - fromPos.x;
         const dy = toPos.y - fromPos.y;
 
@@ -2798,11 +2904,8 @@
     function getLegalCards(player) {
         const hand = gameState.hands[player];
         if (!gameState.leadSuit) return hand;
-
         const matching = hand.filter(c => c.suit === gameState.leadSuit);
-        if (matching.length > 0) return matching;
-
-        return hand;
+        return matching.length > 0 ? matching : hand;
     }
 
     function processTurn() {
@@ -2963,19 +3066,14 @@
             }
         }
 
-        if (teamAWon) {
-            gameState.matchScore.teamA += pointsEarned;
-        } else {
-            gameState.matchScore.teamB += pointsEarned;
-        }
+        if (teamAWon) gameState.matchScore.teamA += pointsEarned;
+        else gameState.matchScore.teamB += pointsEarned;
 
         if (gameState.mode === 2) {
             gameState.hakem = teamAWon ? 'bottom' : 'top';
         } else {
             const hakemTeamWonRound = (hakemIsTeamA && teamAWon) || (!hakemIsTeamA && !teamAWon);
-            if (!hakemTeamWonRound) {
-                gameState.hakem = nextPlayerCounterClockwise(gameState.hakem);
-            }
+            if (!hakemTeamWonRound) gameState.hakem = nextPlayerCounterClockwise(gameState.hakem);
         }
 
         updateHUD();
@@ -3022,16 +3120,11 @@
 
             if (gameState.isDiscarding2) {
                 el.classList.add('playable');
-                if (gameState.selectedDiscardIds.has(card.id)) {
-                    el.classList.add('discard-selected');
-                }
+                if (gameState.selectedDiscardIds.has(card.id)) el.classList.add('discard-selected');
                 el.onclick = () => {
                     playSfx('menuClick');
-                    if (gameState.selectedDiscardIds.has(card.id)) {
-                        gameState.selectedDiscardIds.delete(card.id);
-                    } else if (gameState.selectedDiscardIds.size < 2) {
-                        gameState.selectedDiscardIds.add(card.id);
-                    }
+                    if (gameState.selectedDiscardIds.has(card.id)) gameState.selectedDiscardIds.delete(card.id);
+                    else if (gameState.selectedDiscardIds.size < 2) gameState.selectedDiscardIds.add(card.id);
                     const count = gameState.selectedDiscardIds.size;
                     document.getElementById('discard-count-label').textContent = `۲ کارت برای دور انداختن انتخاب کنید (${count}/۲)`;
                     const btn = document.getElementById('confirm-discard-btn');
